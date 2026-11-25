@@ -40,6 +40,12 @@ export const SITE = {
       '適用の有無は最初のお問い合わせの時点で決まり、媒介契約書（賃貸は重要事項説明）に適用する報酬額を明記します',
     ],
     /** 賃貸で「半額」が仲介手数料だけだと分かるようにする FAQ（トップ・/rent/ で使う） */
+    /** 目的別の「半額になる条件は？」FAQ の答え。conditionDetail から各目的に関係する部分だけをまとめたもの（/rent/ /buy/ /sell/ と物件種別ページで使う） */
+    conditionFaq: {
+      buy: 'はい。当社サイトのフォーム・LINE、またはご紹介から新規にご相談いただいた購入が対象です。次の2つは対象外です。①当社が売主様からお預かりして広告掲載している物件（当社サイトからのお問い合わせを含む）は、各広告と媒介契約書に表示する額（法定上限の範囲内）になります。②売買価格800万円以下（税抜）の物件は、国土交通省告示の特例（報酬の上限30万円＋税）の対象となるため、媒介契約の前に報酬額をご説明し、合意のうえで決めます。適用の有無は最初のお問い合わせの時点で決まり、媒介契約書に明記します。',
+      sell: 'はい。当社サイトのフォーム・LINE、またはご紹介から新規にご相談いただいた売却が対象です。売買価格800万円以下（税抜）の物件は対象外で、国土交通省告示の特例（報酬の上限30万円＋税）の対象となるため、媒介契約の前に報酬額をご説明し、合意のうえで決めます。適用の有無は最初のお問い合わせの時点で決まり、媒介契約書に明記します。',
+      rent: 'はい。当社サイトのフォーム・LINE、またはご紹介から新規にご相談いただいたお部屋探しが対象です。当社が貸主様からお預かりして広告掲載している物件（当社サイトからのお問い合わせを含む）は対象外で、各広告と媒介契約書に表示する額（法定上限の範囲内）になります。適用の有無は最初のお問い合わせの時点で決まり、重要事項説明に明記します。',
+    },
     rentOtherCostsFaq: {
       q: '更新料や礼金も半額になりますか？',
       a: 'いいえ。半額になるのは、契約時に当社にお支払いいただく仲介手数料だけです。更新料・礼金・保証会社の保証料・火災保険料・鍵交換代などは、貸主様・管理会社・保証会社などの条件によるもので、当社の仲介手数料とは別の費用です。',
@@ -126,6 +132,11 @@ export const SITE_EN: SiteConfig = {
       'Not eligible: buying or selling a property priced at ¥8 million or less (before tax). A Ministry of Land, Infrastructure, Transport and Tourism notice allows a fee of up to ¥300,000 plus tax for this price band, so we explain and agree the fee with you before the brokerage agreement',
       'Eligibility is fixed at the time of your first inquiry, and the applicable fee is written into the brokerage agreement (for rentals, the explanation of important matters)',
     ],
+    conditionFaq: {
+      buy: 'Yes. The half-price fee applies to new purchase inquiries made through the form on this site, LINE, or a referral. Two cases are not eligible. (1) Properties we list ourselves on behalf of a seller (even if you contact us through this site): the fee stated in the listing and the brokerage agreement applies, within the legal maximum. (2) Properties priced at ¥8 million or less (before tax): a government notice allows a fee of up to ¥300,000 plus tax for this price band, so we explain and agree the fee with you before the brokerage agreement. Eligibility is fixed at your first inquiry and written into the brokerage agreement.',
+      sell: 'Yes. The half-price fee applies to new sale inquiries made through the form on this site, LINE, or a referral. Properties priced at ¥8 million or less (before tax) are not eligible: a government notice allows a fee of up to ¥300,000 plus tax for this price band, so we explain and agree the fee with you before the brokerage agreement. Eligibility is fixed at your first inquiry and written into the brokerage agreement.',
+      rent: 'Yes. The half-price fee applies to new rental searches requested through the form on this site, LINE, or a referral. Properties we list ourselves on behalf of a landlord (even if you contact us through this site) are not eligible: the fee stated in the listing and the brokerage agreement applies, within the legal maximum. Eligibility is fixed at your first inquiry and written into the explanation of important matters.',
+    },
     rentOtherCostsFaq: {
       q: 'Are renewal fees and key money also half price?',
       a: 'No. Only the brokerage fee you pay us when the lease is signed is half price. Renewal fees, key money (reikin), guarantee company fees, fire insurance and key replacement are set by the landlord, the management company or the guarantee company, and are separate from our fee.',
