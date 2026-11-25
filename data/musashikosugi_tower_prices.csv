@@ -1,0 +1,14 @@
+key,name,name_en,town,data_year,floors,built,count,unit_man,tsubo_man,price_man,price_min_man,price_max_man,area,price70_man,prev_count,prev_unit_man,change_pct
+citytower,シティタワー武蔵小杉,City Tower Musashikosugi,市ノ坪,2015,53階,2016年,24,197.0,651.2,13562.5,9500.0,18000.0,68.8,13789.9,26,167.6,17.5
+third,コスギ サード アヴェニュー ザ・レジデンス,Kosugi 3rd Avenue The Residence,小杉町,2020,38階,2020年,12,185.5,613.2,10158.3,7700.0,14000.0,54.6,12985.0,16,157.7,17.6
+eclas,エクラスタワー武蔵小杉,Eclas Tower Musashikosugi,小杉町,2013,39階,2013年,8,183.3,605.9,14912.5,8300.0,19000.0,80.6,12830.4,5,165.3,10.9
+gte,パークシティ武蔵小杉 ザ ガーデン タワーズイースト,Park City Musashikosugi The Garden Towers East,小杉町,2017,53階,2017年,13,174.2,575.8,12923.1,11000.0,15000.0,74.2,12193.6,21,146.6,18.8
+dresser,ドレッセタワー武蔵小杉,Dresser Tower Musashikosugi,小杉町,2024,23階,2024年,7,171.6,567.1,10985.7,7500.0,16000.0,63.6,12008.8,4,,
+gtw,パークシティ武蔵小杉 ザ ガーデン タワーズウエスト,Park City Musashikosugi The Garden Towers West,小杉町,2018,53階,2018年,23,170.5,563.7,12613.0,7800.0,19000.0,73.9,11936.1,15,142.8,19.4
+proud,プラウドタワー武蔵小杉,Proud Tower Musashikosugi,小杉町,2014,45階,2015年,10,167.3,552.9,12300.0,11000.0,15000.0,73.5,11708.7,7,140.5,19.0
+sft_midsky,パークシティ武蔵小杉 ステーションフォレストタワー＋ミッドスカイタワー（2棟の合算）,Park City Musashikosugi Station Forest Tower + Mid Sky Tower (two buildings combined),新丸子東,2008,47階・59階,2008・2009年,29,150.4,497.3,11593.1,7500.0,18000.0,77.1,10530.3,21,131.5,14.4
+kosugi_rieto,ザ・コスギタワー＋リエトコート武蔵小杉2棟（3棟の合算）,"The Kosugi Tower + Lieto Court Musashikosugi, two towers (three buildings combined)",中丸子,2008,49階・45階,2008年,31,139.9,462.6,10883.9,7100.0,15000.0,78.1,9795.4,39,122.0,14.7
+grandwing,パークシティ武蔵小杉 ザ・グランドウイングタワー,Park City Musashikosugi The Grand Wing Tower,新丸子東,2014,38階,2013年,4,,,,,,,,10,,
+residence,レジデンス・ザ・武蔵小杉,Residence The Musashikosugi,新丸子東,2007,24階,2007年,3,,,,,,,,3,,
+cityhouse,シティハウス武蔵小杉,City House Musashikosugi,下沼部,2009,22階,2009年,4,,,,,,,,5,,
+brillia,Brillia 武蔵小杉,Brillia Musashikosugi,新丸子東,2011,20階,2011年,2,,,,,,,,1,,
