@@ -1,6 +1,6 @@
 ---
 page_slug: kokunai-kanrinin
-title: What is a domestic administrator (kokunai kanrinin)? We act for condo owners living outside Japan for US$200 a year
+title: What is a domestic administrator (kokunai kanrinin, 国内管理人)? We act for condo owners living outside Japan for US$200 a year
 date: 2026-11-25
 description: We act as the domestic administrator (kokunai kanrinin) for owners of Japanese condominiums who live abroad, receiving notices of owners' meetings, voting on your instructions and dealing with the management association, for US$200 a year. Japanese owners on overseas assignment and non-Japanese owners living abroad are both welcome, and we cover properties anywhere in Japan. This Q&A also explains what a domestic administrator can do under the amended Unit Ownership Act in force since April 2026, how it differs from a tax agent, and whether a management association can require you to appoint one.
 tags: [domestic administrator, Unit Ownership Act, living abroad, condominium management, tax agent]

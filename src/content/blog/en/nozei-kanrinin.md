@@ -1,6 +1,6 @@
 ---
 page_slug: nozei-kanrinin
-title: Buying a home in Japan you won't live in? What a tax agent (nozei kanrinin) does
+title: Buying a home in Japan you won't live in? What a tax agent (nozei kanrinin, 納税管理人) does
 date: 2026-11-05
 description: If you buy a holiday home or an investment property in Japan but live abroad, Japanese tax notices will keep coming - in Japanese, to an address in Japan. A tax agent (nozei kanrinin) is the local contact who receives them and pays the taxes on your behalf. This Q&A covers which taxes you will face as a non-resident owner, when you need a tax agent, what a tax agent can and cannot do, and who can act as one.
 tags: [tax agent, buying from overseas, foreign buyers, fixed asset tax, holiday home]
