@@ -196,6 +196,12 @@ const COMPARE_ROWS_EN: string[][] = [
   ['Yokohama (whole city)', '¥517,000', '≈ ¥36,200,000'],
 ];
 
+/** 購入ページ用の「半額の条件」FAQ の答え。サイト共通の fees.conditionDetail から、購入に関係する部分だけを読みやすくまとめたもの */
+const BUY_CONDITION_FAQ_JA =
+  'はい。当社サイトのフォーム・LINE、またはご紹介から新規にご相談いただいた購入が対象です。次の2つは対象外です。①当社が売主様からお預かりして広告掲載している物件（当社サイトからのお問い合わせを含む）は、各広告と媒介契約書に表示する額（法定上限の範囲内）になります。②売買価格800万円以下（税抜）の物件は、国土交通省告示の特例（報酬の上限30万円＋税）の対象となるため、媒介契約の前に報酬額をご説明し、合意のうえで決めます。適用の有無は最初のお問い合わせの時点で決まり、媒介契約書に明記します。';
+const BUY_CONDITION_FAQ_EN =
+  'Yes. The half-price fee applies to new purchase inquiries made through the form on this site, LINE, or a referral. Two cases are not eligible. (1) Properties we list ourselves on behalf of a seller (even if you contact us through this site): the fee stated in the listing and the brokerage agreement applies, within the legal maximum. (2) Properties priced at ¥8 million or less (before tax): a government notice allows a fee of up to ¥300,000 plus tax for this price band, so we explain and agree the fee with you before the brokerage agreement. Eligibility is fixed at your first inquiry and written into the brokerage agreement.';
+
 const API_NOTICE_JA =
   '成約単価は、国土交通省「不動産情報ライブラリ」の成約価格情報（API）を用いて当社が集計・加工したものです。このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません。';
 const API_NOTICE_EN =
@@ -299,7 +305,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
         ],
         faq: [
           { q: '中古マンションの仲介手数料はいくらですか？', a: `${S.fees.sale}です。7,000万円の物件なら1,188,000円（税込）で、法定上限との差は1,188,000円です。` },
-          { q: '仲介手数料が半額になる条件はありますか？', a: S.fees.conditionDetail.join('。') + '。' },
+          { q: '仲介手数料が半額になる条件はありますか？', a: BUY_CONDITION_FAQ_JA },
           { q: '川崎市と横浜市の中古マンション相場は？', a: '国土交通省の成約価格データを当社で集計すると、2025年の成約㎡単価（中央値）は川崎市全体で64.7万円、横浜市全体で51.7万円です。区別では川崎市中原区が104.3万円、横浜市西区が97.1万円と高くなっています。' },
           { q: '管理の状態はどう確認しますか？', a: '管理会社が作成する重要事項調査報告書、長期修繕計画、管理規約、総会議事録で、修繕積立金の残高と値上げの予定、滞納、大規模修繕の履歴と予定を確認します。' },
           { q: '旧耐震のマンションは避けたほうがよいですか？', a: '一概には言えませんが、1981年6月1日より前に建築確認を受けた建物は、耐震診断・改修の状況や住宅ローン減税の要件を確認する必要があります（要件は要確認）。' },
@@ -381,7 +387,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
         ],
         faq: [
           { q: '東京23区の中古マンションも仲介手数料は半額ですか？', a: `はい。${S.fees.sale}です。1億円の物件なら1,683,000円（税込）で、法定上限との差は1,683,000円です。` },
-          { q: '仲介手数料が半額になる条件はありますか？', a: S.fees.conditionDetail.join('。') + '。' },
+          { q: '仲介手数料が半額になる条件はありますか？', a: BUY_CONDITION_FAQ_JA },
           { q: '東京23区の中古マンション相場は？', a: '国土交通省の成約価格データを当社で集計すると、2025年の成約㎡単価（中央値）は23区全体で100.0万円（70㎡で約7,000万円）です。港区188.2万円、中央区181.8万円、千代田区171.4万円が高くなっています。' },
           { q: '武蔵小杉は東京23区より高いのですか？', a: '2025年の成約㎡単価（中央値）では、武蔵小杉のある川崎市中原区が104.3万円で、東京23区全体の100.0万円を上回りました。築年数や広さは調整していない比較です。' },
           { q: '来店は必要ですか？', a: '不要です。ご相談から契約手続きまでフォーム・LINE・オンラインで進めます。内見は現地でご案内します。' },
@@ -486,7 +492,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
       ],
       faq: [
         { q: 'How much is the brokerage fee for a resale condominium?', a: `${S.fees.sale}. On a ¥70 million property, ¥1,188,000 including tax, ¥1,188,000 less than the legal maximum.` },
-        { q: 'Are there conditions for the half-price fee?', a: S.fees.conditionDetail.join('. ') + '.' },
+        { q: 'Are there conditions for the half-price fee?', a: BUY_CONDITION_FAQ_EN },
         { q: 'What do resale condominiums cost in Kawasaki and Yokohama?', a: 'By our count of public transaction data, the 2025 median was ¥647,000 per square meter in Kawasaki and ¥517,000 in Yokohama. Nakahara Ward in Kawasaki (¥1,043,000) and Nishi Ward in Yokohama (¥971,000) were the highest.' },
         { q: 'How do you check the building’s management?', a: 'Through the report on important matters, the long-term repair plan, the building rules and meeting minutes: reserve balance and planned increases, arrears, and past and planned major repairs.' },
         { q: 'Should I avoid buildings under the old earthquake standard?', a: 'Not necessarily, but for buildings whose confirmation predates June 1, 1981, check the earthquake assessment and retrofitting, and the mortgage tax deduction requirements (to be confirmed).' },
@@ -568,7 +574,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
       ],
       faq: [
         { q: 'Is the fee also half price for a condominium in Tokyo?', a: `Yes. ${S.fees.sale}. On a ¥100 million property, ¥1,683,000 including tax, ¥1,683,000 less than the legal maximum.` },
-        { q: 'Are there conditions for the half-price fee?', a: S.fees.conditionDetail.join('. ') + '.' },
+        { q: 'Are there conditions for the half-price fee?', a: BUY_CONDITION_FAQ_EN },
         { q: 'What do resale condominiums cost in Tokyo’s 23 wards?', a: 'By our count of public transaction data, the 2025 median was ¥1,000,000 per square meter (about ¥70 million for 70 m²). Minato, Chuo and Chiyoda were the highest.' },
         { q: 'Is Musashikosugi more expensive than Tokyo’s 23 wards?', a: 'On the 2025 median price per square meter, Nakahara Ward in Kawasaki, home to Musashikosugi, was ¥1,043,000, above the 23-ward median of ¥1,000,000. The comparison is not adjusted for building age or size.' },
         { q: 'Do I need to visit an office?', a: 'No. Consultations and paperwork are handled via form, LINE and online meetings. Viewings take place on site.' },
