@@ -2,7 +2,7 @@
 page_slug: about-katoh-property-management
 title: Who is Katoh Property Management? An introduction from Takahiro Katoh
 date: 2026-09-11
-description: An introduction to Katoh Property Management LLC, a family-run, licensed real estate brokerage based in Musashikosugi that handles rentals and sales across Kawasaki, Yokohama and the greater Tokyo area. Built on the parents' 40-plus years in real estate in Yokohama and Kawasaki, the company charges half the standard brokerage fee for both rentals and sales and handles consultations and paperwork via form, LINE and online meetings, with viewings on site. Takahiro Katoh, managing member and host of the travel YouTube channel "Katoh Travel", introduces the company and himself.
+description: An introduction to Katoh Property Management LLC, a family-run, licensed real estate brokerage based in Musashikosugi that handles sales and rentals mainly in Kawasaki and Yokohama, across the greater Tokyo area. Built on the parents' 40-plus years in real estate in Yokohama and Kawasaki, the company charges half the standard brokerage fee for both sales and rentals and handles consultations and paperwork via form, LINE and online meetings, with viewings on site. Takahiro Katoh, managing member and host of the travel YouTube channel "Katoh Travel", introduces the company and himself.
 tags: [about us, Musashikosugi, Kawasaki, brokerage fees, English support]
 draft: false
 faq:
@@ -11,7 +11,7 @@ faq:
   - q: Who is Takahiro Katoh?
     a: One of the managing members of Katoh Property Management LLC and host of the travel YouTube channel "Katoh Travel" (360,000 subscribers). Born in Yokohama and living in Kawasaki, where his grandparents' home also was, he grew up in a family that has run a real estate company in Yokohama and Kawasaki for over 40 years. He handles rental and sales consultations around Musashikosugi with a local's perspective.
   - q: Which areas do you accept landlord listings (tenant recruitment) for?
-    a: We take on tenant recruitment for landlords only for properties in Nakahara-ku, Saiwai-ku and Kawasaki-ku in Kawasaki City. Tenant-side rental brokerage and sales brokerage are available across Tokyo, Kanagawa, Chiba and Saitama.
+    a: Sales brokerage and tenant-side rental brokerage are available mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama. Tenant recruitment for landlords focuses on properties in Nakahara-ku, Saiwai-ku and Kawasaki-ku in Kawasaki City.
   - q: What are the brokerage fees?
     a: Rentals are half a month's rent (0.5 months plus tax). Sales are half the legal maximum, which is 3% of the sale price plus ¥60,000 plus tax, so 1.5% plus ¥30,000 plus tax. A fee is charged only when a contract is concluded. Nothing is charged for consultations or estimates.
   - q: Do I need to visit an office? How do I get in touch?
@@ -22,7 +22,7 @@ faq:
 
 ## What kind of company is Katoh Property Management?
 
-**In short: a family-run, licensed real estate brokerage based in Musashikosugi that handles rentals and sales across Kawasaki, Yokohama and the greater Tokyo area.** Brokerage fees are half the standard rate for both rentals and sales. No office visit is needed: consultations and paperwork are handled via form, LINE and online meetings, and viewings take place on site.
+**In short: a family-run, licensed real estate brokerage based in Musashikosugi that handles sales and rentals mainly in Kawasaki and Yokohama, across the greater Tokyo area.** Brokerage fees are half the standard rate for both sales and rentals. No office visit is needed: consultations and paperwork are handled via form, LINE and online meetings, and viewings take place on site.
 
 Hello, I am Takahiro Katoh, a managing member of Katoh Property Management LLC. For the first article on this blog, let me introduce the company and myself.
 
@@ -62,11 +62,11 @@ A fee is charged only when a contract is concluded. Nothing is charged for consu
 
 ## Which areas and which transactions?
 
-**In short: Musashikosugi, Kawasaki and Yokohama are our home ground, and we handle both rentals and sales anywhere in the greater Tokyo area.**
+**In short: Musashikosugi, Kawasaki and Yokohama are our home ground, and we handle both sales and rentals anywhere in the greater Tokyo area.**
 
-- **Rentals (tenant side)**: from the search and viewings to the lease contract, across Tokyo, Kanagawa, Chiba and Saitama
-- **Sales**: buying and selling land, condominiums and houses, across Tokyo, Kanagawa, Chiba and Saitama
-- **Landlord listings (tenant recruitment)**: we take on properties from landlords **only in Nakahara-ku, Saiwai-ku and Kawasaki-ku in Kawasaki City**. Keeping this close to home lets us handle viewings and management properly
+- **Sales**: buying and selling land, condominiums and houses, mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama
+- **Rentals (tenant side)**: from the search and viewings to the lease contract, mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama
+- **Landlord listings (tenant recruitment)**: we take on properties from landlords **mainly in Nakahara-ku, Saiwai-ku and Kawasaki-ku in Kawasaki City**. Keeping this close to home lets us handle viewings and management properly
 - **Areas**: Kanagawa (Musashikosugi, Kawasaki, Yokohama) first, plus Tokyo, Chiba and Saitama
 
 For the tower condominiums of Kawasaki and Yokohama, this blog will publish a quarterly review of transaction prices based on the public data released by Japan's Ministry of Land, Infrastructure, Transport and Tourism, with sources cited.

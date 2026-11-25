@@ -96,8 +96,8 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
           q: '日本の家の貸し出しや売却も相談できますか？',
           a: 'ご相談いただけます。納税管理人のご契約とは別のご依頼で、当社に頼むかどうかは自由です。',
           list: [
-            '住まいの購入・売却の仲介：東京・神奈川・千葉・埼玉の物件',
-            '借主の募集（お部屋を貸したいオーナー様）：川崎市中原区・幸区・川崎区の物件',
+            '住まいの購入・売却の仲介：川崎市・横浜市を中心に、東京・神奈川・千葉・埼玉の物件',
+            '借主の募集（お部屋を貸したいオーナー様）：川崎市中原区・幸区・川崎区の物件が中心',
           ],
         },
       ],
@@ -194,7 +194,7 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
       },
       {
         q: 'Can you also help me buy a home in Japan?',
-        a: 'Yes, as a separate engagement from the tax agent service. We broker purchases in Tokyo, Kanagawa, Chiba and Saitama, in English or Japanese.',
+        a: 'Yes, as a separate engagement from the tax agent service. We broker purchases mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama, in English or Japanese.',
       },
     ],
     steps: [

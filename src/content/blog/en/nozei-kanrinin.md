@@ -104,7 +104,7 @@ The fee is paid one year in advance by Wise (US dollars) or USDC. How payments f
 
 We do not prepare or file tax returns, calculate tax, give tax advice or pay taxes from our own funds. If you rent the property out, please file yourself or hire a licensed tax accountant.
 
-If you are still looking for a home, we also broker purchases in Tokyo, Kanagawa, Chiba and Saitama, in English or Japanese, as a separate engagement. See [Buying](/en/buy/).
+If you are still looking for a home, we also broker purchases mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama, in English or Japanese, as a separate engagement. See [Buying](/en/buy/).
 
 Details of the service are on our [tax agent page](/en/tax-agent/). To get in touch, use the form or LINE and tell us where you live and where the property is (or will be).
 

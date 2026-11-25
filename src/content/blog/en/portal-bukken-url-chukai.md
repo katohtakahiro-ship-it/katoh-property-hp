@@ -85,7 +85,7 @@ Some rental properties, such as those a management company only lets itself, can
 
 ## How does it work with Katoh Property Management?
 
-We are a licensed real estate broker (Kanagawa Prefecture Governor (2) No. 30531) with an office in Kawasaki, handling rentals and sales across Tokyo, Kanagawa, Chiba and Saitama, with Tokyo and Kanagawa at the center. The office is home-based, so no office visit is needed: consultations and contract paperwork are handled via form, LINE and online meetings, and we meet you on site for viewings. We work in English or Japanese.
+We are a licensed real estate broker (Kanagawa Prefecture Governor (2) No. 30531) with an office in Kawasaki, handling sales and rentals mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama. The office is home-based, so no office visit is needed: consultations and contract paperwork are handled via form, LINE and online meetings, and we meet you on site for viewings. We work in English or Japanese.
 
 Send us the listing link through the inquiry form on [Buying](/en/buy/#contact) or [Renting](/en/rent/#contact), or on LINE. If you are thinking of selling, try our [instant condo valuation for Kawasaki](/en/sell/valuation/).
 

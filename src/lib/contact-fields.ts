@@ -184,7 +184,7 @@ export const FIELDS: readonly FieldDef[] = [
     kind: 'select',
     for: ['lease'],
     options: [opt('unit', '区分（1室）', 'Single unit'), opt('units', '区分（複数室）', 'Several units'), opt('building', '一棟', 'Whole building'), opt('house', '一戸建て', 'House')],
-    hint: { ja: '借主募集は川崎市中原区・幸区・川崎区の物件を対象にしています', en: 'Tenant recruitment is available for properties in Nakahara-ku, Saiwai-ku and Kawasaki-ku, Kawasaki City.' },
+    hint: { ja: '借主募集は川崎市中原区・幸区・川崎区の物件が中心です', en: 'Tenant recruitment focuses on properties in Nakahara-ku, Saiwai-ku and Kawasaki-ku, Kawasaki City.' },
   },
   {
     name: 'lease_status',
