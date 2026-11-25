@@ -20,12 +20,18 @@ interface Props {
 }
 const { locale, type } = Astro.props;
 const ja = locale === 'ja';
-const page = getBuyTypePages(locale)[type];
+const allTypes = getBuyTypePages(locale);
+const page = allTypes[type];
+const parent = page.parent ? allTypes[page.parent] : null;
 const purposes = getPurposePages(locale);
 const site = siteFor(locale);
 const posts = await getPosts(locale);
 const related = page.relatedSlugs.map((s) => posts.find((p) => postSlug(p) === s)).filter((p) => p !== undefined);
-const others = [purposes.buy, purposes.sell];
+const others = [
+  ...(page.seeAlso ?? []).map((k) => ({ path: allTypes[k].path, label: allTypes[k].label, title: allTypes[k].title })),
+  purposes.buy,
+  purposes.sell,
+];
 const t = {
   flow: ja ? 'ご利用の流れ' : 'How it works',
   faq: ja ? 'よくある質問' : 'Frequently asked questions',
@@ -46,7 +52,8 @@ const jsonLd = [
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: ja ? 'ホーム' : 'Home', item: new URL(localePath(locale, '/'), siteUrl).href },
       { '@type': 'ListItem', position: 2, name: purposes.buy.label, item: new URL(purposes.buy.path, siteUrl).href },
-      { '@type': 'ListItem', position: 3, name: page.label, item: pageUrl },
+      ...(parent ? [{ '@type': 'ListItem', position: 3, name: parent.label, item: new URL(parent.path, siteUrl).href }] : []),
+      { '@type': 'ListItem', position: parent ? 4 : 3, name: page.label, item: pageUrl },
     ],
   },
   {
@@ -58,7 +65,9 @@ const jsonLd = [
     description: page.description,
     url: pageUrl,
     provider: { '@id': new URL('/#organization', siteUrl).href },
-    areaServed: site.areaServedCities.map((name) => ({ '@type': 'City', name })),
+    areaServed: page.areaServed
+      ? page.areaServed.map((a) => ({ '@type': a.type, name: a.name }))
+      : site.areaServedCities.map((name) => ({ '@type': 'City', name })),
     offers: {
       '@type': 'Offer',
       description: `${t.fees}: ${site.fees.sale}（${site.fees.saleNote}） ${site.fees.condition}`,
@@ -71,7 +80,7 @@ const jsonLd = [
   <section class="purpose-hero">
     <div class="container">
       <nav class="type-breadcrumb" aria-label={ja ? 'パンくずリスト' : 'Breadcrumb'}>
-        <a href={localePath(locale, '/')}>{ja ? 'ホーム' : 'Home'}</a> › <a href={purposes.buy.path}>{purposes.buy.label}</a> › <span>{page.label}</span>
+        <a href={localePath(locale, '/')}>{ja ? 'ホーム' : 'Home'}</a> › <a href={purposes.buy.path}>{purposes.buy.label}</a> › {parent && <><a href={parent.path}>{parent.label}</a> › </>}<span>{page.label}</span>
       </nav>
       <span class="section-label">{page.eyebrow}</span>
       <h1 class="section-title">{h1}</h1>
