@@ -164,6 +164,13 @@ def collect_ga4(ga: GA4, start, end, prev_start, prev_end) -> dict:
     data["thanks_views"] = ga.run(
         ["pagePath"], ["screenPageViews"], start, end, dim_filter=text_filter("pagePath", "/thanks", "CONTAINS"),
     )
+    # 簡易査定（/sell/satei/・/en/sell/valuation/）の利用。計算ボタン（satei_estimate）と結果の下の依頼ボタン（satei_to_form）
+    data["satei"] = {
+        name: (lambda r: {"events": r[0]["eventCount"], "users": r[0]["totalUsers"]} if r else {"events": 0, "users": 0})(
+            ga.run(["eventName"], ["eventCount", "totalUsers"], start, end, dim_filter=event_filter(name))
+        )
+        for name in ("satei_estimate", "satei_to_form")
+    }
     # 閲覧数の多いホスト。www 付きなど正規でないホストの混在を見る
     data["hosts"] = ga.run(["hostName"], ["screenPageViews"], start, end, limit=10, order_metric="screenPageViews")
 
@@ -256,6 +263,7 @@ SYSTEM = """あなたは、川崎市の小さな不動産仲介会社「合同�
 - leads（generate_lead）と thanks_views（/thanks/ と /en/thanks/ の閲覧）は、再読み込みや広告ブロッカーで少しずれる。差が大きいときだけ指摘する。実際の問い合わせメールの件数との照合を勧めてよい
 - lead_paths の lead_referrer は ChatGPT などのリンクに付く utm_source も含む
 - low_ctr_pages は表示が多いのにクリックが少ないページと、その検索語。タイトル改善を提案するときは検索語を根拠にする
+- satei は簡易査定ページ（川崎市のマンションの価格の目安。2026-11-01 公開）の利用。satei_estimate は計算ボタンを押した回数と人数、satei_to_form は結果の下の「本格査定を依頼する」「LINEで依頼する」を押した回数と人数。売買の問い合わせを増やすための入口なので、閲覧数（pages の /sell/satei/）と合わせて見る
 
 書き方:
 - 日本語。です・ます調。Markdown の見出し（##）と箇条書きを使う
@@ -374,6 +382,12 @@ def build_html(ym: str, ga: dict, gsc: dict | None, posts: list[dict], commentar
         table(ga["sources"][:15], [("sessionSource", "参照元"), ("sessionMedium", "メディア"), ("sessions", "セッション")]),
         "<h2 style='font-size:16px'>よく見られたページ</h2>",
         table(ga["pages"][:20], [("pagePath", "パス"), ("pageTitle", "タイトル"), ("screenPageViews", "PV")]),
+        "<h4 style='margin:12px 0 0'>簡易査定の利用</h4>",
+        table(
+            [{"name": label, **ga.get("satei", {}).get(key, {"events": 0, "users": 0})}
+             for key, label in (("satei_estimate", "計算ボタン"), ("satei_to_form", "依頼ボタン（フォーム・LINE）"))],
+            [("name", "操作"), ("events", "回数"), ("users", "人数")],
+        ),
         "<h2 style='font-size:16px'>「ページが見つかりません」の表示</h2>",
         table(ga.get("not_found", []), [("date", "日付"), ("hostName", "ホスト"), ("pagePath", "パス"), ("pageReferrer", "参照元"), ("screenPageViews", "PV")]),
         "<h4 style='margin:12px 0 0'>完了ページの閲覧（問い合わせ件数との照合用）</h4>",

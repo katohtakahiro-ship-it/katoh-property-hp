@@ -295,8 +295,8 @@ const content = {
 
         <div class="satei-next">
           <p id="r-next-text"></p>
-          <a class="purpose-cta" href="#contact">{content.toForm}</a>
-          {site.lineUrl && <a class="line-btn" href={site.lineUrl} target="_blank" rel="noopener">{content.line}</a>}
+          <a class="purpose-cta" href="#contact" data-satei-cta="form">{content.toForm}</a>
+          {site.lineUrl && <a class="line-btn" href={site.lineUrl} target="_blank" rel="noopener" data-satei-cta="line">{content.line}</a>}
         </div>
       </div>
     </div>
@@ -625,13 +625,36 @@ const content = {
   });
   await onKind();
 
+  /**
+   * 利用の計測（GA4。本番だけ gtag がある）。satei_estimate は計算ボタン、satei_to_form は結果の下の依頼ボタン。
+   * 入力した面積・築年や結果の金額は送らない。パラメータを GA4 のレポートで見るにはカスタムディメンションの登録が要る
+   */
+  type Run = { kind: Kind; muni: string; mode: 'building' | 'area' | 'trend'; result: 'estimate' | 'no_estimate' | 'trend'; building: string; floor: boolean };
+  let lastRun: Run | null = null;
+  const track = (name: string, params: Record<string, string>) => {
+    const gtag = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
+    if (typeof gtag === 'function') gtag('event', name, params);
+  };
+  const runParams = (r: Run) => ({
+    satei_kind: r.kind,
+    satei_muni: muniOf(r.muni)?.name ?? r.muni,
+    satei_mode: r.mode,
+    satei_result: r.result,
+    satei_building: r.building || '(none)',
+    satei_floor: r.floor ? 'yes' : 'no',
+  });
+
   $('satei-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const k = kind();
     $('satei-result').hidden = false;
     if (k === 'mansion') await valueMansion();
     else await showTrend(k);
+    if (lastRun) track('satei_estimate', runParams(lastRun));
   });
+  document.querySelectorAll<HTMLElement>('[data-satei-cta]').forEach((a) =>
+    a.addEventListener('click', () => track('satei_to_form', { satei_cta: a.dataset.sateiCta!, ...(lastRun ? runParams(lastRun) : {}) })),
+  );
 
   async function valueMansion() {
     const d = await cached<Data>(`mansion/${muniSel.value}.json`);
@@ -710,6 +733,7 @@ const content = {
       for (const id of ['r-unit', 'r-count', 'r-period']) $(id).textContent = '';
       $('r-note').textContent = '';
       prefill('mansion', placeLabel(d.code, dist >= 0 ? d.districts[dist] : ''), '');
+      lastRun = { kind: 'mansion', muni: d.code, mode: byBuilding ? 'building' : 'area', result: 'no_estimate', building: byBuilding ? b!.n : '', floor: false };
       return;
     }
     // 最近の成約の水準に合わせる補正と、タワーの所在階の補正
@@ -748,6 +772,7 @@ const content = {
     drawChart(T.chartMansion(mName), by.map((a) => (a.length >= 5 ? median(a) : null)).slice(0, last + 1));
     $('r-source').textContent = T.source(qLabel(meta.quarters[last]));
     prefill('mansion', placeLabel(d.code, dist >= 0 ? d.districts[dist] : b?.d ?? ''), T.summary(mid, lo, hi, comps.length));
+    lastRun = { kind: 'mansion', muni: d.code, mode: byBuilding ? 'building' : 'area', result: 'estimate', building: byBuilding ? b!.n : '', floor: floorAdj !== 1 };
   }
 
   /** 戸建て・土地：価格は出さず、市区町村の土地1㎡あたりの推移だけ見せる */
@@ -762,6 +787,7 @@ const content = {
     $('r-source').textContent = T.sourceTrend(k, qLabel(meta.quarters[meta.last[k]]));
     $('r-next-text').innerHTML = T.nextTrend(k);
     prefill(k, name, '');
+    lastRun = { kind: k, muni: muniSel.value, mode: 'trend', result: 'trend', building: '', floor: false };
   }
 
   function drawChart(title: string, vals: (number | null)[]) {
