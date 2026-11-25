@@ -8,9 +8,9 @@ export const postLocale = (post: Post): Locale => post.id.split('/')[0] as Local
 export const postSlug = (post: Post): string => post.id.split('/').slice(1).join('/');
 export const postPath = (post: Post): string => localePath(postLocale(post), `/blog/${postSlug(post)}/`);
 
-/** 指定ロケールの公開記事を新しい順で返す */
+/** 指定ロケールの公開記事を新しい順で返す（開発サーバーでは下書きも含める） */
 export async function getPosts(locale: Locale): Promise<Post[]> {
-  const posts = await getCollection('blog', ({ id, data }) => !data.draft && id.startsWith(`${locale}/`));
+  const posts = await getCollection('blog', ({ id, data }) => (!data.draft || import.meta.env.DEV) && id.startsWith(`${locale}/`));
   return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
@@ -18,6 +18,6 @@ export async function getPosts(locale: Locale): Promise<Post[]> {
 export async function getAlternatePath(post: Post): Promise<string | null> {
   const other = otherLocale(postLocale(post));
   const slug = postSlug(post);
-  const candidates = await getCollection('blog', ({ id, data }) => !data.draft && id === `${other}/${slug}`);
+  const candidates = await getCollection('blog', ({ id, data }) => (!data.draft || import.meta.env.DEV) && id === `${other}/${slug}`);
   return candidates.length > 0 ? localePath(other, `/blog/${slug}/`) : null;
 }
