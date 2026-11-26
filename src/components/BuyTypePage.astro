@@ -100,6 +100,11 @@ const jsonLd = [
         <article class="qa">
           <h2>{s.q}</h2>
           <p class="qa-answer"><strong>{s.a}</strong></p>
+          {s.figure && (
+            <figure class="type-figure">
+              <img src={s.figure.src} alt={s.figure.alt} width={s.figure.width} height={s.figure.height} loading="lazy" decoding="async" />
+            </figure>
+          )}
           {s.table && (
             <p class="type-table-caption" aria-hidden="true">{s.table.caption}</p>
             <div class="type-table-wrap">
@@ -224,6 +229,16 @@ const jsonLd = [
   }
   .type-breadcrumb a {
     color: inherit;
+  }
+  .type-figure {
+    margin: 1.5rem 0;
+  }
+  .type-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
   }
   .type-table-wrap {
     overflow-x: auto;

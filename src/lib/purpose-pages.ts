@@ -150,6 +150,7 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
               '雨漏り・シロアリ・給排水管の状態と、修繕・リフォームの履歴',
               '耐震性（1981年5月以前の旧耐震基準の建物かどうか）と、リフォーム費用の見込み',
             ],
+            links: [{ label: '川崎・横浜の中古戸建て購入（区別の相場・土地と建物の確認）', href: '/buy/chuko-kodate/' }],
           },
           {
             q: '気になる物件があれば、その物件を仲介してもらえますか？',
@@ -347,6 +348,7 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
             'Leaks, termites, plumbing, and the history of repairs and renovations',
             'Earthquake resistance (whether it was built to the pre-June 1981 standard) and expected renovation costs',
           ],
+          links: [{ label: 'Buying a resale house in Kawasaki or Yokohama (prices by ward, land and building checks)', href: '/en/buy/resale-house/' }],
         },
         {
           q: 'Can you handle a property I found elsewhere?',
