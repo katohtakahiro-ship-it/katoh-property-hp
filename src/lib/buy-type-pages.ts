@@ -6,7 +6,7 @@
 import { siteFor } from '../config/site';
 import type { Locale } from '../i18n';
 
-export type BuyTypeKey = 'chuko-mansion' | 'chuko-mansion-tokyo' | 'chuko-kodate';
+export type BuyTypeKey = 'chuko-mansion' | 'chuko-mansion-tokyo' | 'chuko-kodate' | 'chuko-kodate-tokyo';
 
 export interface TypeSection {
   /** 質問文の見出し */
@@ -56,6 +56,7 @@ export const BUY_TYPE_PATH: Record<BuyTypeKey, Record<Locale, string>> = {
   'chuko-mansion': { ja: '/buy/chuko-mansion/', en: '/en/buy/resale-condo/' },
   'chuko-mansion-tokyo': { ja: '/buy/chuko-mansion/tokyo-23ku/', en: '/en/buy/resale-condo/tokyo/' },
   'chuko-kodate': { ja: '/buy/chuko-kodate/', en: '/en/buy/resale-house/' },
+  'chuko-kodate-tokyo': { ja: '/buy/chuko-kodate/tokyo-23ku/', en: '/en/buy/resale-house/tokyo/' },
 };
 
 /** 国土交通省 不動産情報ライブラリ（成約価格情報）2025年1〜12月、中古マンション等の成約㎡単価の中央値（当社集計） */
@@ -260,6 +261,83 @@ const HOUSE_ROWS_EN: string[][] = [
   ['Minami Ward, Yokohama', '¥32,000,000', '100 m²', '95 m²', '25 yrs', '103'],
 ];
 
+/** 東京23区の中古戸建て。2025年1〜12月、宅地（土地と建物）のうち2023年以前に建築された建物の中央値（当社集計）。千代田区は該当なし */
+const TOKYO_HOUSE_ROWS_JA: string[][] = [
+  ['東京23区（全体）', '6,000万円', '80㎡', '95㎡', '築20年', '3,585件'],
+  ['港区', '1億8,500万円', '65㎡', '107.5㎡', '築26年', '20件'],
+  ['中央区', '1億4,650万円', '82.5㎡', '115㎡', '築52年', '4件'],
+  ['渋谷区', '1億3,500万円', '62.5㎡', '92.5㎡', '築22.5年', '54件'],
+  ['目黒区', '1億3,000万円', '80㎡', '100㎡', '築18年', '119件'],
+  ['文京区', '1億1,000万円', '65㎡', '95㎡', '築16年', '63件'],
+  ['新宿区', '9,200万円', '65㎡', '90㎡', '築21年', '70件'],
+  ['世田谷区', '9,000万円', '95㎡', '100㎡', '築17年', '481件'],
+  ['品川区', '8,050万円', '60㎡', '87.5㎡', '築19年', '116件'],
+  ['豊島区', '7,700万円', '65㎡', '90㎡', '築18.5年', '90件'],
+  ['杉並区', '7,500万円', '95㎡', '95㎡', '築20.5年', '286件'],
+  ['台東区', '7,300万円', '60㎡', '95㎡', '築21年', '15件'],
+  ['中野区', '6,500万円', '70㎡', '95㎡', '築23年', '115件'],
+  ['大田区', '6,400万円', '70㎡', '90㎡', '築17年', '290件'],
+  ['江東区', '5,900万円', '65㎡', '95㎡', '築20年', '78件'],
+  ['北区', '5,700万円', '60㎡', '85㎡', '築16.5年', '116件'],
+  ['荒川区', '5,500万円', '60㎡', '90㎡', '築17年', '59件'],
+  ['練馬区', '5,400万円', '100㎡', '95㎡', '築22年', '447件'],
+  ['板橋区', '5,350万円', '80㎡', '95㎡', '築23年', '190件'],
+  ['墨田区', '5,100万円', '55㎡', '85㎡', '築17年', '77件'],
+  ['江戸川区', '4,200万円', '75㎡', '90㎡', '築22年', '346件'],
+  ['足立区', '3,900万円', '80㎡', '95㎡', '築19年', '331件'],
+  ['葛飾区', '3,850万円', '70㎡', '85㎡', '築20年', '218件'],
+];
+
+const TOKYO_HOUSE_ROWS_EN: string[][] = [
+  ['Tokyo 23 wards (all)', '¥60,000,000', '80 m²', '95 m²', '20 yrs', '3,585'],
+  ['Minato', '¥185,000,000', '65 m²', '107.5 m²', '26 yrs', '20'],
+  ['Chuo', '¥146,500,000', '82.5 m²', '115 m²', '52 yrs', '4'],
+  ['Shibuya', '¥135,000,000', '62.5 m²', '92.5 m²', '22.5 yrs', '54'],
+  ['Meguro', '¥130,000,000', '80 m²', '100 m²', '18 yrs', '119'],
+  ['Bunkyo', '¥110,000,000', '65 m²', '95 m²', '16 yrs', '63'],
+  ['Shinjuku', '¥92,000,000', '65 m²', '90 m²', '21 yrs', '70'],
+  ['Setagaya', '¥90,000,000', '95 m²', '100 m²', '17 yrs', '481'],
+  ['Shinagawa', '¥80,500,000', '60 m²', '87.5 m²', '19 yrs', '116'],
+  ['Toshima', '¥77,000,000', '65 m²', '90 m²', '18.5 yrs', '90'],
+  ['Suginami', '¥75,000,000', '95 m²', '95 m²', '20.5 yrs', '286'],
+  ['Taito', '¥73,000,000', '60 m²', '95 m²', '21 yrs', '15'],
+  ['Nakano', '¥65,000,000', '70 m²', '95 m²', '23 yrs', '115'],
+  ['Ota', '¥64,000,000', '70 m²', '90 m²', '17 yrs', '290'],
+  ['Koto', '¥59,000,000', '65 m²', '95 m²', '20 yrs', '78'],
+  ['Kita', '¥57,000,000', '60 m²', '85 m²', '16.5 yrs', '116'],
+  ['Arakawa', '¥55,000,000', '60 m²', '90 m²', '17 yrs', '59'],
+  ['Nerima', '¥54,000,000', '100 m²', '95 m²', '22 yrs', '447'],
+  ['Itabashi', '¥53,500,000', '80 m²', '95 m²', '23 yrs', '190'],
+  ['Sumida', '¥51,000,000', '55 m²', '85 m²', '17 yrs', '77'],
+  ['Edogawa', '¥42,000,000', '75 m²', '90 m²', '22 yrs', '346'],
+  ['Adachi', '¥39,000,000', '80 m²', '95 m²', '19 yrs', '331'],
+  ['Katsushika', '¥38,500,000', '70 m²', '85 m²', '20 yrs', '218'],
+];
+
+const TOKYO_HOUSE_COMPARE_JA: string[][] = [
+  ['東京23区（全体）', '6,000万円', '80㎡', '築20年'],
+  ['東京都世田谷区', '9,000万円', '95㎡', '築17年'],
+  ['東京都大田区', '6,400万円', '70㎡', '築17年'],
+  ['川崎市中原区（武蔵小杉）', '5,700万円', '65㎡', '築12年'],
+  ['横浜市港北区', '5,500万円', '110㎡', '築20年'],
+  ['川崎市高津区', '4,500万円', '80㎡', '築12年'],
+  ['川崎市幸区', '4,400万円', '60㎡', '築13年'],
+  ['川崎市（全体）', '4,400万円', '105㎡', '築19年'],
+  ['横浜市（全体）', '4,000万円', '130㎡', '築23年'],
+];
+
+const TOKYO_HOUSE_COMPARE_EN: string[][] = [
+  ['Tokyo 23 wards (all)', '¥60,000,000', '80 m²', '20 yrs'],
+  ['Setagaya, Tokyo', '¥90,000,000', '95 m²', '17 yrs'],
+  ['Ota, Tokyo', '¥64,000,000', '70 m²', '17 yrs'],
+  ['Nakahara Ward, Kawasaki (Musashikosugi)', '¥57,000,000', '65 m²', '12 yrs'],
+  ['Kohoku Ward, Yokohama', '¥55,000,000', '110 m²', '20 yrs'],
+  ['Takatsu Ward, Kawasaki', '¥45,000,000', '80 m²', '12 yrs'],
+  ['Saiwai Ward, Kawasaki', '¥44,000,000', '60 m²', '13 yrs'],
+  ['Kawasaki (whole city)', '¥44,000,000', '105 m²', '19 yrs'],
+  ['Yokohama (whole city)', '¥40,000,000', '130 m²', '23 yrs'],
+];
+
 const API_NOTICE_JA =
   '成約単価は、国土交通省「不動産情報ライブラリ」の成約価格情報（API）を用いて当社が集計・加工したものです。このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません。';
 const API_NOTICE_EN =
@@ -387,7 +465,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
         serviceType: '中古マンションの購入仲介（東京23区）',
         areaServed: [{ type: 'State', name: '東京都' }],
         parent: 'chuko-mansion',
-        seeAlso: ['chuko-mansion'],
+        seeAlso: ['chuko-mansion', 'chuko-kodate-tokyo'],
         sections: [
           {
             q: '東京23区の中古マンションの仲介手数料はいくらですか？',
@@ -487,7 +565,10 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
               note: '出典：国土交通省 不動産情報ライブラリ（成約価格情報）をもとに当社集計。2025年1〜12月、宅地（土地と建物）のうち2023年以前に建築された建物。各列はそれぞれの中央値で、同じ1件の物件を表すものではありません。件数が少ない区（横浜市西区・中区など）は振れ幅が大きくなります。',
             },
             body: ['川崎市中原区・幸区は土地が60〜65㎡と狭く、築年数も12〜13年と新しめです。横浜市都筑区・青葉区や川崎市麻生区は土地が160〜170㎡と広く、築20年を超える物件が中心です。価格だけでなく、土地の広さと築年数をあわせて比べるのがポイントです。'],
-            links: [{ label: 'リーマンショック前と比べて、マンション・一戸建て・土地の価格はどれだけ上がった？（記事）', href: '/blog/lehman-corona-mansion-kodate-tochi/' }],
+            links: [
+              { label: 'リーマンショック前と比べて、マンション・一戸建て・土地の価格はどれだけ上がった？（記事）', href: '/blog/lehman-corona-mansion-kodate-tochi/' },
+              { label: '東京23区の中古戸建て相場と、川崎・横浜との比較', href: '/buy/chuko-kodate/tokyo-23ku/' },
+            ],
           },
           {
             q: '中古戸建てと中古マンションは、何が違いますか？',
@@ -565,7 +646,101 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
         relatedSlugs: ['lehman-corona-mansion-kodate-tochi', 'ogataken-sumai-sagashi', 'portal-bukken-url-chukai'],
         notes: [API_NOTICE_JA_HOUSE],
         ctaTitle: '中古戸建て購入のご相談',
-        seeAlso: ['chuko-mansion'],
+        seeAlso: ['chuko-kodate-tokyo', 'chuko-mansion'],
+      },
+      'chuko-kodate-tokyo': {
+        key: 'chuko-kodate-tokyo',
+        path: BUY_TYPE_PATH['chuko-kodate-tokyo'].ja,
+        label: '東京23区',
+        title: '東京23区で中古戸建てを買う方へ｜仲介手数料は法定上限の半額',
+        description: `東京23区の中古戸建て（中古一戸建て）の購入を、仲介手数料${S.fees.sale}で仲介します。23区の区別の成約価格・土地面積・築年数（2025年、国土交通省データ）を掲載。旗竿地・セットバック・防火地域など、23区の戸建てならではの確認点も説明します。来店不要、内見は現地でご案内します。`,
+        eyebrow: 'Resale Houses in Tokyo',
+        lead: `東京23区の中古戸建ての購入を、仲介手数料${S.fees.sale}で仲介します。価格は国の成約データで確かめ、接道や旗竿地など、23区の土地ならではの条件も確認してから判断します。`,
+        serviceType: '中古戸建ての購入仲介（東京23区）',
+        sections: [
+          {
+            q: '東京23区の中古戸建ての仲介手数料はいくらですか？',
+            a: `${S.fees.sale}です。6,000万円の中古戸建てなら 1,023,000円（税込）で、法定上限（2,046,000円）との差は 1,023,000円になります。`,
+            body: ['率は物件によらず同じで、ローン事務代行手数料などの名目の費用はいただきません。費用が発生するのは成約時のみです。'],
+          },
+          {
+            q: '東京23区の中古戸建て相場はどのくらいですか？',
+            a: '国土交通省の成約価格データを当社で集計すると、2025年に成約した東京23区の中古戸建て（築2年以上）の価格の中央値は6,000万円で、土地は80㎡、築20年でした。区別では港区（1億8,500万円）、渋谷区（1億3,500万円）、目黒区（1億3,000万円）が高く、葛飾区（3,850万円）、足立区（3,900万円）が低くなっています。',
+            figure: {
+              src: '/images/buy/chuko-kodate-tokyo-image.png',
+              alt: '東京23区の中古戸建てのよくある姿のイメージ（2025年成約の中央値）。東京23区全体：成約価格6,000万円、土地80㎡、延床95㎡、築20年。目黒区：1億3,000万円、土地80㎡、延床100㎡、築18年。品川区：8,050万円、土地60㎡、延床87.5㎡、築19年（3階建てのイメージ）。大田区：6,400万円、土地70㎡、延床90㎡、築17年。',
+              width: 1200,
+              height: 675,
+            },
+            table: {
+              caption: '東京23区の中古戸建ての成約価格（2025年、区別の中央値）',
+              head: ['区', '成約価格（中央値）', '土地面積', '延床面積', '築年数', '件数'],
+              rows: TOKYO_HOUSE_ROWS_JA,
+              note: '出典：国土交通省 不動産情報ライブラリ（成約価格情報）をもとに当社集計。2025年1〜12月、宅地（土地と建物）のうち2023年以前に建築された建物。各列はそれぞれの中央値で、同じ1件の物件を表すものではありません。千代田区は該当する成約がなく、件数が少ない区（中央区・台東区・港区など）は振れ幅が大きくなります。',
+            },
+            body: ['都心の区は土地が60〜65㎡ほどでも1億円を超えます。世田谷区・杉並区・練馬区は土地が95〜100㎡と広め、足立区・葛飾区・江戸川区は4,000万円前後です。価格だけでなく、土地の広さと築年数をあわせて比べるのがポイントです。'],
+            links: [{ label: 'リーマンショック前と比べて、マンション・一戸建て・土地の価格はどれだけ上がった？（記事）', href: '/blog/lehman-corona-mansion-kodate-tochi/' }],
+          },
+          {
+            q: '神奈川県と比べると、価格はどう違いますか？',
+            a: '2025年の成約価格の中央値は、東京23区全体の6,000万円に対して、川崎市全体は4,400万円、横浜市全体は4,000万円で、1,600万〜2,000万円ほど低い水準です。武蔵小杉のある川崎市中原区は5,700万円で、土地は65㎡と狭いものの築12年と新しめです。',
+            table: {
+              caption: '東京23区と川崎市・横浜市の中古戸建ての比較（2025年、中央値）',
+              head: ['市区', '成約価格（中央値）', '土地面積', '築年数'],
+              rows: TOKYO_HOUSE_COMPARE_JA,
+              note: '出典：国土交通省 不動産情報ライブラリ（成約価格情報）をもとに当社集計。2025年1〜12月、2023年以前に建築された建物。広さ・築年数の違いは調整していません。',
+            },
+            body: [
+              '多摩川を挟んだ隣どうしでも差があります。大田区（6,400万円）と向かい合う川崎市幸区は4,400万円、世田谷区（9,000万円）と接する川崎市高津区は4,500万円です。東急東横線・田園都市線や JR 南武線を使えば、渋谷・品川・東京方面へ通える駅も多くあります。',
+              '当社は川崎市・横浜市を主戦場にしています。23区で探していて予算が合わないときは、通勤時間を条件に川崎・横浜の物件もあわせてご提案します。',
+            ],
+            links: [{ label: '川崎・横浜で中古戸建てを買う（全25区の相場）', href: '/buy/chuko-kodate/' }],
+          },
+          {
+            q: '23区の中古戸建てで、特に確認することは何ですか？',
+            a: '土地が狭く、道路も狭い地域が多いため、接道とセットバック、旗竿地の条件、防火地域・準防火地域の制限を確認します。今と同じ大きさの家を建て直せるかが判断の分かれ目です。',
+            list: [
+              '接道とセットバック：幅4m未満の道路（いわゆる2項道路）に面する場合、建て替えで敷地の一部を道路として下げる必要があるか',
+              '旗竿地（路地状敷地）：通路部分の幅と長さが、東京都建築安全条例の基準を満たしているか（基準は要確認）',
+              '防火地域・準防火地域：建て替えのときに求められる構造と、その費用',
+              '狭小地・3階建て：斜線制限や日影規制などで、同じ大きさの家を建て直せるか',
+              '境界と越境：隣家との距離が近いため、塀・屋根・配管などの越境がないか',
+            ],
+            body: ['法令上の制限は物件ごとに区役所などで調べ、重要事項説明でご説明します。主に確認するのは次の点です。'],
+          },
+          {
+            q: '建物の状態や耐震性は、どう確認しますか？',
+            a: '建築士による建物状況調査（インスペクション）で傷み具合を確かめ、建築確認の日付で耐震基準を確認します。',
+            body: ['1981年6月1日以降に建築確認を受けた「新耐震基準」の建物かどうかが一つの目安で、木造住宅は2000年6月に強化された基準に沿っているかも確認します。建物状況調査には売主様の承諾が必要です。住宅ローン減税の築年数などの要件もあわせて確認します（要件は要確認）。'],
+          },
+          {
+            q: 'SUUMO などで見つけた23区の中古戸建ても仲介してもらえますか？',
+            a: 'はい。物件の URL をお送りください。売買物件の多くは不動産会社どうしの情報網（レインズ）で共有されていますので、原則として当社から購入の申込ができます。',
+            body: ['売主側の会社だけで扱う物件もありますので、その場合は確認のうえお伝えします。内見は現地でお待ち合わせしてご案内します。'],
+            links: [{ label: 'SUUMOで見つけた物件、別の不動産会社で買える？（記事）', href: '/blog/portal-bukken-url-chukai/' }],
+          },
+        ],
+        steps: [
+          { title: 'お問い合わせ', body: '希望エリア・予算・時期や、気になる物件の URL を、下のフォームか LINE でお送りください。' },
+          { title: '相場と資金計画', body: '成約価格データで相場をご説明し、住宅ローンの事前審査のタイミングをご案内します。' },
+          { title: '内見と現地の確認', body: '現地で物件をご案内し、接道・セットバック・境界と建物の状態を確認します。必要に応じて建物状況調査をご相談します。' },
+          { title: '購入申込・契約', body: '価格や条件の交渉、重要事項説明、売買契約を進めます。' },
+          { title: '決済・お引渡し', body: `仲介手数料は${S.fees.sale}。ローン実行と登記手続きまでサポートします。` },
+        ],
+        faq: [
+          { q: '東京23区の中古戸建ても仲介手数料は半額ですか？', a: `はい。${S.fees.sale}です。6,000万円の物件なら1,023,000円（税込）で、法定上限との差は1,023,000円です。` },
+          { q: '仲介手数料が半額になる条件はありますか？', a: S.fees.conditionFaq.buy },
+          { q: '東京23区の中古戸建て相場は？', a: '国土交通省の成約価格データを当社で集計すると、2025年に成約した中古戸建て（築2年以上）の価格の中央値は23区全体で6,000万円（土地80㎡、築20年）です。港区1億8,500万円、渋谷区1億3,500万円、目黒区1億3,000万円が高くなっています。' },
+          { q: '23区で、土地の広い中古戸建てが多いのはどこですか？', a: '2025年に成約した中古戸建ての土地面積の中央値では、練馬区（100㎡）、世田谷区・杉並区（95㎡）が広めです。都心の区は60〜65㎡ほどの物件が中心で、価格は1億円を超える区もあります。' },
+          { q: '旗竿地とは何ですか？', a: '道路から細い通路を通って奥の敷地に入る形の土地です。価格は安めですが、通路の幅や長さによっては建て替えに制限があるため、東京都建築安全条例の基準を満たしているかを確認します（基準は要確認）。' },
+          { q: '来店は必要ですか？', a: '不要です。ご相談から契約手続きまでフォーム・LINE・オンラインで進めます。内見は現地でご案内します。' },
+        ],
+        relatedSlugs: ['lehman-corona-mansion-kodate-tochi', 'portal-bukken-url-chukai', 'chukai-tesuryo-yasuku-osaeru'],
+        notes: [API_NOTICE_JA_HOUSE],
+        ctaTitle: '東京23区の中古戸建て購入のご相談',
+        areaServed: [{ type: 'State', name: '東京都' }],
+        parent: 'chuko-kodate',
+        seeAlso: ['chuko-mansion-tokyo'],
       },
     };
   }
@@ -685,7 +860,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
       serviceType: 'Brokerage for buying resale condominiums (Tokyo 23 wards)',
       areaServed: [{ type: 'State', name: 'Tokyo' }],
       parent: 'chuko-mansion',
-      seeAlso: ['chuko-mansion'],
+      seeAlso: ['chuko-mansion', 'chuko-kodate-tokyo'],
       sections: [
         {
           q: 'How much is the brokerage fee for a resale condominium in Tokyo?',
@@ -785,7 +960,10 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
             note: 'Source: our analysis of the Real Estate Information Library (transaction prices), Ministry of Land, Infrastructure, Transport and Tourism. January–December 2025, land with a building built in 2023 or earlier. Each column is its own median and does not describe a single property. Wards with few deals (such as Nishi and Naka in Yokohama) vary more.',
           },
           body: ['In Nakahara and Saiwai in Kawasaki, plots are small (60–65 m²) and houses fairly new (12–13 years). In Tsuzuki and Aoba in Yokohama and Asao in Kawasaki, plots are large (160–170 m²) and most houses are over 20 years old. Compare price together with land size and building age.'],
-          links: [{ label: 'How much have condo, house and land prices risen since before the 2008 financial crisis? (article)', href: '/en/blog/lehman-corona-mansion-kodate-tochi/' }],
+          links: [
+            { label: 'How much have condo, house and land prices risen since before the 2008 financial crisis? (article)', href: '/en/blog/lehman-corona-mansion-kodate-tochi/' },
+            { label: 'Resale house prices in Tokyo’s 23 wards, compared with Kawasaki and Yokohama', href: '/en/buy/resale-house/tokyo/' },
+          ],
         },
         {
           q: 'How is a resale house different from a resale condominium?',
@@ -863,7 +1041,101 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
       relatedSlugs: ['lehman-corona-mansion-kodate-tochi', 'ogataken-sumai-sagashi', 'portal-bukken-url-chukai'],
       notes: [API_NOTICE_EN_HOUSE],
       ctaTitle: 'Ask about buying a resale house',
-      seeAlso: ['chuko-mansion'],
+      seeAlso: ['chuko-kodate-tokyo', 'chuko-mansion'],
+    },
+    'chuko-kodate-tokyo': {
+      key: 'chuko-kodate-tokyo',
+      path: BUY_TYPE_PATH['chuko-kodate-tokyo'].en,
+      label: 'Tokyo 23 wards',
+      title: 'Buying a resale house in Tokyo’s 23 wards | Brokerage fee at half the legal maximum',
+      description: `We help you buy a resale (pre-owned) house in Tokyo’s 23 wards with a brokerage fee of ${S.fees.sale}. Closed prices, land area and building age by ward (2025, government data), and what to check on a Tokyo house: flag-shaped plots, setbacks and fire zones. No office visit needed; viewings on site.`,
+      eyebrow: 'Resale Houses in Tokyo',
+      lead: `We help you buy a resale house in Tokyo’s 23 wards with a brokerage fee of ${S.fees.sale}. We check prices against government transaction data, and check the land conditions typical of the 23 wards, such as road access and flag-shaped plots, before you decide.`,
+      serviceType: 'Brokerage for buying resale houses (Tokyo 23 wards)',
+      sections: [
+        {
+          q: 'How much is the brokerage fee for a resale house in Tokyo’s 23 wards?',
+          a: `${S.fees.sale}. On a ¥60 million house, the fee is ¥1,023,000 including tax, ¥1,023,000 less than the legal maximum (¥2,046,000).`,
+          body: ['The rate is the same for every property, and we charge no extra items such as a loan handling fee. You pay only when a deal closes.'],
+        },
+        {
+          q: 'What do resale houses cost in Tokyo’s 23 wards?',
+          a: 'By our count of the Ministry of Land, Infrastructure, Transport and Tourism’s transaction data, the median price of resale houses (two or more years old) that closed in 2025 in the 23 wards was ¥60,000,000, with 80 m² of land and 20 years of age. By ward, Minato (¥185,000,000), Shibuya (¥135,000,000) and Meguro (¥130,000,000) were the highest, and Katsushika (¥38,500,000) and Adachi (¥39,000,000) the lowest.',
+          figure: {
+            src: '/images/buy/chuko-kodate-tokyo-image-en.png',
+            alt: 'Illustration of a typical resale house in Tokyo’s 23 wards (2025 medians). All 23 wards: ¥60.0M, land 80 m², floor area 95 m², 20 years old. Meguro: ¥130.0M, land 80 m², floor 100 m², 18 years. Shinagawa: ¥80.5M, land 60 m², floor 87.5 m², 19 years (drawn as 3 storeys). Ota: ¥64.0M, land 70 m², floor 90 m², 17 years.',
+            width: 1200,
+            height: 675,
+          },
+          table: {
+            caption: 'Resale house prices in Tokyo’s 23 wards (2025, median by ward)',
+            head: ['Ward', 'Closed price (median)', 'Land area', 'Floor area', 'Building age', 'Deals'],
+            rows: TOKYO_HOUSE_ROWS_EN,
+            note: 'Source: our analysis of the Real Estate Information Library (transaction prices), Ministry of Land, Infrastructure, Transport and Tourism. January–December 2025, land with a building built in 2023 or earlier. Each column is its own median and does not describe a single property. Chiyoda had no such deals; wards with few deals (such as Chuo, Taito and Minato) vary more.',
+          },
+          body: ['In central wards, houses on 60–65 m² of land exceed ¥100 million. Setagaya, Suginami and Nerima have larger plots (95–100 m²), while Adachi, Katsushika and Edogawa are around ¥40 million. Compare price together with land size and building age.'],
+          links: [{ label: 'How much have condo, house and land prices risen since before the 2008 financial crisis? (article)', href: '/en/blog/lehman-corona-mansion-kodate-tochi/' }],
+        },
+        {
+          q: 'How do prices compare with Kanagawa?',
+          a: 'The 2025 median was ¥60,000,000 in the 23 wards, against ¥44,000,000 in Kawasaki and ¥40,000,000 in Yokohama, about ¥16–20 million lower. Nakahara Ward in Kawasaki, home to Musashikosugi, was ¥57,000,000, with a smaller plot (65 m²) but newer houses (12 years).',
+          table: {
+            caption: 'Resale houses: Tokyo’s 23 wards vs Kawasaki and Yokohama (2025, medians)',
+            head: ['Area', 'Closed price (median)', 'Land area', 'Building age'],
+            rows: TOKYO_HOUSE_COMPARE_EN,
+            note: 'Source: our analysis of the Real Estate Information Library (transaction prices), MLIT. January–December 2025, buildings built in 2023 or earlier. Not adjusted for size or age.',
+          },
+          body: [
+            'Neighbors across the Tama River differ too. Saiwai in Kawasaki, facing Ota (¥64,000,000), was ¥44,000,000, and Takatsu in Kawasaki, next to Setagaya (¥90,000,000), was ¥45,000,000. Many stations on the Tokyu Toyoko and Den-en-toshi lines and the JR Nambu Line give access to Shibuya, Shinagawa and central Tokyo.',
+            'Our home turf is Kawasaki and Yokohama. If your budget does not fit in the 23 wards, we can suggest houses in Kawasaki and Yokohama based on your commute.',
+          ],
+          links: [{ label: 'Buying a resale house in Kawasaki or Yokohama (prices for all 25 wards)', href: '/en/buy/resale-house/' }],
+        },
+        {
+          q: 'What should I check in particular on a house in the 23 wards?',
+          a: 'Plots and roads are narrow in many areas, so we check road access and setbacks, the conditions of flag-shaped plots, and fire-zone restrictions. The key question is whether you could rebuild a house of the same size.',
+          list: [
+            'Road access and setback: if the road is narrower than 4 m (a so-called Article 42-2 road), whether part of the plot must be given up when rebuilding',
+            'Flag-shaped plots: whether the width and length of the access strip meet the Tokyo Metropolitan Building Safety Ordinance (standards to be confirmed)',
+            'Fire and quasi-fire prevention zones: the structure required when rebuilding, and its cost',
+            'Small plots and three-storey houses: whether height-slope and shadow regulations allow a house of the same size',
+            'Boundaries and encroachment: with neighbors close by, whether walls, eaves or pipes cross the boundary',
+          ],
+          body: ['We look up the legal restrictions for each property with the ward office and explain them in the explanation of important matters. The main points are below.'],
+        },
+        {
+          q: 'How do you check the building’s condition and earthquake resistance?',
+          a: 'We check wear and damage with a building condition survey (inspection) by an architect, and the earthquake standard from the building confirmation date.',
+          body: ['One benchmark is whether building confirmation was granted on or after June 1, 1981 (the "new" earthquake standard); for wooden houses we also check whether the house follows the rules tightened in June 2000. An inspection needs the seller’s consent. We also check the mortgage tax deduction requirements, such as building age (requirements to be confirmed).'],
+        },
+        {
+          q: 'Can you handle a house in the 23 wards that I found on SUUMO?',
+          a: 'Yes. Send us the link. Most properties for sale are shared among agencies through the industry database (REINS), so in principle we can submit an offer on your behalf.',
+          body: ['Some listings are kept exclusively by the seller’s agent. We will check and tell you. Viewings take place on site.'],
+          links: [{ label: 'Found a property on SUUMO? Can another agency handle it? (article)', href: '/en/blog/portal-bukken-url-chukai/' }],
+        },
+      ],
+      steps: [
+        { title: 'Contact us', body: 'Send your preferred area, budget and timing, or a link to a property you like, via the form below or LINE.' },
+        { title: 'Market prices and financing', body: 'We explain prices with transaction data and guide you on mortgage pre-approval.' },
+        { title: 'Viewings and site checks', body: 'We show you the property on site and check road access, setbacks, boundaries and the building’s condition. We can arrange a building inspection if needed.' },
+        { title: 'Offer and contract', body: 'We negotiate price and conditions, then handle the explanation of important matters and the sales contract.' },
+        { title: 'Settlement and handover', body: `Brokerage fee: ${S.fees.sale}. We support you through loan execution and registration.` },
+      ],
+      faq: [
+        { q: 'Is the fee also half price for a house in Tokyo?', a: `Yes. ${S.fees.sale}. On a ¥60 million property, ¥1,023,000 including tax, ¥1,023,000 less than the legal maximum.` },
+        { q: 'Are there conditions for the half-price fee?', a: S.fees.conditionFaq.buy },
+        { q: 'What do resale houses cost in Tokyo’s 23 wards?', a: 'By our count of public transaction data, the median price of resale houses (two or more years old) that closed in 2025 was ¥60,000,000 in the 23 wards (land 80 m², 20 years old). Minato (¥185,000,000), Shibuya (¥135,000,000) and Meguro (¥130,000,000) were the highest.' },
+        { q: 'Which wards have resale houses with larger plots?', a: 'On the median land area of resale houses that closed in 2025, Nerima (100 m²), Setagaya and Suginami (95 m²) have larger plots. In central wards most houses sit on about 60–65 m², and prices in some wards exceed ¥100 million.' },
+        { q: 'What is a flag-shaped plot?', a: 'A plot reached from the road through a narrow access strip. Prices are lower, but depending on the strip’s width and length rebuilding may be restricted, so we check it against the Tokyo Metropolitan Building Safety Ordinance (standards to be confirmed).' },
+        { q: 'Do I need to visit an office?', a: 'No. Consultations and paperwork are handled via form, LINE and online meetings. Viewings take place on site.' },
+      ],
+      relatedSlugs: ['lehman-corona-mansion-kodate-tochi', 'portal-bukken-url-chukai', 'chukai-tesuryo-yasuku-osaeru'],
+      notes: [API_NOTICE_EN_HOUSE],
+      ctaTitle: 'Ask about buying a resale house in Tokyo',
+      areaServed: [{ type: 'State', name: 'Tokyo' }],
+      parent: 'chuko-kodate',
+      seeAlso: ['chuko-mansion-tokyo'],
     },
   };
 }

@@ -113,7 +113,7 @@ const jsonLd = [
                 <thead><tr>{s.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
                 <tbody>
                   {s.table.rows.map((r) => (
-                    <tr class:list={{ 'is-city': r[0].includes('全体') || r[0].includes('whole city') }}>
+                    <tr class:list={{ 'is-city': r[0].includes('全体') || r[0].includes('whole city') || r[0].includes('(all)') }}>
                       <th scope="row">{r[0]}</th>
                       {r.slice(1).map((c) => <td>{c}</td>)}
                     </tr>
