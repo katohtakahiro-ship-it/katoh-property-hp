@@ -1,12 +1,12 @@
 /**
  * 物件種別ページ（/buy/ の下。新築戸建て・中古マンション・中古戸建て）の内容。日英。
  * ルール（CLAUDE.md）: 見出しは質問文、直後に結論。料金・会社情報は site.ts の値を使う。「無料」は使わない。法令は要確認と書く。
- * 2026-11-13: 中古マンションから公開。2026-11-25: 中古戸建てを追加。新築戸建ては次に追加する。
+ * 2026-11-13: 中古マンションから公開。2026-11-25: 中古戸建て、2026-11-27: 東京23区の中古戸建て・新築戸建てを追加。
  */
 import { siteFor } from '../config/site';
 import type { Locale } from '../i18n';
 
-export type BuyTypeKey = 'chuko-mansion' | 'chuko-mansion-tokyo' | 'chuko-kodate' | 'chuko-kodate-tokyo';
+export type BuyTypeKey = 'shinchiku-kodate' | 'shinchiku-kodate-tokyo' | 'chuko-mansion' | 'chuko-mansion-tokyo' | 'chuko-kodate' | 'chuko-kodate-tokyo';
 
 export interface TypeSection {
   /** 質問文の見出し */
@@ -53,6 +53,8 @@ export interface BuyTypeContent {
 
 /** 日英で対になるパス */
 export const BUY_TYPE_PATH: Record<BuyTypeKey, Record<Locale, string>> = {
+  'shinchiku-kodate': { ja: '/buy/shinchiku-kodate/', en: '/en/buy/new-house/' },
+  'shinchiku-kodate-tokyo': { ja: '/buy/shinchiku-kodate/tokyo-23ku/', en: '/en/buy/new-house/tokyo/' },
   'chuko-mansion': { ja: '/buy/chuko-mansion/', en: '/en/buy/resale-condo/' },
   'chuko-mansion-tokyo': { ja: '/buy/chuko-mansion/tokyo-23ku/', en: '/en/buy/resale-condo/tokyo/' },
   'chuko-kodate': { ja: '/buy/chuko-kodate/', en: '/en/buy/resale-house/' },
@@ -336,6 +338,138 @@ const TOKYO_HOUSE_COMPARE_EN: string[][] = [
   ['Saiwai Ward, Kawasaki', '¥44,000,000', '60 m²', '13 yrs'],
   ['Kawasaki (whole city)', '¥44,000,000', '105 m²', '19 yrs'],
   ['Yokohama (whole city)', '¥40,000,000', '130 m²', '23 yrs'],
+];
+
+/** 新築・築浅の戸建て。2025年1〜12月、宅地（土地と建物）のうち2024年以降に建築された建物の中央値（当社集計） */
+const NEW_HOUSE_ROWS_JA: string[][] = [
+  ['川崎市（全体）', '5,100万円', '75㎡', '105㎡', '552件'],
+  ['川崎市中原区', '6,800万円', '60㎡', '105㎡', '47件'],
+  ['川崎市高津区', '5,800万円', '75㎡', '105㎡', '59件'],
+  ['川崎市幸区', '5,300万円', '55㎡', '100㎡', '55件'],
+  ['川崎市多摩区', '5,300万円', '85㎡', '105㎡', '98件'],
+  ['川崎市川崎区', '5,000万円', '60㎡', '105㎡', '107件'],
+  ['川崎市麻生区', '5,000万円', '125㎡', '100㎡', '76件'],
+  ['川崎市宮前区', '4,800万円', '102.5㎡', '100㎡', '110件'],
+  ['横浜市（全体）', '5,000万円', '110㎡', '105㎡', '2,030件'],
+  ['横浜市都筑区', '6,700万円', '120㎡', '105㎡', '28件'],
+  ['横浜市港北区', '6,450万円', '100㎡', '100㎡', '180件'],
+  ['横浜市青葉区', '6,300万円', '130㎡', '105㎡', '135件'],
+  ['横浜市西区', '5,950万円', '80㎡', '107.5㎡', '26件'],
+  ['横浜市緑区', '5,400万円', '130㎡', '105㎡', '96件'],
+  ['横浜市栄区', '5,300万円', '165㎡', '110㎡', '59件'],
+  ['横浜市鶴見区', '5,200万円', '92.5㎡', '105㎡', '156件'],
+  ['横浜市神奈川区', '5,200万円', '100㎡', '105㎡', '136件'],
+  ['横浜市金沢区', '5,000万円', '130㎡', '105㎡', '125件'],
+  ['横浜市旭区', '4,900万円', '125㎡', '100㎡', '197件'],
+  ['横浜市保土ケ谷区', '4,600万円', '115㎡', '100㎡', '132件'],
+  ['横浜市港南区', '4,600万円', '110㎡', '100㎡', '131件'],
+  ['横浜市瀬谷区', '4,600万円', '125㎡', '100㎡', '96件'],
+  ['横浜市南区', '4,500万円', '100㎡', '100㎡', '101件'],
+  ['横浜市磯子区', '4,500万円', '105㎡', '100㎡', '97件'],
+  ['横浜市泉区', '4,500万円', '110㎡', '100㎡', '101件'],
+  ['横浜市中区', '4,400万円', '75㎡', '95㎡', '37件'],
+  ['横浜市戸塚区', '4,400万円', '115㎡', '105㎡', '197件'],
+];
+
+const NEW_HOUSE_ROWS_EN: string[][] = [
+  ['Kawasaki (whole city)', '¥51,000,000', '75 m²', '105 m²', '552'],
+  ['Nakahara Ward, Kawasaki', '¥68,000,000', '60 m²', '105 m²', '47'],
+  ['Takatsu Ward, Kawasaki', '¥58,000,000', '75 m²', '105 m²', '59'],
+  ['Saiwai Ward, Kawasaki', '¥53,000,000', '55 m²', '100 m²', '55'],
+  ['Tama Ward, Kawasaki', '¥53,000,000', '85 m²', '105 m²', '98'],
+  ['Kawasaki Ward, Kawasaki', '¥50,000,000', '60 m²', '105 m²', '107'],
+  ['Asao Ward, Kawasaki', '¥50,000,000', '125 m²', '100 m²', '76'],
+  ['Miyamae Ward, Kawasaki', '¥48,000,000', '102.5 m²', '100 m²', '110'],
+  ['Yokohama (whole city)', '¥50,000,000', '110 m²', '105 m²', '2,030'],
+  ['Tsuzuki Ward, Yokohama', '¥67,000,000', '120 m²', '105 m²', '28'],
+  ['Kohoku Ward, Yokohama', '¥64,500,000', '100 m²', '100 m²', '180'],
+  ['Aoba Ward, Yokohama', '¥63,000,000', '130 m²', '105 m²', '135'],
+  ['Nishi Ward, Yokohama', '¥59,500,000', '80 m²', '107.5 m²', '26'],
+  ['Midori Ward, Yokohama', '¥54,000,000', '130 m²', '105 m²', '96'],
+  ['Sakae Ward, Yokohama', '¥53,000,000', '165 m²', '110 m²', '59'],
+  ['Tsurumi Ward, Yokohama', '¥52,000,000', '92.5 m²', '105 m²', '156'],
+  ['Kanagawa Ward, Yokohama', '¥52,000,000', '100 m²', '105 m²', '136'],
+  ['Kanazawa Ward, Yokohama', '¥50,000,000', '130 m²', '105 m²', '125'],
+  ['Asahi Ward, Yokohama', '¥49,000,000', '125 m²', '100 m²', '197'],
+  ['Hodogaya Ward, Yokohama', '¥46,000,000', '115 m²', '100 m²', '132'],
+  ['Konan Ward, Yokohama', '¥46,000,000', '110 m²', '100 m²', '131'],
+  ['Seya Ward, Yokohama', '¥46,000,000', '125 m²', '100 m²', '96'],
+  ['Minami Ward, Yokohama', '¥45,000,000', '100 m²', '100 m²', '101'],
+  ['Isogo Ward, Yokohama', '¥45,000,000', '105 m²', '100 m²', '97'],
+  ['Izumi Ward, Yokohama', '¥45,000,000', '110 m²', '100 m²', '101'],
+  ['Naka Ward, Yokohama', '¥44,000,000', '75 m²', '95 m²', '37'],
+  ['Totsuka Ward, Yokohama', '¥44,000,000', '115 m²', '105 m²', '197'],
+];
+
+/** 東京23区の新築・築浅の戸建て。2025年、2024年以降に建築。千代田・中央・港は該当なし、台東区（2件）は省略 */
+const TOKYO_NEW_HOUSE_ROWS_JA: string[][] = [
+  ['東京23区（全体）', '6,600万円', '80㎡', '100㎡', '1,662件'],
+  ['文京区', '1億4,000万円', '70㎡', '105㎡', '13件'],
+  ['目黒区', '1億4,000万円', '75㎡', '120㎡', '11件'],
+  ['渋谷区', '1億4,000万円', '65㎡', '105㎡', '9件'],
+  ['品川区', '1億500万円', '75㎡', '102.5㎡', '26件'],
+  ['豊島区', '8,950万円', '60㎡', '100㎡', '36件'],
+  ['新宿区', '8,700万円', '60㎡', '95㎡', '15件'],
+  ['世田谷区', '8,700万円', '95㎡', '95㎡', '125件'],
+  ['杉並区', '8,400万円', '90㎡', '90㎡', '127件'],
+  ['中野区', '7,900万円', '70㎡', '100㎡', '63件'],
+  ['大田区', '7,200万円', '60㎡', '100㎡', '117件'],
+  ['板橋区', '7,200万円', '80㎡', '100㎡', '113件'],
+  ['北区', '7,000万円', '70㎡', '105㎡', '100件'],
+  ['荒川区', '6,850万円', '55㎡', '102.5㎡', '22件'],
+  ['江東区', '6,700万円', '55㎡', '100㎡', '41件'],
+  ['墨田区', '6,450万円', '52.5㎡', '87.5㎡', '36件'],
+  ['練馬区', '6,400万円', '100㎡', '95㎡', '265件'],
+  ['江戸川区', '5,700万円', '75㎡', '100㎡', '196件'],
+  ['葛飾区', '5,200万円', '70㎡', '100㎡', '157件'],
+  ['足立区', '5,000万円', '75㎡', '100㎡', '188件'],
+];
+
+const TOKYO_NEW_HOUSE_ROWS_EN: string[][] = [
+  ['Tokyo 23 wards (all)', '¥66,000,000', '80 m²', '100 m²', '1,662'],
+  ['Bunkyo', '¥140,000,000', '70 m²', '105 m²', '13'],
+  ['Meguro', '¥140,000,000', '75 m²', '120 m²', '11'],
+  ['Shibuya', '¥140,000,000', '65 m²', '105 m²', '9'],
+  ['Shinagawa', '¥105,000,000', '75 m²', '102.5 m²', '26'],
+  ['Toshima', '¥89,500,000', '60 m²', '100 m²', '36'],
+  ['Shinjuku', '¥87,000,000', '60 m²', '95 m²', '15'],
+  ['Setagaya', '¥87,000,000', '95 m²', '95 m²', '125'],
+  ['Suginami', '¥84,000,000', '90 m²', '90 m²', '127'],
+  ['Nakano', '¥79,000,000', '70 m²', '100 m²', '63'],
+  ['Ota', '¥72,000,000', '60 m²', '100 m²', '117'],
+  ['Itabashi', '¥72,000,000', '80 m²', '100 m²', '113'],
+  ['Kita', '¥70,000,000', '70 m²', '105 m²', '100'],
+  ['Arakawa', '¥68,500,000', '55 m²', '102.5 m²', '22'],
+  ['Koto', '¥67,000,000', '55 m²', '100 m²', '41'],
+  ['Sumida', '¥64,500,000', '52.5 m²', '87.5 m²', '36'],
+  ['Nerima', '¥64,000,000', '100 m²', '95 m²', '265'],
+  ['Edogawa', '¥57,000,000', '75 m²', '100 m²', '196'],
+  ['Katsushika', '¥52,000,000', '70 m²', '100 m²', '157'],
+  ['Adachi', '¥50,000,000', '75 m²', '100 m²', '188'],
+];
+
+const TOKYO_NEW_HOUSE_COMPARE_JA: string[][] = [
+  ['東京23区（全体）', '6,600万円', '80㎡'],
+  ['東京都世田谷区', '8,700万円', '95㎡'],
+  ['東京都大田区', '7,200万円', '60㎡'],
+  ['川崎市中原区（武蔵小杉）', '6,800万円', '60㎡'],
+  ['横浜市港北区', '6,450万円', '100㎡'],
+  ['川崎市高津区', '5,800万円', '75㎡'],
+  ['川崎市幸区', '5,300万円', '55㎡'],
+  ['川崎市（全体）', '5,100万円', '75㎡'],
+  ['横浜市（全体）', '5,000万円', '110㎡'],
+];
+
+const TOKYO_NEW_HOUSE_COMPARE_EN: string[][] = [
+  ['Tokyo 23 wards (all)', '¥66,000,000', '80 m²'],
+  ['Setagaya, Tokyo', '¥87,000,000', '95 m²'],
+  ['Ota, Tokyo', '¥72,000,000', '60 m²'],
+  ['Nakahara Ward, Kawasaki (Musashikosugi)', '¥68,000,000', '60 m²'],
+  ['Kohoku Ward, Yokohama', '¥64,500,000', '100 m²'],
+  ['Takatsu Ward, Kawasaki', '¥58,000,000', '75 m²'],
+  ['Saiwai Ward, Kawasaki', '¥53,000,000', '55 m²'],
+  ['Kawasaki (whole city)', '¥51,000,000', '75 m²'],
+  ['Yokohama (whole city)', '¥50,000,000', '110 m²'],
 ];
 
 const API_NOTICE_JA =
@@ -646,7 +780,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
         relatedSlugs: ['lehman-corona-mansion-kodate-tochi', 'ogataken-sumai-sagashi', 'portal-bukken-url-chukai'],
         notes: [API_NOTICE_JA_HOUSE],
         ctaTitle: '中古戸建て購入のご相談',
-        seeAlso: ['chuko-kodate-tokyo', 'chuko-mansion'],
+        seeAlso: ['chuko-kodate-tokyo', 'shinchiku-kodate', 'chuko-mansion'],
       },
       'chuko-kodate-tokyo': {
         key: 'chuko-kodate-tokyo',
@@ -741,6 +875,222 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
         areaServed: [{ type: 'State', name: '東京都' }],
         parent: 'chuko-kodate',
         seeAlso: ['chuko-mansion-tokyo'],
+      },
+      'shinchiku-kodate': {
+        key: 'shinchiku-kodate',
+        path: BUY_TYPE_PATH['shinchiku-kodate'].ja,
+        label: '新築戸建て',
+        title: '川崎・横浜で新築戸建てを買う方へ｜仲介手数料は法定上限の半額',
+        description: `川崎市・横浜市の新築戸建て（建売住宅）の購入を、仲介手数料${S.fees.sale}で仲介します。区別の成約価格・土地面積（2025年、国土交通省データ）を掲載。値下げ交渉、建築中の物件の確認点、保証、住宅ローン減税の省エネ要件まで Q&A で説明します。SUUMO などで見つけた物件も URL を送るだけ。来店不要、内見は現地でご案内します。`,
+        eyebrow: 'New Houses',
+        lead: `SUUMO などで見つけた建売住宅も、URL を送るだけ。川崎市・横浜市を中心に、新築戸建ての購入を仲介手数料${S.fees.sale}で仲介します。`,
+        serviceType: '新築戸建ての購入仲介',
+        sections: [
+          {
+            q: '新築戸建ての仲介手数料はいくらですか？',
+            a: `${S.fees.sale}です。5,000万円（税抜）の新築戸建てなら 858,000円（税込）で、法定上限（1,716,000円）との差は 858,000円になります。`,
+            body: ['新築戸建ては建物の価格に消費税がかかります。仲介手数料は、消費税を除いた物件価格をもとに計算します。率は物件によらず同じで、ローン事務代行手数料などの名目の費用はいただきません。費用が発生するのは成約時のみです。'],
+          },
+          {
+            q: '川崎市・横浜市の新築戸建て相場はどのくらいですか？',
+            a: '国土交通省の成約価格データを当社で集計すると、2025年に成約した新築・築浅の戸建て（2024年以降に建築）の価格の中央値は、川崎市全体で5,100万円、横浜市全体で5,000万円でした。区別では、川崎市中原区（6,800万円）、横浜市都筑区（6,700万円）、港北区（6,450万円）が高くなっています。',
+            figure: {
+              src: '/images/buy/shinchiku-kodate-image.png',
+              alt: '川崎・横浜の新築戸建てのよくある姿のイメージ（2025年成約の中央値）。川崎市全体：成約価格5,100万円、土地75㎡、延床105㎡（3階建てのイメージ）。川崎市中原区：6,800万円、土地60㎡、延床105㎡（3階建てのイメージ）。横浜市全体：5,000万円、土地110㎡、延床105㎡。横浜市港北区：6,450万円、土地100㎡、延床100㎡。',
+              width: 1200,
+              height: 675,
+            },
+            table: {
+              caption: '川崎市・横浜市の新築・築浅の戸建ての成約価格（2025年、区別の中央値）',
+              head: ['市区', '成約価格（中央値）', '土地面積', '延床面積', '件数'],
+              rows: NEW_HOUSE_ROWS_JA,
+              note: '出典：国土交通省 不動産情報ライブラリ（成約価格情報）をもとに当社集計。2025年1〜12月、宅地（土地と建物）のうち2024年以降に建築された建物（未入居の新築のほか、築浅の物件を含みます）。各列はそれぞれの中央値で、同じ1件の物件を表すものではありません。件数が少ない区（横浜市西区・都筑区など）は振れ幅が大きくなります。',
+            },
+            body: ['川崎市は土地75㎡に延床105㎡と、狭い土地に3階建てを建てる物件が多いのが特徴です。横浜市は土地110㎡が中心で、2階建てが多くなります。'],
+          },
+          {
+            q: '新築戸建てと中古戸建ては、何が違いますか？',
+            a: '2025年の中央値で比べると、新築・築浅は中古より川崎市で700万円、横浜市で1,000万円ほど高く、土地は狭めです。大きな土地を分けて分譲する物件が多いためです。',
+            body: ['中古は土地が広く価格を抑えやすい一方、修繕やリフォームの費用がかかることがあります。新築は当面の修繕費が少なく、住宅ローン減税などの条件が有利になる場合があります。両方を比べてご検討いただけます。'],
+            links: [{ label: '川崎・横浜で中古戸建てを買う方へ（区別の相場・土地と建物の確認）', href: '/buy/chuko-kodate/' }],
+          },
+          {
+            q: '完成済みの建売住宅は値下げ交渉できますか？',
+            a: '物件や時期によっては交渉の余地があり、当社も少しでも良い条件で買えるよう、売主様との交渉に努めます。ただし、値下げをお約束するものではありません。',
+            body: ['完成から時間がたっている物件や、同じ分譲地で売れ残りが出ている物件は、相談しやすいことがあります。価格だけでなく、カーテンレールや網戸などのオプション工事、引渡しの時期といった条件面で調整できる場合もあります。周辺の成約価格を根拠にして交渉します。'],
+          },
+          {
+            q: '建築中（未完成）の物件を買うときは、何を確認しますか？',
+            a: '完成後の姿を書類で確かめます。建築確認済証、図面・仕様書、完成予定日と、手付金の扱いを確認します。',
+            list: [
+              '建築確認済証と、完成後の完了検査（検査済証）の予定',
+              '図面・仕様書と、標準仕様に含まれる設備・含まれないオプション',
+              '完成予定日と、遅れたときの扱い',
+              '手付金の保全措置（未完成の物件では、一定額を超える手付金に保全措置が必要とされています。金額の基準は要確認）',
+              '完成後の立会い（内覧会）で、傷や不具合を確認する機会があるか',
+            ],
+          },
+          {
+            q: '新築戸建ての保証や品質は、何で確認しますか？',
+            a: '住宅性能評価書の有無と、引渡し後の保証・アフターサービスの内容を確認します。新築住宅は、構造の主要な部分と雨水の浸入を防ぐ部分について、売主に10年の責任が定められています（詳細は物件ごとに要確認）。',
+            body: ['長期優良住宅の認定や、地盤調査・地盤改良の記録があるかも確認します。保証の範囲と期間は売主様によって異なりますので、契約前に書面でお伝えします。'],
+          },
+          {
+            q: '住宅ローン減税を受けるには、何に注意しますか？',
+            a: '2024年以降に建築確認を受けた新築住宅は、原則として省エネ基準に適合していないと住宅ローン減税の対象になりません。省エネ性能を示す書類があるかを確認します（要件は要確認）。',
+            body: ['長期優良住宅や ZEH 水準の住宅は、借入限度額が大きくなる場合があります。制度は年によって変わりますので、最新の要件を確認してご案内します。'],
+          },
+          {
+            q: '分譲地の土地については何を確認しますか？',
+            a: '前面道路の幅と私道の持分、隣地との境界、擁壁や高低差を確認します。分譲地では、開発でつくられた道路が私道になっていることがあります。',
+            body: ['確認の方法は中古戸建てと同じです。'],
+            links: [{ label: '土地で確認する4つのポイント（中古戸建てのページ）', href: '/buy/chuko-kodate/' }],
+          },
+          {
+            q: 'SUUMO などで見つけた新築戸建ても仲介してもらえますか？',
+            a: 'はい。物件の URL をお送りください。多くの建売住宅は、ほかの不動産会社の仲介でも購入できます。当社から購入の申込ができるかを確認します。',
+            body: ['分譲会社が自社だけで販売している物件など、仲介できない場合はその旨をお伝えします。先に分譲会社や掲載している会社へ問い合わせると、当社から申込ができなくなることがありますので、先に URL をお送りください。'],
+            links: [{ label: 'SUUMOで見つけた物件、別の不動産会社で買える？（記事）', href: '/blog/portal-bukken-url-chukai/' }],
+          },
+        ],
+        steps: [
+          { title: 'お問い合わせ', body: '希望エリア・予算・時期や、気になる物件の URL を、下のフォームか LINE でお送りください。' },
+          { title: '相場と資金計画', body: '成約価格データで相場をご説明し、住宅ローンの事前審査のタイミングをご案内します。' },
+          { title: '内見と書類の確認', body: '現地で物件をご案内し、建築確認・保証・土地の条件を確認します。建築中の物件は図面と仕様書で確かめます。' },
+          { title: '購入申込・交渉・契約', body: '価格や条件の交渉に努め、重要事項説明、売買契約を進めます。' },
+          { title: '立会い・決済・お引渡し', body: `完成後の立会いに同行し、決済・お引渡しまでサポートします。仲介手数料は${S.fees.sale}です。` },
+        ],
+        faq: [
+          { q: '新築戸建ての仲介手数料はいくらですか？', a: `${S.fees.sale}です。5,000万円（税抜）の物件なら858,000円（税込）で、法定上限との差は858,000円です。消費税を除いた物件価格をもとに計算します。` },
+          { q: '仲介手数料が半額になる条件はありますか？', a: S.fees.conditionFaq.buy },
+          { q: '川崎市と横浜市の新築戸建て相場は？', a: '国土交通省の成約価格データを当社で集計すると、2025年に成約した新築・築浅の戸建て（2024年以降に建築）の価格の中央値は、川崎市全体で5,100万円、横浜市全体で5,000万円です。区別では川崎市中原区が6,800万円、横浜市都筑区が6,700万円、港北区が6,450万円と高くなっています。' },
+          { q: '建売住宅は値下げ交渉できますか？', a: '物件や時期によっては交渉の余地があり、当社も良い条件で買えるよう交渉に努めます。ただし、値下げをお約束するものではありません。価格のほか、オプション工事や引渡し時期で調整できる場合もあります。' },
+          { q: '建築中の物件でも買えますか？', a: 'はい。建築確認済証、図面・仕様書、完成予定日と手付金の扱いを確認したうえで、契約を進めます。完成後は立会いで仕上がりを確認します。' },
+          { q: '来店は必要ですか？', a: '不要です。ご相談から契約手続きまでフォーム・LINE・オンラインで進めます。内見は現地でご案内します。' },
+        ],
+        relatedSlugs: ['portal-bukken-url-chukai', 'chukai-tesuryo-yasuku-osaeru', 'lehman-corona-mansion-kodate-tochi'],
+        notes: [API_NOTICE_JA_HOUSE],
+        ctaTitle: '新築戸建て購入のご相談',
+        seeAlso: ['chuko-kodate', 'chuko-mansion'],
+      },
+      'shinchiku-kodate-tokyo': {
+        key: 'shinchiku-kodate-tokyo',
+        path: BUY_TYPE_PATH['shinchiku-kodate-tokyo'].ja,
+        label: '東京23区',
+        title: '東京23区で新築戸建てを買う方へ｜仲介手数料は法定上限の半額',
+        description: `東京23区の新築戸建て（建売住宅）の購入を、仲介手数料${S.fees.sale}で仲介します。23区の区別の成約価格・土地面積（2025年、国土交通省データ）を掲載。値下げ交渉、建築中の物件、旗竿地・3階建てなど23区の分譲住宅ならではの確認点を Q&A で説明します。SUUMO などで見つけた物件も URL を送るだけ。来店不要、内見は現地でご案内します。`,
+        eyebrow: 'New Houses in Tokyo',
+        lead: `SUUMO などで見つけた23区の建売住宅も、URL を送るだけ。東京23区の新築戸建ての購入を、仲介手数料${S.fees.sale}で仲介します。`,
+        serviceType: '新築戸建ての購入仲介（東京23区）',
+        sections: [
+          {
+            q: '東京23区の新築戸建ての仲介手数料はいくらですか？',
+            a: `${S.fees.sale}です。7,000万円（税抜）の新築戸建てなら 1,188,000円（税込）で、法定上限（2,376,000円）との差は 1,188,000円になります。`,
+            body: ['新築戸建ては建物の価格に消費税がかかります。仲介手数料は、消費税を除いた物件価格をもとに計算します。率は物件によらず同じで、ローン事務代行手数料などの名目の費用はいただきません。費用が発生するのは成約時のみです。'],
+          },
+          {
+            q: '東京23区の新築戸建て相場はどのくらいですか？',
+            a: '国土交通省の成約価格データを当社で集計すると、2025年に成約した東京23区の新築・築浅の戸建て（2024年以降に建築）の価格の中央値は6,600万円で、土地は80㎡、延床は100㎡でした。区別では文京区・目黒区・渋谷区が1億4,000万円、品川区が1億500万円と高く、足立区（5,000万円）、葛飾区（5,200万円）が低くなっています。',
+            figure: {
+              src: '/images/buy/shinchiku-kodate-tokyo-image.png',
+              alt: '東京23区の新築戸建てのよくある姿のイメージ（2025年成約の中央値）。東京23区全体：成約価格6,600万円、土地80㎡、延床100㎡。品川区：1億500万円、土地75㎡、延床102.5㎡（3階建てのイメージ）。世田谷区：8,700万円、土地95㎡、延床95㎡。大田区：7,200万円、土地60㎡、延床100㎡（3階建てのイメージ）。',
+              width: 1200,
+              height: 675,
+            },
+            table: {
+              caption: '東京23区の新築・築浅の戸建ての成約価格（2025年、区別の中央値）',
+              head: ['区', '成約価格（中央値）', '土地面積', '延床面積', '件数'],
+              rows: TOKYO_NEW_HOUSE_ROWS_JA,
+              note: '出典：国土交通省 不動産情報ライブラリ（成約価格情報）をもとに当社集計。2025年1〜12月、宅地（土地と建物）のうち2024年以降に建築された建物（未入居の新築のほか、築浅の物件を含みます）。各列はそれぞれの中央値で、同じ1件の物件を表すものではありません。千代田区・中央区・港区は該当する成約がなく、台東区は2件のため掲載していません。件数が少ない区（渋谷区・目黒区・文京区など）は振れ幅が大きくなります。',
+            },
+            body: ['都心に近い区では、土地60〜75㎡に延床100㎡前後の3階建てが中心です。世田谷区・杉並区・練馬区は土地90〜100㎡と広めで、足立区・葛飾区・江戸川区は5,000万円台です。'],
+          },
+          {
+            q: '23区では、新築と中古でどのくらい価格が違いますか？',
+            a: '2025年の中央値で、23区の新築・築浅は6,600万円、中古（築2年以上）は6,000万円で、差は600万円ほどでした。土地はどちらも80㎡で、新築だから土地が狭いという差は、川崎・横浜ほど大きくありません。',
+            links: [{ label: '東京23区で中古戸建てを買う方へ（区別の相場・23区の土地の確認点）', href: '/buy/chuko-kodate/tokyo-23ku/' }],
+          },
+          {
+            q: '神奈川県と比べると、価格はどう違いますか？',
+            a: '2025年の新築・築浅の成約価格の中央値は、東京23区全体の6,600万円に対して、川崎市全体は5,100万円、横浜市全体は5,000万円で、1,500万〜1,600万円ほど低い水準です。武蔵小杉のある川崎市中原区は6,800万円で、23区全体を上回りました。',
+            table: {
+              caption: '東京23区と川崎市・横浜市の新築・築浅の戸建ての比較（2025年、中央値）',
+              head: ['市区', '成約価格（中央値）', '土地面積'],
+              rows: TOKYO_NEW_HOUSE_COMPARE_JA,
+              note: '出典：国土交通省 不動産情報ライブラリ（成約価格情報）をもとに当社集計。2025年1〜12月、2024年以降に建築された建物。広さの違いは調整していません。',
+            },
+            body: [
+              '多摩川を挟んだ隣どうしでも差があります。大田区（7,200万円）と向かい合う川崎市幸区は5,300万円、世田谷区（8,700万円）と接する川崎市高津区は5,800万円です。東急東横線・田園都市線や JR 南武線を使えば、渋谷・品川・東京方面へ通える駅も多くあります。',
+              '当社は川崎市・横浜市を主戦場にしています。23区で探していて予算が合わないときは、通勤時間を条件に川崎・横浜の物件もあわせてご提案します。',
+            ],
+            links: [{ label: '川崎・横浜で新築戸建てを買う（全25区の相場）', href: '/buy/shinchiku-kodate/' }],
+          },
+          {
+            q: '完成済みの建売住宅は値下げ交渉できますか？',
+            a: '物件や時期によっては交渉の余地があり、当社も少しでも良い条件で買えるよう、売主様との交渉に努めます。ただし、値下げをお約束するものではありません。',
+            body: ['完成から時間がたっている物件や、同じ分譲地で売れ残りが出ている物件は、相談しやすいことがあります。価格だけでなく、カーテンレールや網戸などのオプション工事、引渡しの時期といった条件面で調整できる場合もあります。周辺の成約価格を根拠にして交渉します。'],
+          },
+          {
+            q: '23区の分譲住宅で、特に確認することは何ですか？',
+            a: '1つの土地を2〜3区画に分けて建てる分譲が多いため、旗竿地の通路、私道、3階建ての間取りと、防火地域・準防火地域の仕様を確認します。',
+            body: ['法令上の制限は物件ごとに区役所などで調べ、重要事項説明でご説明します。主に確認するのは次の点です。'],
+            list: [
+              '旗竿地（路地状敷地）：通路部分の幅と長さが、東京都建築安全条例の基準を満たしているか（基準は要確認）。車の出し入れができるか',
+              '私道：分譲でつくられた私道の持分と、通行・掘削の承諾',
+              '3階建て：階段の上り下り、各階の広さ、駐車スペースと建物の配置',
+              '防火地域・準防火地域：窓・外壁などの防火仕様と、将来の建て替えのときに求められる構造',
+              '隣の区画との距離：日当たり、窓の位置、エアコンの室外機や給湯器の置き場所',
+            ],
+          },
+          {
+            q: '建築中（未完成）の物件を買うときは、何を確認しますか？',
+            a: '完成後の姿を書類で確かめます。建築確認済証、図面・仕様書、完成予定日と、手付金の扱いを確認します。',
+            list: [
+              '建築確認済証と、完成後の完了検査（検査済証）の予定',
+              '図面・仕様書と、標準仕様に含まれる設備・含まれないオプション',
+              '完成予定日と、遅れたときの扱い',
+              '手付金の保全措置（未完成の物件では、一定額を超える手付金に保全措置が必要とされています。金額の基準は要確認）',
+              '完成後の立会い（内覧会）で、傷や不具合を確認する機会があるか',
+            ],
+          },
+          {
+            q: '新築戸建ての保証や品質は、何で確認しますか？',
+            a: '住宅性能評価書の有無と、引渡し後の保証・アフターサービスの内容を確認します。新築住宅は、構造の主要な部分と雨水の浸入を防ぐ部分について、売主に10年の責任が定められています（詳細は物件ごとに要確認）。',
+            body: ['長期優良住宅の認定や、地盤調査・地盤改良の記録があるかも確認します。保証の範囲と期間は売主様によって異なりますので、契約前に書面でお伝えします。'],
+          },
+          {
+            q: '住宅ローン減税を受けるには、何に注意しますか？',
+            a: '2024年以降に建築確認を受けた新築住宅は、原則として省エネ基準に適合していないと住宅ローン減税の対象になりません。省エネ性能を示す書類があるかを確認します（要件は要確認）。',
+            body: ['長期優良住宅や ZEH 水準の住宅は、借入限度額が大きくなる場合があります。制度は年によって変わりますので、最新の要件を確認してご案内します。'],
+          },
+          {
+            q: 'SUUMO などで見つけた23区の新築戸建ても仲介してもらえますか？',
+            a: 'はい。物件の URL をお送りください。多くの建売住宅は、ほかの不動産会社の仲介でも購入できます。当社から購入の申込ができるかを確認します。',
+            body: ['分譲会社が自社だけで販売している物件など、仲介できない場合はその旨をお伝えします。先に分譲会社や掲載している会社へ問い合わせると、当社から申込ができなくなることがありますので、先に URL をお送りください。'],
+            links: [{ label: 'SUUMOで見つけた物件、別の不動産会社で買える？（記事）', href: '/blog/portal-bukken-url-chukai/' }],
+          },
+        ],
+        steps: [
+          { title: 'お問い合わせ', body: '希望エリア・予算・時期や、気になる物件の URL を、下のフォームか LINE でお送りください。' },
+          { title: '相場と資金計画', body: '成約価格データで相場をご説明し、住宅ローンの事前審査のタイミングをご案内します。' },
+          { title: '内見と書類の確認', body: '現地で物件をご案内し、建築確認・保証・土地の条件を確認します。建築中の物件は図面と仕様書で確かめます。' },
+          { title: '購入申込・交渉・契約', body: '価格や条件の交渉に努め、重要事項説明、売買契約を進めます。' },
+          { title: '立会い・決済・お引渡し', body: `完成後の立会いに同行し、決済・お引渡しまでサポートします。仲介手数料は${S.fees.sale}です。` },
+        ],
+        faq: [
+          { q: '東京23区の新築戸建ても仲介手数料は半額ですか？', a: `はい。${S.fees.sale}です。7,000万円（税抜）の物件なら1,188,000円（税込）で、法定上限との差は1,188,000円です。消費税を除いた物件価格をもとに計算します。` },
+          { q: '仲介手数料が半額になる条件はありますか？', a: S.fees.conditionFaq.buy },
+          { q: '東京23区の新築戸建て相場は？', a: '国土交通省の成約価格データを当社で集計すると、2025年に成約した新築・築浅の戸建て（2024年以降に建築）の価格の中央値は23区全体で6,600万円（土地80㎡、延床100㎡）です。文京区・目黒区・渋谷区が1億4,000万円、品川区が1億500万円と高くなっています。' },
+          { q: '建売住宅は値下げ交渉できますか？', a: '物件や時期によっては交渉の余地があり、当社も良い条件で買えるよう交渉に努めます。ただし、値下げをお約束するものではありません。価格のほか、オプション工事や引渡し時期で調整できる場合もあります。' },
+          { q: '旗竿地の新築戸建ては避けたほうがよいですか？', a: '一概には言えません。価格は抑えめですが、通路の幅や長さによっては建て替えや車の出し入れに制限があるため、東京都建築安全条例の基準と現地の使い勝手を確認します（基準は要確認）。' },
+          { q: '来店は必要ですか？', a: '不要です。ご相談から契約手続きまでフォーム・LINE・オンラインで進めます。内見は現地でご案内します。' },
+        ],
+        relatedSlugs: ['portal-bukken-url-chukai', 'chukai-tesuryo-yasuku-osaeru', 'lehman-corona-mansion-kodate-tochi'],
+        notes: [API_NOTICE_JA_HOUSE],
+        ctaTitle: '東京23区の新築戸建て購入のご相談',
+        areaServed: [{ type: 'State', name: '東京都' }],
+        parent: 'shinchiku-kodate',
+        seeAlso: ['chuko-kodate-tokyo', 'chuko-mansion-tokyo'],
       },
     };
   }
@@ -1041,7 +1391,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
       relatedSlugs: ['lehman-corona-mansion-kodate-tochi', 'ogataken-sumai-sagashi', 'portal-bukken-url-chukai'],
       notes: [API_NOTICE_EN_HOUSE],
       ctaTitle: 'Ask about buying a resale house',
-      seeAlso: ['chuko-kodate-tokyo', 'chuko-mansion'],
+      seeAlso: ['chuko-kodate-tokyo', 'shinchiku-kodate', 'chuko-mansion'],
     },
     'chuko-kodate-tokyo': {
       key: 'chuko-kodate-tokyo',
@@ -1136,6 +1486,222 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
       areaServed: [{ type: 'State', name: 'Tokyo' }],
       parent: 'chuko-kodate',
       seeAlso: ['chuko-mansion-tokyo'],
+    },
+    'shinchiku-kodate': {
+      key: 'shinchiku-kodate',
+      path: BUY_TYPE_PATH['shinchiku-kodate'].en,
+      label: 'New houses',
+      title: 'Buying a new house in Kawasaki or Yokohama | Brokerage fee at half the legal maximum',
+      description: `We help you buy a newly built house (tateuri) in Kawasaki or Yokohama with a brokerage fee of ${S.fees.sale}. Closed prices and land area by ward (2025, government data), plus price negotiation, houses still under construction, warranties and the energy requirement for the mortgage tax deduction. Just send us the link to a house you found on SUUMO. No office visit needed; viewings on site.`,
+      eyebrow: 'New Houses',
+      lead: `Found a new house on SUUMO? Just send us the link. We help you buy new houses, mainly in Kawasaki and Yokohama, with a brokerage fee of ${S.fees.sale}.`,
+      serviceType: 'Brokerage for buying new houses',
+      sections: [
+        {
+          q: 'How much is the brokerage fee for a new house?',
+          a: `${S.fees.sale}. On a ¥50 million house (before tax), the fee is ¥858,000 including tax, ¥858,000 less than the legal maximum (¥1,716,000).`,
+          body: ['Consumption tax is charged on the building part of a new house. The brokerage fee is calculated on the price before consumption tax. The rate is the same for every property, and we charge no extra items such as a loan handling fee. You pay only when a deal closes.'],
+        },
+        {
+          q: 'What do new houses cost in Kawasaki and Yokohama?',
+          a: 'By our count of the Ministry of Land, Infrastructure, Transport and Tourism’s transaction data, the median price of new and nearly new houses (built in 2024 or later) that closed in 2025 was ¥51,000,000 in Kawasaki and ¥50,000,000 in Yokohama. By ward, Nakahara in Kawasaki (¥68,000,000) and Tsuzuki (¥67,000,000) and Kohoku (¥64,500,000) in Yokohama were the highest.',
+          figure: {
+            src: '/images/buy/shinchiku-kodate-image-en.png',
+            alt: 'Illustration of a typical new house in Kawasaki and Yokohama (2025 medians). Kawasaki: ¥51.0M, land 75 m², floor area 105 m² (drawn as 3 storeys). Nakahara, Kawasaki: ¥68.0M, land 60 m², floor 105 m² (3 storeys). Yokohama: ¥50.0M, land 110 m², floor 105 m². Kohoku, Yokohama: ¥64.5M, land 100 m², floor 100 m².',
+            width: 1200,
+            height: 675,
+          },
+          table: {
+            caption: 'New and nearly new house prices in Kawasaki and Yokohama (2025, median by ward)',
+            head: ['Area', 'Closed price (median)', 'Land area', 'Floor area', 'Deals'],
+            rows: NEW_HOUSE_ROWS_EN,
+            note: 'Source: our analysis of the Real Estate Information Library (transaction prices), Ministry of Land, Infrastructure, Transport and Tourism. January–December 2025, land with a building built in 2024 or later (unoccupied new houses and some nearly new ones). Each column is its own median and does not describe a single property. Wards with few deals (such as Nishi and Tsuzuki in Yokohama) vary more.',
+          },
+          body: ['In Kawasaki, a typical new house has 105 m² of floor area on 75 m² of land, so three-storey houses on small plots are common. In Yokohama plots are around 110 m² and two-storey houses are more common.'],
+        },
+        {
+          q: 'How is a new house different from a resale house?',
+          a: 'On the 2025 medians, new and nearly new houses cost about ¥7 million more than resale houses in Kawasaki and about ¥10 million more in Yokohama, on smaller plots. Many are built by dividing a larger site.',
+          body: ['Resale houses have larger plots and lower prices but may need repairs or renovation. New houses need few repairs for some time and may qualify for better mortgage tax deduction terms. We can help you compare both.'],
+          links: [{ label: 'Buying a resale house in Kawasaki or Yokohama (prices by ward, land and building checks)', href: '/en/buy/resale-house/' }],
+        },
+        {
+          q: 'Can I negotiate the price of a completed new house?',
+          a: 'Depending on the property and timing there may be room to negotiate, and we make every effort to get you better terms from the seller. We cannot promise a price reduction, though.',
+          body: ['Houses that have been finished for some time, or developments with unsold units, can be easier to discuss. Besides the price, options such as curtain rails and screens, or the handover date, can sometimes be adjusted. We base the negotiation on nearby closed prices.'],
+        },
+        {
+          q: 'What should I check when buying a house still under construction?',
+          a: 'We check the finished house on paper: the building confirmation, plans and specifications, the completion date and how the deposit is handled.',
+          list: [
+            'Building confirmation certificate, and the planned completion inspection (completion certificate)',
+            'Plans and specifications, and which fixtures are standard and which are options',
+            'The completion date, and what happens if it is delayed',
+            'Protection of the deposit (for unfinished properties, deposits above a certain amount must be protected; thresholds to be confirmed)',
+            'Whether there is a walkthrough after completion to check for scratches and defects',
+          ],
+        },
+        {
+          q: 'How do you check warranties and quality?',
+          a: 'We check whether there is a housing performance evaluation and what the warranty and after-sales service cover. For new homes, the seller is responsible for the main structure and rainwater protection for 10 years (details to be confirmed for each property).',
+          body: ['We also check for long-term quality housing certification and records of ground surveys and improvement. Warranty scope and periods differ by seller, so we give you the details in writing before the contract.'],
+        },
+        {
+          q: 'What do I need for the mortgage tax deduction?',
+          a: 'New homes whose building confirmation was granted in 2024 or later generally must meet the energy-efficiency standard to qualify for the mortgage tax deduction. We check for documents showing energy performance (requirements to be confirmed).',
+          body: ['Long-term quality housing and ZEH-level homes may get a higher borrowing limit. The rules change from year to year, so we check the latest requirements for you.'],
+        },
+        {
+          q: 'What do you check on the land of a new development?',
+          a: 'The width of the road in front and any private road share, the boundaries with neighbors, and retaining walls or level differences. In new developments, the road built for the development is often private.',
+          body: ['The checks are the same as for resale houses.'],
+          links: [{ label: 'Four things to check on the land (resale house page)', href: '/en/buy/resale-house/' }],
+        },
+        {
+          q: 'Can you handle a new house I found on SUUMO?',
+          a: 'Yes. Send us the link. Most new houses can also be bought through another agency, and we will check whether we can submit an offer on your behalf.',
+          body: ['If a developer sells a property only by itself and we cannot broker it, we will tell you. If you contact the developer or the listing agency first, we may no longer be able to submit an offer, so please send us the link first.'],
+          links: [{ label: 'Found a property on SUUMO? Can another agency handle it? (article)', href: '/en/blog/portal-bukken-url-chukai/' }],
+        },
+      ],
+      steps: [
+        { title: 'Contact us', body: 'Send your preferred area, budget and timing, or a link to a property you like, via the form below or LINE.' },
+        { title: 'Market prices and financing', body: 'We explain prices with transaction data and guide you on mortgage pre-approval.' },
+        { title: 'Viewings and documents', body: 'We show you the property on site and check the building confirmation, warranty and land. For houses under construction we check the plans and specifications.' },
+        { title: 'Offer, negotiation and contract', body: 'We do our best to negotiate price and conditions, then handle the explanation of important matters and the sales contract.' },
+        { title: 'Walkthrough, settlement and handover', body: `We join the walkthrough after completion and support you through settlement and handover. Brokerage fee: ${S.fees.sale}.` },
+      ],
+      faq: [
+        { q: 'How much is the brokerage fee for a new house?', a: `${S.fees.sale}. On a ¥50 million property (before tax), ¥858,000 including tax, ¥858,000 less than the legal maximum. It is calculated on the price before consumption tax.` },
+        { q: 'Are there conditions for the half-price fee?', a: S.fees.conditionFaq.buy },
+        { q: 'What do new houses cost in Kawasaki and Yokohama?', a: 'By our count of public transaction data, the median price of new and nearly new houses (built in 2024 or later) that closed in 2025 was ¥51,000,000 in Kawasaki and ¥50,000,000 in Yokohama. Nakahara in Kawasaki (¥68,000,000) and Tsuzuki (¥67,000,000) and Kohoku (¥64,500,000) in Yokohama were the highest.' },
+        { q: 'Can I negotiate the price of a new house?', a: 'Depending on the property and timing there may be room to negotiate, and we make every effort to get you better terms. We cannot promise a reduction. Options or the handover date can sometimes be adjusted instead.' },
+        { q: 'Can I buy a house still under construction?', a: 'Yes. We check the building confirmation, plans and specifications, completion date and how the deposit is handled before the contract, and you check the finished house at a walkthrough.' },
+        { q: 'Do I need to visit an office?', a: 'No. Consultations and paperwork are handled via form, LINE and online meetings. Viewings take place on site.' },
+      ],
+      relatedSlugs: ['portal-bukken-url-chukai', 'chukai-tesuryo-yasuku-osaeru', 'lehman-corona-mansion-kodate-tochi'],
+      notes: [API_NOTICE_EN_HOUSE],
+      ctaTitle: 'Ask about buying a new house',
+      seeAlso: ['chuko-kodate', 'chuko-mansion'],
+    },
+    'shinchiku-kodate-tokyo': {
+      key: 'shinchiku-kodate-tokyo',
+      path: BUY_TYPE_PATH['shinchiku-kodate-tokyo'].en,
+      label: 'Tokyo 23 wards',
+      title: 'Buying a new house in Tokyo’s 23 wards | Brokerage fee at half the legal maximum',
+      description: `We help you buy a newly built house (tateuri) in Tokyo’s 23 wards with a brokerage fee of ${S.fees.sale}. Closed prices and land area by ward (2025, government data), plus negotiation, houses under construction, and what to check on new houses in the 23 wards such as flag-shaped plots and three-storey layouts. Just send us the link to a house you found on SUUMO. No office visit needed; viewings on site.`,
+      eyebrow: 'New Houses in Tokyo',
+      lead: `Found a new house in the 23 wards on SUUMO? Just send us the link. We help you buy new houses in Tokyo’s 23 wards with a brokerage fee of ${S.fees.sale}.`,
+      serviceType: 'Brokerage for buying new houses (Tokyo 23 wards)',
+      sections: [
+        {
+          q: 'How much is the brokerage fee for a new house in Tokyo’s 23 wards?',
+          a: `${S.fees.sale}. On a ¥70 million house (before tax), the fee is ¥1,188,000 including tax, ¥1,188,000 less than the legal maximum (¥2,376,000).`,
+          body: ['Consumption tax is charged on the building part of a new house. The brokerage fee is calculated on the price before consumption tax. The rate is the same for every property, and we charge no extra items such as a loan handling fee. You pay only when a deal closes.'],
+        },
+        {
+          q: 'What do new houses cost in Tokyo’s 23 wards?',
+          a: 'By our count of the Ministry of Land, Infrastructure, Transport and Tourism’s transaction data, the median price of new and nearly new houses (built in 2024 or later) that closed in 2025 in the 23 wards was ¥66,000,000, with 80 m² of land and 100 m² of floor area. By ward, Bunkyo, Meguro and Shibuya (¥140,000,000) and Shinagawa (¥105,000,000) were the highest, and Adachi (¥50,000,000) and Katsushika (¥52,000,000) the lowest.',
+          figure: {
+            src: '/images/buy/shinchiku-kodate-tokyo-image-en.png',
+            alt: 'Illustration of a typical new house in Tokyo’s 23 wards (2025 medians). All 23 wards: ¥66.0M, land 80 m², floor area 100 m². Shinagawa: ¥105.0M, land 75 m², floor 102.5 m² (drawn as 3 storeys). Setagaya: ¥87.0M, land 95 m², floor 95 m². Ota: ¥72.0M, land 60 m², floor 100 m² (3 storeys).',
+            width: 1200,
+            height: 675,
+          },
+          table: {
+            caption: 'New and nearly new house prices in Tokyo’s 23 wards (2025, median by ward)',
+            head: ['Ward', 'Closed price (median)', 'Land area', 'Floor area', 'Deals'],
+            rows: TOKYO_NEW_HOUSE_ROWS_EN,
+            note: 'Source: our analysis of the Real Estate Information Library (transaction prices), Ministry of Land, Infrastructure, Transport and Tourism. January–December 2025, land with a building built in 2024 or later (unoccupied new houses and some nearly new ones). Each column is its own median and does not describe a single property. Chiyoda, Chuo and Minato had no such deals, and Taito (2 deals) is not shown. Wards with few deals (such as Shibuya, Meguro and Bunkyo) vary more.',
+          },
+          body: ['In wards close to the center, three-storey houses with about 100 m² of floor area on 60–75 m² of land are typical. Setagaya, Suginami and Nerima have larger plots (90–100 m²), and Adachi, Katsushika and Edogawa are in the ¥50 million range.'],
+        },
+        {
+          q: 'How much more do new houses cost than resale houses in the 23 wards?',
+          a: 'On the 2025 medians, new and nearly new houses in the 23 wards cost ¥66,000,000 and resale houses (two or more years old) ¥60,000,000, a gap of about ¥6 million. Both sit on 80 m² of land, so new houses are not on noticeably smaller plots, unlike in Kawasaki and Yokohama.',
+          links: [{ label: 'Buying a resale house in Tokyo’s 23 wards (prices by ward, land checks)', href: '/en/buy/resale-house/tokyo/' }],
+        },
+        {
+          q: 'How do prices compare with Kanagawa?',
+          a: 'The 2025 median for new and nearly new houses was ¥66,000,000 in the 23 wards, against ¥51,000,000 in Kawasaki and ¥50,000,000 in Yokohama, about ¥15–16 million lower. Nakahara Ward in Kawasaki, home to Musashikosugi, was ¥68,000,000, above the 23-ward median.',
+          table: {
+            caption: 'New houses: Tokyo’s 23 wards vs Kawasaki and Yokohama (2025, medians)',
+            head: ['Area', 'Closed price (median)', 'Land area'],
+            rows: TOKYO_NEW_HOUSE_COMPARE_EN,
+            note: 'Source: our analysis of the Real Estate Information Library (transaction prices), MLIT. January–December 2025, buildings built in 2024 or later. Not adjusted for size.',
+          },
+          body: [
+            'Neighbors across the Tama River differ too. Saiwai in Kawasaki, facing Ota (¥72,000,000), was ¥53,000,000, and Takatsu in Kawasaki, next to Setagaya (¥87,000,000), was ¥58,000,000. Many stations on the Tokyu Toyoko and Den-en-toshi lines and the JR Nambu Line give access to Shibuya, Shinagawa and central Tokyo.',
+            'Our home turf is Kawasaki and Yokohama. If your budget does not fit in the 23 wards, we can suggest houses in Kawasaki and Yokohama based on your commute.',
+          ],
+          links: [{ label: 'Buying a new house in Kawasaki or Yokohama (prices for all 25 wards)', href: '/en/buy/new-house/' }],
+        },
+        {
+          q: 'Can I negotiate the price of a completed new house?',
+          a: 'Depending on the property and timing there may be room to negotiate, and we make every effort to get you better terms from the seller. We cannot promise a price reduction, though.',
+          body: ['Houses that have been finished for some time, or developments with unsold units, can be easier to discuss. Besides the price, options such as curtain rails and screens, or the handover date, can sometimes be adjusted. We base the negotiation on nearby closed prices.'],
+        },
+        {
+          q: 'What should I check in particular on a new house in the 23 wards?',
+          a: 'Many developments split one plot into two or three, so we check flag-shaped access strips, private roads, three-storey layouts and fire-zone specifications.',
+          body: ['We look up the legal restrictions for each property with the ward office and explain them in the explanation of important matters. The main points are below.'],
+          list: [
+            'Flag-shaped plots: whether the width and length of the access strip meet the Tokyo Metropolitan Building Safety Ordinance (standards to be confirmed), and whether a car can get in and out',
+            'Private roads: your share of any road built for the development, and consent to pass and dig',
+            'Three-storey houses: stairs, floor space on each level, and where the parking space sits',
+            'Fire and quasi-fire prevention zones: fire-rated windows and walls, and the structure required when rebuilding in future',
+            'Distance to the next plot: sunlight, window positions, and where the air-conditioner units and water heater go',
+          ],
+        },
+        {
+          q: 'What should I check when buying a house still under construction?',
+          a: 'We check the finished house on paper: the building confirmation, plans and specifications, the completion date and how the deposit is handled.',
+          list: [
+            'Building confirmation certificate, and the planned completion inspection (completion certificate)',
+            'Plans and specifications, and which fixtures are standard and which are options',
+            'The completion date, and what happens if it is delayed',
+            'Protection of the deposit (for unfinished properties, deposits above a certain amount must be protected; thresholds to be confirmed)',
+            'Whether there is a walkthrough after completion to check for scratches and defects',
+          ],
+        },
+        {
+          q: 'How do you check warranties and quality?',
+          a: 'We check whether there is a housing performance evaluation and what the warranty and after-sales service cover. For new homes, the seller is responsible for the main structure and rainwater protection for 10 years (details to be confirmed for each property).',
+          body: ['We also check for long-term quality housing certification and records of ground surveys and improvement. Warranty scope and periods differ by seller, so we give you the details in writing before the contract.'],
+        },
+        {
+          q: 'What do I need for the mortgage tax deduction?',
+          a: 'New homes whose building confirmation was granted in 2024 or later generally must meet the energy-efficiency standard to qualify for the mortgage tax deduction. We check for documents showing energy performance (requirements to be confirmed).',
+          body: ['Long-term quality housing and ZEH-level homes may get a higher borrowing limit. The rules change from year to year, so we check the latest requirements for you.'],
+        },
+        {
+          q: 'Can you handle a new house in the 23 wards that I found on SUUMO?',
+          a: 'Yes. Send us the link. Most new houses can also be bought through another agency, and we will check whether we can submit an offer on your behalf.',
+          body: ['If a developer sells a property only by itself and we cannot broker it, we will tell you. If you contact the developer or the listing agency first, we may no longer be able to submit an offer, so please send us the link first.'],
+          links: [{ label: 'Found a property on SUUMO? Can another agency handle it? (article)', href: '/en/blog/portal-bukken-url-chukai/' }],
+        },
+      ],
+      steps: [
+        { title: 'Contact us', body: 'Send your preferred area, budget and timing, or a link to a property you like, via the form below or LINE.' },
+        { title: 'Market prices and financing', body: 'We explain prices with transaction data and guide you on mortgage pre-approval.' },
+        { title: 'Viewings and documents', body: 'We show you the property on site and check the building confirmation, warranty and land. For houses under construction we check the plans and specifications.' },
+        { title: 'Offer, negotiation and contract', body: 'We do our best to negotiate price and conditions, then handle the explanation of important matters and the sales contract.' },
+        { title: 'Walkthrough, settlement and handover', body: `We join the walkthrough after completion and support you through settlement and handover. Brokerage fee: ${S.fees.sale}.` },
+      ],
+      faq: [
+        { q: 'Is the fee also half price for a new house in Tokyo?', a: `Yes. ${S.fees.sale}. On a ¥70 million property (before tax), ¥1,188,000 including tax, ¥1,188,000 less than the legal maximum. It is calculated on the price before consumption tax.` },
+        { q: 'Are there conditions for the half-price fee?', a: S.fees.conditionFaq.buy },
+        { q: 'What do new houses cost in Tokyo’s 23 wards?', a: 'By our count of public transaction data, the median price of new and nearly new houses (built in 2024 or later) that closed in 2025 was ¥66,000,000 in the 23 wards (land 80 m², floor area 100 m²). Bunkyo, Meguro and Shibuya (¥140,000,000) and Shinagawa (¥105,000,000) were the highest.' },
+        { q: 'Can I negotiate the price of a new house?', a: 'Depending on the property and timing there may be room to negotiate, and we make every effort to get you better terms. We cannot promise a reduction. Options or the handover date can sometimes be adjusted instead.' },
+        { q: 'Should I avoid a new house on a flag-shaped plot?', a: 'Not necessarily. Prices are lower, but depending on the access strip’s width and length, rebuilding or parking may be restricted, so we check the Tokyo Metropolitan Building Safety Ordinance and how practical the site is (standards to be confirmed).' },
+        { q: 'Do I need to visit an office?', a: 'No. Consultations and paperwork are handled via form, LINE and online meetings. Viewings take place on site.' },
+      ],
+      relatedSlugs: ['portal-bukken-url-chukai', 'chukai-tesuryo-yasuku-osaeru', 'lehman-corona-mansion-kodate-tochi'],
+      notes: [API_NOTICE_EN_HOUSE],
+      ctaTitle: 'Ask about buying a new house in Tokyo',
+      areaServed: [{ type: 'State', name: 'Tokyo' }],
+      parent: 'shinchiku-kodate',
+      seeAlso: ['chuko-kodate-tokyo', 'chuko-mansion-tokyo'],
     },
   };
 }

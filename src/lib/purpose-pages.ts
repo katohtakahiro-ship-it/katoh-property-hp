@@ -129,6 +129,7 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
               '引渡し後の保証とアフターサービスの内容（新築住宅は、構造の主要な部分と雨水の浸入を防ぐ部分について売主に10年の責任が定められています。詳細は物件ごとに要確認）',
               '完成前の物件は図面・仕様書、完成後の物件は現地で、日当たりや設備を確認',
             ],
+            links: [{ label: '川崎・横浜の新築戸建て購入（区別の相場・値下げ交渉・建築中の物件の確認）', href: '/buy/shinchiku-kodate/' }],
           },
           {
             q: '中古マンションを買うとき、何を確認しますか？',
@@ -327,6 +328,7 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
             'Warranty and after-sales service (for new homes, the seller is responsible for the main structure and rainwater protection for 10 years; details to be confirmed for each property)',
             'Plans and specifications before completion; sunlight and fixtures on site after completion',
           ],
+          links: [{ label: 'Buying a new house in Kawasaki or Yokohama (prices by ward, negotiation, houses under construction)', href: '/en/buy/new-house/' }],
         },
         {
           q: 'What do you check when buying a resale condominium?',
