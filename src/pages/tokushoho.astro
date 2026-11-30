@@ -1,0 +1,110 @@
+---
+/**
+ * 特定商取引法に基づく表記（日本語）。Stripe の審査で URL を求められるため 2026-11-30 に新設。
+ * 主な対象はネットで申し込みを受ける納税管理人・国内管理人（年 US$200）。
+ * 不動産の仲介（宅建業法の対象）が特商法の通信販売規制の対象になるか、電話番号を「請求時に開示」とする扱い、
+ * 返金の条件は要確認。所在地は自宅のため区までを表示し、番地は「請求時に開示」としている（2026-12-01、要確認）。会社情報・料金は src/config/site.ts と CLAUDE.md の値を使う。
+ */
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+import { TAX_AGENT_PATH } from '../lib/tax-agent';
+const updated = '2026年11月30日';
+---
+
+<Base title="特定商取引法に基づく表記" description={`${SITE.name}の特定商取引法に基づく表記（販売業者、所在地、料金、支払方法、返金の条件など）。`} locale="ja" alternate="/en/tokushoho/">
+  <section class="legal">
+    <div class="container">
+      <span class="section-label">Legal Notice</span>
+      <h1 class="section-title">特定商取引法に基づく表記</h1>
+
+      <h2>販売業者</h2>
+      <p>{SITE.name}<br />{SITE.license}</p>
+
+      <h2>代表者</h2>
+      <p>代表社員 {SITE.representatives.join('・')}</p>
+
+      <h2>所在地</h2>
+      <p>{SITE.address.full}（番地はご請求があれば遅滞なく開示します。下記のメールアドレスまでご連絡ください）<br />事務所でのご相談・ご来店は受け付けていません。お問い合わせはメールまたは LINE でお願いします。</p>
+
+      <h2>電話番号</h2>
+      <p>ご請求があれば遅滞なく開示します。下記のメールアドレスまでご連絡ください。</p>
+
+      <h2>メールアドレス</h2>
+      <p>info@katohpm.com</p>
+
+      <h2>お問い合わせ</h2>
+      <p>メール、LINE（<a href={SITE.lineUrl}>友だち追加</a>）、または<a href="/#contact">お問い合わせフォーム</a>から受け付けています。3営業日以内に返信します。</p>
+
+      <h2>販売価格</h2>
+      <ul>
+        <li><a href={TAX_AGENT_PATH.ja}>納税管理人の受託</a>：年 US$200</li>
+        <li><a href="/blog/kokunai-kanrinin/">国内管理人の受託</a>：年 US$200</li>
+        <li>不動産売買の仲介手数料：{SITE.fees.sale}</li>
+        <li>賃貸の仲介手数料：{SITE.fees.rent}</li>
+      </ul>
+      <p class="note">{SITE.fees.condition}</p>
+
+      <h2>販売価格以外にお客様にご負担いただく費用</h2>
+      <p>銀行振込・Wise の送金手数料、USDC の送金にかかるネットワーク手数料はお客様のご負担です。クレジットカードでのお支払いに追加の手数料はかかりません。</p>
+
+      <h2>お支払い方法</h2>
+      <ul>
+        <li>納税管理人・国内管理人：クレジットカード、Wise（米ドル）、USDC。海外にお住まいの日本人の方は、日本円の銀行振込もご利用いただけます（請求書の発行日のみずほ銀行の米ドル対顧客電信仲値（TTM）で換算し、円未満は切り捨てます）。</li>
+        <li>不動産の仲介手数料：銀行振込。クレジットカード等をご希望の場合はご相談ください。</li>
+      </ul>
+
+      <h2>お支払いの時期</h2>
+      <ul>
+        <li>納税管理人・国内管理人：委任契約の締結時に1年分を前払いでお支払いいただきます。2年目以降は、契約期間が終わる前に次の1年分をお支払いいただきます（クレジットカードの場合は自動で決済されます）。</li>
+        <li>不動産の仲介手数料：売買契約・賃貸借契約の成立後、媒介契約書に定める時期にお支払いいただきます。</li>
+      </ul>
+
+      <h2>サービスの提供時期</h2>
+      <p>納税管理人・国内管理人は、ご入金を確認したのち、委任契約にもとづいて税務署・市区町村・管理組合などへの届出を行い、サービスを開始します。</p>
+
+      <h2>キャンセル・返金</h2>
+      <ul>
+        <li>納税管理人・国内管理人：選任の届出を提出する前のキャンセルは、お支払いいただいた料金を全額返金します。届出を提出したあとは、契約期間の途中で終了した場合も返金はしません。</li>
+        <li>更新をご希望でない場合は、契約期間が終わる前にメールまたは LINE でご連絡ください。期間の終了時に解任の届出を提出します。</li>
+        <li>通信販売のため、クーリング・オフの制度はありません。キャンセルと返金は上記のとおりです。</li>
+      </ul>
+
+      <p class="updated">制定日: {updated}</p>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .legal {
+    padding-top: 9rem;
+    background: var(--cream);
+  }
+  .legal .container {
+    max-width: 780px;
+  }
+  .legal h2 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 2rem 0 0.6rem;
+    color: var(--ink);
+  }
+  .legal p,
+  .legal li {
+    font-size: 0.92rem;
+    line-height: 2;
+    color: var(--charcoal);
+  }
+  .legal ul {
+    margin: 0 0 1rem 1.5rem;
+  }
+  .legal .note {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .legal .updated {
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+</style>

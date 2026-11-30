@@ -1,0 +1,115 @@
+---
+/**
+ * Legal notice under the Act on Specified Commercial Transactions (English reference translation of /tokushoho/).
+ * The Japanese version is the official text. Fees and company details come from src/config/site.ts.
+ */
+import Base from '../../layouts/Base.astro';
+import { siteFor } from '../../config/site';
+import { TAX_AGENT_PATH } from '../../lib/tax-agent';
+const S = siteFor('en');
+const updated = 'November 30, 2026';
+---
+
+<Base title="Legal Notice (Specified Commercial Transactions Act)" description={`Legal notice for ${S.name} under Japan's Act on Specified Commercial Transactions: seller, address, fees, payment methods and refunds.`} locale="en" alternate="/tokushoho/">
+  <section class="legal">
+    <div class="container">
+      <span class="section-label">Legal Notice</span>
+      <h1 class="section-title">Legal Notice under the Act on Specified Commercial Transactions</h1>
+      <p class="lead">The Japanese version is the official text; this translation is provided for reference.</p>
+
+      <h2>Seller</h2>
+      <p>{S.name}<br />{S.license}</p>
+
+      <h2>Representatives</h2>
+      <p>Managing Members {S.representatives.join(' and ')}</p>
+
+      <h2>Address</h2>
+      <p>{S.address.full} (the full street address is disclosed without delay upon request; please ask by email at the address below)<br />We do not receive visitors at our office. Please contact us by email or LINE.</p>
+
+      <h2>Phone number</h2>
+      <p>Disclosed without delay upon request. Please ask by email at the address below.</p>
+
+      <h2>Email</h2>
+      <p>info@katohpm.com</p>
+
+      <h2>Contact</h2>
+      <p>By email, LINE (<a href={S.lineUrl}>add us as a friend</a>) or the <a href="/en/#contact">contact form</a>. We reply within 3 business days.</p>
+
+      <h2>Prices</h2>
+      <ul>
+        <li><a href={TAX_AGENT_PATH.en}>Tax agent (nozei kanrinin) service</a>: US$200 a year</li>
+        <li><a href="/en/blog/kokunai-kanrinin/">Domestic manager (kokunai kanrinin) service</a>: US$200 a year</li>
+        <li>Sales brokerage fee: {S.fees.sale}</li>
+        <li>Rental brokerage fee: {S.fees.rent}</li>
+      </ul>
+      <p class="note">{S.fees.condition}</p>
+
+      <h2>Other costs paid by the customer</h2>
+      <p>Bank transfer and Wise transfer fees, and network fees for sending USDC, are paid by you. There is no extra charge for paying by credit card.</p>
+
+      <h2>Payment methods</h2>
+      <ul>
+        <li>Tax agent and domestic manager services: credit card, Wise (US dollars) or USDC. Japanese nationals living abroad may also pay in yen by bank transfer (converted at the Mizuho Bank USD TTM rate on the invoice date, rounded down to the yen).</li>
+        <li>Brokerage fees: bank transfer. Please ask if you would like to pay by credit card or another method.</li>
+      </ul>
+
+      <h2>When payment is due</h2>
+      <ul>
+        <li>Tax agent and domestic manager services: one year in advance when the engagement agreement is signed. From the second year, the next year's fee is due before the current term ends (charged automatically if you pay by credit card).</li>
+        <li>Brokerage fees: after the sale or lease contract is concluded, at the time set in the brokerage agreement.</li>
+      </ul>
+
+      <h2>When the service starts</h2>
+      <p>For the tax agent and domestic manager services, once we confirm your payment we file the appointment with the tax office, local government or management association under the engagement agreement, and the service begins.</p>
+
+      <h2>Cancellation and refunds</h2>
+      <ul>
+        <li>Tax agent and domestic manager services: if you cancel before we file the appointment, we refund the fee in full. After the filing, no refund is given, even if the service ends partway through the term.</li>
+        <li>If you do not wish to renew, please tell us by email or LINE before the term ends. We file the termination of the appointment at the end of the term.</li>
+        <li>As these are mail-order (distance) sales, there is no cooling-off period under Japanese law. Cancellations and refunds are handled as described above.</li>
+      </ul>
+
+      <p class="updated">Established: {updated}</p>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .legal {
+    padding-top: 9rem;
+    background: var(--cream);
+  }
+  .legal .container {
+    max-width: 780px;
+  }
+  .legal .lead {
+    font-size: 0.95rem;
+    line-height: 2;
+    color: var(--charcoal);
+  }
+  .legal h2 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 2rem 0 0.6rem;
+    color: var(--ink);
+  }
+  .legal p,
+  .legal li {
+    font-size: 0.92rem;
+    line-height: 2;
+    color: var(--charcoal);
+  }
+  .legal ul {
+    margin: 0 0 1rem 1.5rem;
+  }
+  .legal .note {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .legal .updated {
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+</style>
