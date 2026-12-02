@@ -51,7 +51,7 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
       lead: '海外赴任や移住で日本を離れても、日本の家や土地には毎年税金がかかります。税金の書類を日本で受け取り、期限までに納める窓口として、当社が納税管理人になります。',
       priceLabel: '料金',
       price: '年 US$200',
-      priceNote: '1年分を前払い。Wise（米ドル）・USDC のほか、海外にお住まいの日本人の方は日本円でもお支払いいただけます。',
+      priceNote: '1年分を前払い。クレジットカード（毎年自動で更新）・Wise（米ドル）・USDC のほか、海外にお住まいの日本人の方は日本円でもお支払いいただけます。',
       doLabel: '当社が行うこと',
       doList: [
         '税務署・市区町村・都道府県への納税管理人の届出（申告）の提出',
@@ -116,7 +116,7 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
         },
         {
           q: '料金はいくらですか？ 円でも払えますか？',
-          a: '年 US$200 で、1年分を前払いでお支払いいただきます。Wise（米ドル）か USDC でお支払いください。海外にお住まいの日本人の方は、日本円の振込でもお支払いいただけます。円の額は、請求書の発行日にみずほ銀行が公表する米ドルの対顧客電信仲値（TTM）で換算します（円未満切り捨て）。送金手数料はお客様のご負担です。',
+          a: '年 US$200 で、1年分を前払いでお支払いいただきます。クレジットカード（毎年自動で更新）、Wise（米ドル）、USDC のいずれかでお支払いください。海外にお住まいの日本人の方は、日本円の振込でもお支払いいただけます。円の額は、請求書の発行日にみずほ銀行が公表する米ドルの対顧客電信仲値（TTM）で換算します（円未満切り捨て）。Wise・USDC・振込の送金手数料はお客様のご負担です（クレジットカードは追加の手数料なし）。',
         },
         {
           q: '確定申告の書類を作ってもらえますか？',
@@ -151,7 +151,7 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
     lead: 'A holiday home or an investment property in Japan comes with Japanese tax bills, sent in Japanese to an address in Japan. We act as your tax agent: the local contact who receives those notices and pays the taxes on time.',
     priceLabel: 'Fee',
     price: 'US$200 a year',
-    priceNote: 'Paid one year in advance, by Wise (US dollars) or USDC.',
+    priceNote: 'Paid one year in advance, by credit card (renews automatically each year), Wise (US dollars) or USDC.',
     doLabel: 'What we do',
     doList: [
       'File the tax agent appointment with the tax office, the city or ward office, and the prefecture',
@@ -212,7 +212,7 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
       },
       {
         q: 'How much does it cost?',
-        a: 'US$200 a year, paid one year in advance by Wise (US dollars) or USDC. Transfer fees are paid by you. The fee does not depend on where in Japan the property is.',
+        a: 'US$200 a year, paid one year in advance by credit card (renews automatically each year), Wise (US dollars) or USDC. Transfer fees for Wise and USDC are paid by you; there is no extra charge for cards. The fee does not depend on where in Japan the property is.',
       },
       {
         q: 'Can you prepare my tax return?',

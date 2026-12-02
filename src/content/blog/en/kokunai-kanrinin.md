@@ -45,7 +45,7 @@ We start with our service, then explain what a domestic administrator can do, ho
 
 We do not handle disputes with the management association, and we do not pay management fees from our own funds on your behalf.
 
-The fee is paid one year in advance by Wise (US dollars) or USDC. Japanese nationals living abroad can also pay by bank transfer in Japanese yen. How payments from abroad work is explained in [How to pay a real estate agent in Japan from abroad](/en/blog/kaigai-kara-shiharai-wise/).
+The fee is paid one year in advance by credit card (renews automatically each year), Wise (US dollars) or USDC. Japanese nationals living abroad can also pay by bank transfer in Japanese yen. How payments from abroad work is explained in [How to pay a real estate agent in Japan from abroad](/en/blog/kaigai-kara-shiharai-wise/).
 
 The domestic administrator and the tax agent are separate services, each US$200 a year. If you also need someone to receive fixed asset tax notices and pay the tax, see our [tax agent page](/en/tax-agent/).
 

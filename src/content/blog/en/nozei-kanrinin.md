@@ -100,7 +100,7 @@ A friend in Japan may be happy to help for a while, but property taxes come ever
 - **Payments**: you send the amount due in advance, and we pay it before the deadline
 - **Ending**: when you no longer need us, for example after selling the property, we file the termination
 
-The fee is paid one year in advance by Wise (US dollars) or USDC. How payments from abroad work is explained in [How to pay a real estate agent in Japan from abroad](/en/blog/kaigai-kara-shiharai-wise/).
+The fee is paid one year in advance by credit card (renews automatically each year), Wise (US dollars) or USDC. How payments from abroad work is explained in [How to pay a real estate agent in Japan from abroad](/en/blog/kaigai-kara-shiharai-wise/).
 
 We do not prepare or file tax returns, calculate tax, give tax advice or pay taxes from our own funds. If you rent the property out, please file yourself or hire a licensed tax accountant.
 

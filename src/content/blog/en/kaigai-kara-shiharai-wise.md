@@ -14,6 +14,8 @@ faq:
     a: You do. This includes not only your own bank's fee but also any fees charged by intermediary banks or on the receiving side. If the amount we receive is less than the invoice, we will ask you to pay the shortfall.
   - q: Can a family member or my employer send the payment?
     a: No. Please send the payment from an account in the contracting party's own name. We cannot accept payments from anyone else. If a company is the contracting party, please send from an account in that company's name.
+  - q: Can I pay for the tax agent or domestic manager service by credit card?
+    a: Yes. The US$200-a-year tax agent and domestic manager services can be paid by credit card (renews automatically each year), Wise (US dollars) or USDC. For card payments, we send you a link to an online payment page by email or LINE after the engagement agreement is signed.
   - q: Can I send the purchase price through Wise as well?
     a: Our Wise account receives only the brokerage fee and expenses you pay to us. The purchase price is paid directly to the account the seller specifies, and we do not receive it.
 ---
@@ -100,6 +102,16 @@ The purchase price goes from the buyer to the seller, and rent and deposits go f
 **Please agree the payment timing with us in advance.** For larger amounts, such as the brokerage fee on a sale, we prepare to receive the payment before sending the invoice.
 
 International transfers can take several days to arrive. To meet the invoice deadline (within 3 business days of issue), please check in advance how long your bank's transfers take. If you are using a payment method for the first time, you can also send a small amount first to check.
+
+## Can you pay for the tax agent or domestic manager service by credit card?
+
+**Yes.** Our [tax agent](/en/tax-agent/) and [domestic manager](/en/blog/kokunai-kanrinin/) services, at US$200 a year each, can also be paid by credit card. After the engagement agreement is signed, we send you a link to an online payment page by email or LINE.
+
+- **Renews automatically each year**: with a card, the next year's fee is charged automatically on the same date each year. If you do not wish to renew, please tell us before the term ends
+- **Charged in US dollars**: if your card is issued in another currency, your card issuer's exchange rate and fees may apply. Please check with your card issuer
+- **Other ways to pay**: Wise (US dollars) or USDC. Japanese nationals living abroad can also pay by bank transfer in yen
+
+If you would like to pay the brokerage fee by credit card, please ask us.
 
 ## Which method should you choose?
 
