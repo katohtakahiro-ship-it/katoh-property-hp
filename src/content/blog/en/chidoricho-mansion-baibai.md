@@ -1,7 +1,7 @@
 ---
 page_slug: chidoricho-mansion-baibai
 title: What do resale condos near Chidoricho Station (Ota City) sell for? Closed prices at D-tria and other representative buildings
-date: 2026-11-25
+date: 2026-12-03
 description: In November 2026, we brokered the sale of a condominium unit in Chidoricho, Ota City, Tokyo. Using the Ministry of Land, Infrastructure, Transport and Tourism's closed-price data, this article looks at what resale condominiums around Chidoricho Station (Chidori, Ota City) sell for. In 2025 the median closed price was ¥46.5 million and the median price per square meter was ¥871,000, above Ota City as a whole (¥800,000). At D-tria, the large condominium by the station, 3LDK units sold for ¥73 million to ¥80 million in 2024.
 tags: [selling, buying, sales, Tokyo, Ota City, Chidoricho, resale condominiums, investment condominiums, studio condos, closed prices]
 draft: false
