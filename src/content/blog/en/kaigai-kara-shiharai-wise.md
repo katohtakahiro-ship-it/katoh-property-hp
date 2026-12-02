@@ -111,7 +111,7 @@ International transfers can take several days to arrive. To meet the invoice dea
 - **Charged in US dollars**: if your card is issued in another currency, your card issuer's exchange rate and fees may apply. Please check with your card issuer
 - **Other ways to pay**: Wise (US dollars) or USDC. Japanese nationals living abroad can also pay by bank transfer in yen
 
-If you would like to pay the brokerage fee by credit card, please ask us.
+The rental brokerage fee can also be paid by credit card (charged in yen). Sales brokerage fees cannot be paid by card.
 
 ## Which method should you choose?
 
