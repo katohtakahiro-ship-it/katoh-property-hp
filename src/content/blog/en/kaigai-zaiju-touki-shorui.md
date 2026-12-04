@@ -63,7 +63,7 @@ The exact list depends on the property and the transaction, and the judicial scr
 
 **Allow several weeks.**
 
-Notary and consulate appointments can take time to get, and documents may need to travel by post between your country and Japan. Working back from the closing date, it is worth starting early.
+Notary and consulate appointments can take time to get. Working back from the closing date, it is worth starting early.
 
 ## Can you help with the purchase or sale itself?
 

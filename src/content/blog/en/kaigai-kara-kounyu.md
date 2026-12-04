@@ -15,7 +15,7 @@ faq:
   - q: How much is the brokerage fee in Japan?
     a: The law caps it. For a property priced above ¥4 million, the maximum is 3% of the price plus ¥60,000, plus consumption tax. For a property priced at ¥8 million or less (before tax), a special rule allows up to ¥300,000 plus tax (¥330,000 including tax).
   - q: Can I buy property in Japan without travelling to Japan?
-    a: In many cases, yes. The explanation of important matters can be given online by a licensed real estate transaction specialist, the contract can be signed electronically or by post, the registration is filed by a judicial scrivener, and you pay by international transfer.
+    a: In many cases, yes. The explanation of important matters can be given online by a licensed real estate transaction specialist, the contract can be signed electronically, the registration is filed by a judicial scrivener, and you pay by international transfer.
   - q: Will the contract be in English?
     a: The explanation of important matters and the sales contract are prepared in Japanese, and the Japanese version is the binding one. We provide an English translation for reference and handle all communication in English.
   - q: What do I need to arrange after buying?
@@ -60,7 +60,7 @@ If you are quoted a "package fee" or "support fee" well above these amounts, it 
 
 - **Checking the property**: we visit the property and its surroundings and report to you in English.
 - **Explanation of important matters**: before the contract, a licensed real estate transaction specialist (takkenshi) must explain the property and the terms. This can be done online.
-- **Sales contract**: signed electronically or on paper sent by post.
+- **Sales contract**: signed electronically.
 - **Registration**: a judicial scrivener (shiho shoshi) files the transfer of ownership. As an owner living abroad, you provide a certificate of address and signature from your country (or a Japanese embassy or consulate, if you are a Japanese national) instead of a Japanese residence certificate and seal certificate.
 - **Payment**: by international transfer to a Japanese account.
 

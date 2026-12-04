@@ -9,7 +9,7 @@ coverAlt: "Selling property in Japan from abroad: a house, a key and an arrow"
 draft: false
 faq:
   - q: Can I sell my property in Japan while living abroad?
-    a: Yes. The brokerage agreement and the sales contract can be signed electronically or by post, and the documents for registration can be prepared at an embassy, a consulate or a local notary. You do not need to travel to Japan for the closing.
+    a: Yes. The brokerage agreement and the sales contract can be signed electronically, and the documents for registration can be prepared at an embassy, a consulate or a local notary. You do not need to travel to Japan for the closing.
   - q: Does the buyer withhold tax when the seller lives outside Japan?
     a: In principle, yes. When the seller is a non-resident, the buyer withholds 10.21% of the price and pays it to the tax office. There is no withholding if an individual buys the property as a home for themselves or their relatives for ¥100 million or less.
   - q: Do I get the withheld tax back?
@@ -30,9 +30,9 @@ Selling from abroad involves a few steps that a seller living in Japan does not 
 
 | Step | How it works from abroad |
 |---|---|
-| Valuation and brokerage agreement | We explain online, and you sign the agreement electronically or by post |
+| Valuation and brokerage agreement | We explain online, and you sign the agreement electronically |
 | Marketing and viewings | We handle them and keep you updated |
-| Sales contract | Signed electronically or on paper sent by post |
+| Sales contract | Signed electronically |
 | Registration | You prepare signature and address certificates, and a judicial scrivener files the transfer |
 | Receiving the money | To a Japanese account, or by transfer to an account abroad |
 
