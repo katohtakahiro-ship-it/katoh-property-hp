@@ -73,6 +73,7 @@
 ## コンテンツ方針
 - 記事は必ず H2 に質問文を置き、直後に結論を1〜2文で書く（AI引用されやすくする）
 - 記事末尾にFAQ（Q/A）ブロックを置き、frontmatter の faq からJSON-LD（FAQPage schema）を自動生成する
+- 扉絵（2026-12-04）：frontmatter の cover（public/ からのパス）と coverAlt で、記事冒頭に表示し og:image・BlogPosting の image にも使う（任意）。1200×630、紺パネルにゴールドの線画＋生成りに題名。日英で別画像（-en.png）。scripts/blog_covers.py の COVERS に追加して生成し、public/images/blog/covers/ に出力
 - 全ページに Organization / RealEstateAgent の JSON-LD を出力（免許番号・住所を含む）
 - 定期連載：川崎・横浜タワマン成約価格ウォッチ（四半期）／武蔵小杉・元住吉・新丸子エリア比較
 - データは国交省の成約価格（公的データ）を出典明記で使う。SUUMO等のスクレイピングはしない

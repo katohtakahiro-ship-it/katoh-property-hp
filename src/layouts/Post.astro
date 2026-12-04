@@ -26,9 +26,12 @@ interface Props {
   locale?: Locale;
   /** 対訳記事のパス（無ければ null） */
   alternate?: string | null;
+  /** 扉絵（public/ からのパス、1200×630） */
+  cover?: string;
+  coverAlt?: string;
 }
 
-const { title, description, date, updated, tags, faq, locale = 'ja', alternate = null } = Astro.props;
+const { title, description, date, updated, tags, faq, locale = 'ja', alternate = null, cover, coverAlt = '' } = Astro.props;
 const site = siteFor(locale);
 const ui = UI[locale];
 
@@ -53,10 +56,11 @@ const blogPostingSchema = {
   keywords: tags.join(', '),
   author: { '@id': personId },
   publisher: { '@id': orgId },
+  ...(cover ? { image: new URL(cover, siteUrl).href } : {}),
 };
 ---
 
-<Base title={title} description={description} ogType="article" jsonLd={blogPostingSchema} locale={locale} alternate={alternate}>
+<Base title={title} description={description} ogType="article" image={cover} jsonLd={blogPostingSchema} locale={locale} alternate={alternate}>
   <article class="post">
     <header class="post-header">
       <div class="container">
@@ -80,6 +84,7 @@ const blogPostingSchema = {
     </header>
 
     <div class="container">
+      {cover && <img class="post-cover" src={cover} alt={coverAlt} width="1200" height="630" />}
       <div class="post-body">
         <slot />
       </div>
@@ -123,6 +128,14 @@ const blogPostingSchema = {
 
   .post .container {
     max-width: 780px;
+  }
+
+  .post-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 2rem;
+    border-radius: 4px;
   }
 
   .post-header {

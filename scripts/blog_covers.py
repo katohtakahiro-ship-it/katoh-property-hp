@@ -1,0 +1,194 @@
+"""ブログ記事の扉絵（1200×630、日英）を描く。
+
+出力：public/images/blog/covers/<slug>.png と <slug>-en.png
+フォント：Noto Sans CJK JP（Noto Sans JP と同じ字形）
+使い方：python3 scripts/blog_covers.py
+"""
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+OUT = Path(__file__).resolve().parent.parent / 'public' / 'images' / 'blog' / 'covers'
+NAVY, GOLD, CREAM, GRAY = '#1a1a2e', '#c9a84c', '#faf8f3', '#5a5a6e'
+W, H, PANEL = 1200, 630, 470
+FONT_DIR = '/usr/share/fonts/opentype/noto'
+JP_INDEX = 0  # .ttc 内の JP フェイス（下で名前から探す）
+S = 2  # 描画倍率（縮小してなめらかにする）
+
+
+def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
+    path = f'{FONT_DIR}/NotoSansCJK-{weight}.ttc'
+    for i in range(10):
+        f = ImageFont.truetype(path, size * S, index=i)
+        if f.getname()[0].endswith('JP'):
+            return f
+    raise RuntimeError('Noto Sans CJK JP not found')
+
+
+# ---- アイコン（パネル内、中心 cx, cy。座標は等倍で書き、S 倍して描く） ----
+def L(d, pts, w=6, fill=None):
+    pts = [(x * S, y * S) for x, y in pts]
+    d.line(pts, fill=fill or GOLD, width=w * S, joint='curve')
+
+
+def R(d, box, w=6, r=0, fill=None):
+    x0, y0, x1, y1 = (v * S for v in box)
+    d.rounded_rectangle((x0, y0, x1, y1), radius=r * S, outline=GOLD, width=w * S, fill=fill)
+
+
+def E(d, box, w=6, fill=None):
+    d.ellipse([v * S for v in box], outline=GOLD, width=w * S, fill=fill)
+
+
+def house(d, x, y, s=1.0):
+    """左下 (x, y) 起点の家。幅 160*s"""
+    w, h, roof = 160 * s, 110 * s, 80 * s
+    L(d, [(x - 15 * s, y - h), (x + w / 2, y - h - roof), (x + w + 15 * s, y - h)])
+    L(d, [(x, y - h), (x, y), (x + w, y), (x + w, y - h)])
+    R(d, (x + w * 0.4, y - 60 * s, x + w * 0.6, y), w=5)
+
+
+def dashed_arc(d, box, start, end, step=9):
+    a = start
+    while a < end:
+        d.arc([v * S for v in box], a, min(a + step * 0.55, end), fill=GOLD, width=5 * S)
+        a += step
+
+
+def dashed_curve(d, p0, c, p1, n=22):
+    """2次ベジェ曲線を破線で描く"""
+    pts = []
+    for i in range(n * 2 + 1):
+        t = i / (n * 2)
+        pts.append(((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p1[0],
+                    (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p1[1]))
+    for i in range(0, len(pts) - 1, 2):
+        L(d, [pts[i], pts[i + 1]], w=5)
+
+
+def globe(d, cx, cy, r):
+    E(d, (cx - r, cy - r, cx + r, cy + r))
+    E(d, (cx - r * 0.45, cy - r, cx + r * 0.45, cy + r), w=4)
+    L(d, [(cx - r, cy), (cx + r, cy)], w=4)
+    for k in (-0.5, 0.5):
+        half = r * (1 - k * k) ** 0.5
+        L(d, [(cx - half, cy + k * r), (cx + half, cy + k * r)], w=4)
+
+
+def doc(d, x0, y0, x1, y1, lines=4, fill=None):
+    R(d, (x0, y0, x1, y1), r=8, fill=fill)
+    for i in range(lines):
+        yy = y0 + 50 + i * 32
+        L(d, [(x0 + 28, yy), (x1 - 28 - (40 if i == lines - 1 else 0), yy)], w=4)
+
+
+def icon_kounyu(d):
+    globe(d, 150, 210, 85)
+    dashed_curve(d, (245, 185), (400, 140), (320, 300))
+    house(d, 220, 500, 1.0)
+
+
+def icon_baikyaku(d):
+    house(d, 70, 470, 1.15)
+    # 鍵
+    E(d, (300, 300, 370, 370))
+    L(d, [(370, 335), (440, 335)])
+    L(d, [(415, 335), (415, 360)])
+    L(d, [(435, 335), (435, 355)])
+    # 外へ出ていく矢印
+    L(d, [(270, 470), (420, 470)])
+    L(d, [(395, 448), (420, 470), (395, 492)])
+
+
+def icon_renrakusaki(d):
+    # 封筒
+    R(d, (60, 300, 300, 460), r=6)
+    L(d, [(60, 302), (180, 395), (300, 302)])
+    # ピン（しずく形）
+    cx, cy, r = 345, 220, 58
+    d.arc([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S], 145, 395, fill=GOLD, width=6 * S)
+    import math
+    a1, a2 = math.radians(145), math.radians(35)
+    L(d, [(cx + r * math.cos(a1), cy + r * math.sin(a1)), (cx, cy + 115), (cx + r * math.cos(a2), cy + r * math.sin(a2))])
+    E(d, (cx - 20, cy - 20, cx + 20, cy + 20))
+
+
+def icon_keiyakusho(d, fnt):
+    doc(d, 60, 150, 260, 430, fill=NAVY)
+    doc(d, 190, 210, 390, 490, fill=NAVY)
+    d.text((125 * S, 455 * S), '日', font=fnt, fill=GOLD, anchor='mm')
+    d.text((340 * S, 520 * S), 'EN', font=fnt, fill=GOLD, anchor='mm')
+
+
+def icon_touki(d):
+    # パスポート
+    R(d, (70, 170, 250, 420), r=10)
+    globe(d, 160, 270, 45)
+    L(d, [(115, 370), (205, 370)], w=4)
+    # 書類と署名
+    doc(d, 230, 230, 410, 490, lines=3, fill=NAVY)
+    d.line([(255 * S, 440 * S), (280 * S, 420 * S), (300 * S, 450 * S), (325 * S, 418 * S), (350 * S, 445 * S), (380 * S, 430 * S)],
+           fill=GOLD, width=5 * S, joint='curve')
+
+
+COVERS = {
+    'kaigai-kara-kounyu': dict(
+        icon=icon_kounyu,
+        ja=('海外在住の方へ', '海外から日本の\n不動産を買う', '署名証明・国内連絡先・外為法・納税管理人'),
+        en=('Living outside Japan', 'Buying property\nin Japan from abroad', 'Why a licensed broker matters'),
+    ),
+    'kaigai-kara-baikyaku': dict(
+        icon=icon_baikyaku,
+        ja=('海外在住の方へ', '海外在住のまま\n日本の不動産を売る', '源泉徴収・署名証明・確定申告'),
+        en=('Living outside Japan', 'Selling property\nin Japan from abroad', 'Withholding tax, signatures, tax return'),
+    ),
+    'kokunai-renrakusaki': dict(
+        icon=icon_renrakusaki,
+        ja=('海外在住の方へ', '登記の\n「国内連絡先」とは', '海外在住オーナーの国内の窓口'),
+        en=('Living outside Japan', 'Your contact person\nin Japan', 'In the property register since April 2024'),
+    ),
+    'keiyakusho-eigo': dict(
+        icon='keiyakusho',
+        ja=('外国人との取引', '契約書・重説は\n英語で作れる？', '日本語が正本、英訳は参考訳'),
+        en=('English support', 'Are contracts\navailable in English?', 'The Japanese version is binding'),
+    ),
+    'kaigai-zaiju-touki-shorui': dict(
+        icon=icon_touki,
+        ja=('海外在住の方へ', '海外在住で登記する\nときの書類', '署名証明・在留証明・国内連絡先'),
+        en=('Living outside Japan', 'Registration documents\nfrom abroad', 'Address proof, signatures, translations'),
+    ),
+}
+
+
+def draw(slug: str, spec: dict, lang: str) -> Path:
+    label, title, sub = spec[lang]
+    img = Image.new('RGB', (W * S, H * S), CREAM)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, PANEL * S, H * S), fill=NAVY)
+    if spec['icon'] == 'keiyakusho':
+        icon_keiyakusho(d, font('Bold', 44))
+    else:
+        spec['icon'](d)
+
+    x = PANEL + 70
+    d.rectangle((x * S, 150 * S, (x + 48) * S, 155 * S), fill=GOLD)
+    d.text((x * S, 170 * S), label, font=font('Medium', 26), fill=GOLD)
+    size = 58 if lang == 'ja' else 54
+    tf = font('Bold', size)
+    y = 225
+    for line in title.split('\n'):
+        d.text((x * S, y * S), line, font=tf, fill=NAVY)
+        y += int(size * 1.4)
+    d.text((x * S, (y + 18) * S), sub, font=font('Regular', 24), fill=GRAY)
+    brand = '合同会社加藤プロパティマネジメント' if lang == 'ja' else 'Katoh Property Management LLC'
+    d.text((x * S, 555 * S), brand, font=font('Medium', 22), fill=NAVY)
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / (f'{slug}.png' if lang == 'ja' else f'{slug}-en.png')
+    img.resize((W, H), Image.LANCZOS).save(path, optimize=True)
+    return path
+
+
+if __name__ == '__main__':
+    for slug, spec in COVERS.items():
+        for lang in ('ja', 'en'):
+            print(draw(slug, spec, lang))

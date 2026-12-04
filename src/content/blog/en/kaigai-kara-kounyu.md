@@ -4,6 +4,8 @@ title: Buying property in Japan from abroad - why a licensed broker matters
 date: 2026-11-29
 description: Foreigners and people living outside Japan can buy Japanese real estate on the same terms as Japanese citizens. This Q&A explains the difference between a listing platform, a consultant and a licensed real estate broker, the legal cap on brokerage fees, how a purchase can be completed without travelling to Japan, why the Japanese contract is the binding version, and what you need to arrange after you buy.
 tags: [buying from overseas, foreign buyers, brokerage fees, licensed broker, tax agent]
+cover: /images/blog/covers/kaigai-kara-kounyu-en.png
+coverAlt: "Buying property in Japan from abroad: a line from a globe to a house"
 draft: false
 faq:
   - q: Can foreigners or non-residents buy property in Japan?

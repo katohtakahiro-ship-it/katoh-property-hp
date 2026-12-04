@@ -4,6 +4,8 @@ title: Are Japanese property contracts available in English? Why the Japanese ve
 date: 2026-12-04
 description: When you buy or sell property in Japan, the explanation of important matters and the sales contract are prepared in Japanese. This Q&A explains why, whether a broker must explain in your language, how an English translation should be attached, and what to check in the translation before you sign.
 tags: [contracts, foreign buyers, explanation of important matters, English support, buying from overseas]
+cover: /images/blog/covers/keiyakusho-eigo-en.png
+coverAlt: "Are contracts available in English: two documents marked Japanese and EN"
 draft: false
 faq:
   - q: Can a Japanese property contract be written only in English?

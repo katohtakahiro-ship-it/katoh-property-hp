@@ -4,6 +4,8 @@ title: What is a contact person in Japan (kokunai renrakusaki) in the property r
 date: 2026-12-04
 description: Since April 2024, an owner with no address in Japan registers a contact person in Japan when a property is registered in their name. This Q&A explains when you need one, who can act as one, what documents are needed and what the role does and does not involve. We act as the contact person for US$200 a year, at no extra charge if you also appoint us as your tax agent or domestic administrator.
 tags: [contact person in Japan, living abroad, property registration, foreign owners, tax agent]
+cover: /images/blog/covers/kokunai-renrakusaki-en.png
+coverAlt: "Your contact person in Japan: an envelope and a map pin"
 draft: false
 faq:
   - q: What is a contact person in Japan in the property register?
