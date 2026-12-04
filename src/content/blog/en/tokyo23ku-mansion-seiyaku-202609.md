@@ -111,6 +111,6 @@ Inventory has risen for seven straight months and closed transactions have falle
 - **If you are thinking of buying**: when inventory is growing, there are more properties to choose from and more room to negotiate on price. However, a month with a lower average price is also "a month in which more older or suburban properties sold", and condominiums near stations or in newer buildings have not necessarily fallen at the same rate.
 - **For both**: Tokyo's 23 wards and Yokohama/Kawasaki move differently when viewed through average prices. The data you should look at depends on where you buy or sell.
 
-For help with selling or buying, see our pages for [sellers](/en/sell/) and [buyers](/en/buy/).
+If you own a condominium in Kawasaki, our [instant valuation](/en/sell/valuation/) gives you a price range from the building name alone. For help with selling or buying, see our pages for [sellers](/en/sell/) and [buyers](/en/buy/).
 
 > **Sources**: East Japan Real Estate Information Network, "Market Watch" (monthly bulletin). Year-on-year differences and the central 3 wards' share are our own calculations. The figures cover closed transactions only, so they do not match the price movement of any individual property. Yen amounts are converted from the 万円 figures in the source (130.39万円 = ¥1,303,900). This English article is a translation for reference; the Japanese version is the original.

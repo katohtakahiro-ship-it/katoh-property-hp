@@ -175,16 +175,20 @@ const websiteSchema = {
     <JsonLd data={personSchema} />
     {jsonLd && <JsonLd data={jsonLd} />}
     {import.meta.env.PROD && SITE.gaMeasurementId && (
-      <>
-        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaMeasurementId}`}></script>
-        <script is:inline define:vars={{ gaId: SITE.gaMeasurementId }}>
+      <script is:inline define:vars={{ gaId: SITE.gaMeasurementId }}>
+        // 本番ドメインだけで計測する（katoh-property-hp.pages.dev・プレビュー・localhost の閲覧を GA4 に入れない）
+        if (location.hostname === 'katohpm.com') {
+          var ga = document.createElement('script');
+          ga.async = true;
+          ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+          document.head.appendChild(ga);
           window.dataLayer = window.dataLayer || [];
           // define:vars は関数で包まれて出力されるため、他のスクリプトから呼べるよう window に載せる
           window.gtag = function () { window.dataLayer.push(arguments); };
           window.gtag('js', new Date());
           window.gtag('config', gaId, { anonymize_ip: true });
-        </script>
-      </>
+        }
+      </script>
     )}
     <!-- 問い合わせの分析用：同じ訪問の中で見たページを sessionStorage に記録する（タブを閉じると消える。Cookie は使わない）。
          フォーム送信時に通知メールへ自動で添える（ContactForm.astro / functions/api/contact.ts）。訪問者の入力は増えない -->

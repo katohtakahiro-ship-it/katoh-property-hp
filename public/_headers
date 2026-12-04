@@ -1,0 +1,3 @@
+# Pages の既定ドメイン（katoh-property-hp.pages.dev）は検索に出さない。正規は https://katohpm.com/
+https://katoh-property-hp.pages.dev/*
+  X-Robots-Tag: noindex
