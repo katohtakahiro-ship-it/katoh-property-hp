@@ -599,7 +599,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
         serviceType: '中古マンションの購入仲介（東京23区）',
         areaServed: [{ type: 'State', name: '東京都' }],
         parent: 'chuko-mansion',
-        seeAlso: ['chuko-mansion', 'chuko-kodate-tokyo'],
+        seeAlso: ['chuko-mansion', 'chuko-kodate-tokyo', 'shinchiku-kodate-tokyo'],
         sections: [
           {
             q: '東京23区の中古マンションの仲介手数料はいくらですか？',
@@ -619,7 +619,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
             links: [{ label: '東京23区の中古マンションは値下がりしたのか？（記事）', href: '/blog/tokyo23ku-mansion-seiyaku-202609/' }],
           },
           {
-            q: '川崎・横浜と比べると、価格はどう違いますか？',
+            q: '神奈川県と比べると、価格はどう違いますか？',
             a: '2025年の成約㎡単価（中央値）で比べると、武蔵小杉のある川崎市中原区（104.3万円）は東京23区全体（100.0万円）を上回りました。一方、川崎市全体（64.7万円）と横浜市全体（51.7万円）は23区より3〜5割ほど低い水準です。',
             table: {
               caption: '東京23区と川崎市・横浜市の比較（2025年、成約㎡単価の中央値）',
@@ -874,7 +874,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
         ctaTitle: '東京23区の中古戸建て購入のご相談',
         areaServed: [{ type: 'State', name: '東京都' }],
         parent: 'chuko-kodate',
-        seeAlso: ['chuko-mansion-tokyo'],
+        seeAlso: ['shinchiku-kodate-tokyo', 'chuko-mansion-tokyo'],
       },
       'shinchiku-kodate': {
         key: 'shinchiku-kodate',
@@ -907,6 +907,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
               note: '出典：国土交通省 不動産情報ライブラリ（成約価格情報）をもとに当社集計。2025年1〜12月、宅地（土地と建物）のうち2024年以降に建築された建物（未入居の新築のほか、築浅の物件を含みます）。各列はそれぞれの中央値で、同じ1件の物件を表すものではありません。件数が少ない区（横浜市西区・都筑区など）は振れ幅が大きくなります。',
             },
             body: ['川崎市は土地75㎡に延床105㎡と、狭い土地に3階建てを建てる物件が多いのが特徴です。横浜市は土地110㎡が中心で、2階建てが多くなります。'],
+            links: [{ label: '東京23区の新築戸建て相場と、川崎・横浜との比較', href: '/buy/shinchiku-kodate/tokyo-23ku/' }],
           },
           {
             q: '新築戸建てと中古戸建ては、何が違いますか？',
@@ -971,7 +972,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
         relatedSlugs: ['portal-bukken-url-chukai', 'chukai-tesuryo-yasuku-osaeru', 'lehman-corona-mansion-kodate-tochi'],
         notes: [API_NOTICE_JA_HOUSE],
         ctaTitle: '新築戸建て購入のご相談',
-        seeAlso: ['chuko-kodate', 'chuko-mansion'],
+        seeAlso: ['shinchiku-kodate-tokyo', 'chuko-kodate', 'chuko-mansion'],
       },
       'shinchiku-kodate-tokyo': {
         key: 'shinchiku-kodate-tokyo',
@@ -1210,7 +1211,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
       serviceType: 'Brokerage for buying resale condominiums (Tokyo 23 wards)',
       areaServed: [{ type: 'State', name: 'Tokyo' }],
       parent: 'chuko-mansion',
-      seeAlso: ['chuko-mansion', 'chuko-kodate-tokyo'],
+      seeAlso: ['chuko-mansion', 'chuko-kodate-tokyo', 'shinchiku-kodate-tokyo'],
       sections: [
         {
           q: 'How much is the brokerage fee for a resale condominium in Tokyo?',
@@ -1230,7 +1231,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
           links: [{ label: 'Have Tokyo 23-ward resale condo prices fallen? (article)', href: '/en/blog/tokyo23ku-mansion-seiyaku-202609/' }],
         },
         {
-          q: 'How do prices compare with Kawasaki and Yokohama?',
+          q: 'How do prices compare with Kanagawa?',
           a: 'On the 2025 median price per square meter, Nakahara Ward in Kawasaki, home to Musashikosugi (¥1,043,000), was above the 23 wards as a whole (¥1,000,000). Kawasaki as a whole (¥647,000) and Yokohama as a whole (¥517,000) were roughly 35 to 50% lower than the 23 wards.',
           table: {
             caption: 'Tokyo 23 wards vs Kawasaki and Yokohama (2025, median price per square meter)',
@@ -1485,7 +1486,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
       ctaTitle: 'Ask about buying a resale house in Tokyo',
       areaServed: [{ type: 'State', name: 'Tokyo' }],
       parent: 'chuko-kodate',
-      seeAlso: ['chuko-mansion-tokyo'],
+      seeAlso: ['shinchiku-kodate-tokyo', 'chuko-mansion-tokyo'],
     },
     'shinchiku-kodate': {
       key: 'shinchiku-kodate',
@@ -1518,6 +1519,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
             note: 'Source: our analysis of the Real Estate Information Library (transaction prices), Ministry of Land, Infrastructure, Transport and Tourism. January–December 2025, land with a building built in 2024 or later (unoccupied new houses and some nearly new ones). Each column is its own median and does not describe a single property. Wards with few deals (such as Nishi and Tsuzuki in Yokohama) vary more.',
           },
           body: ['In Kawasaki, a typical new house has 105 m² of floor area on 75 m² of land, so three-storey houses on small plots are common. In Yokohama plots are around 110 m² and two-storey houses are more common.'],
+          links: [{ label: 'New house prices in Tokyo’s 23 wards, compared with Kawasaki and Yokohama', href: '/en/buy/new-house/tokyo/' }],
         },
         {
           q: 'How is a new house different from a resale house?',
@@ -1582,7 +1584,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
       relatedSlugs: ['portal-bukken-url-chukai', 'chukai-tesuryo-yasuku-osaeru', 'lehman-corona-mansion-kodate-tochi'],
       notes: [API_NOTICE_EN_HOUSE],
       ctaTitle: 'Ask about buying a new house',
-      seeAlso: ['chuko-kodate', 'chuko-mansion'],
+      seeAlso: ['shinchiku-kodate-tokyo', 'chuko-kodate', 'chuko-mansion'],
     },
     'shinchiku-kodate-tokyo': {
       key: 'shinchiku-kodate-tokyo',
