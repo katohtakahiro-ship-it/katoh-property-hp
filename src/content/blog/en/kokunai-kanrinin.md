@@ -146,7 +146,7 @@ The model rules are a template that associations use when drafting their own. Ea
 
 ## How do I appoint you as my domestic administrator?
 
-**Use the form or LINE to tell us which country you live in and where the property is.** If the management association has asked you to appoint a domestic administrator, please mention that too.
+**Use the [contact form](/en/?type=tax_agent#contact) or LINE to tell us which country you live in and where the property is.** On the form, choose "Tax agent / domestic administrator" and then "Domestic administrator". If the management association has asked you to appoint a domestic administrator, please mention that too.
 
 Owners' meeting papers include major repair plans, reviews of repair reserve contributions and other information about the building's future. That information also helps when you are deciding, from abroad, whether to keep, let or sell your flat in Japan. We are also a real estate broker for sales and rentals, so we can help with selling or letting as a separate engagement. Sales brokerage is mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama; tenant recruitment for landlords focuses on properties in Nakahara-ku, Saiwai-ku and Kawasaki-ku in Kawasaki City.
 

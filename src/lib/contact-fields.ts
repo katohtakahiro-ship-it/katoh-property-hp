@@ -14,7 +14,7 @@ export const TYPE_LABEL: Record<InquiryType, L> = {
   buy: { ja: '買いたい', en: 'I want to buy' },
   sell: { ja: '売りたい（査定・売却相談）', en: 'I want to sell' },
   lease: { ja: '貸したい（オーナー様の借主募集）', en: 'I am a landlord (tenant recruitment)' },
-  tax_agent: { ja: '納税管理人（海外にお住まいの方）', en: 'Tax agent (living outside Japan)' },
+  tax_agent: { ja: '納税管理人・国内管理人（海外にお住まいの方）', en: 'Tax agent / domestic administrator (living outside Japan)' },
   other: { ja: 'その他', en: 'Other' },
 };
 
@@ -111,6 +111,29 @@ export const FIELDS: readonly FieldDef[] = [
     subjectTag: { home: { ja: '自宅用', en: 'home' }, invest: { ja: '投資用', en: 'investment' }, undecided: { ja: '目的未定', en: 'purpose undecided' } },
   },
 
+  // 納税管理人・国内管理人（別サービス・別料金。種類は1つにまとめ、どちらかをここで選んでもらう。2026-12-07）
+  {
+    name: 'manager_service',
+    label: { ja: 'ご希望のサービス', en: 'Which service do you need?' },
+    kind: 'radio',
+    required: true,
+    noDefault: true,
+    for: ['tax_agent'],
+    options: [
+      opt('tax', '納税管理人', 'Tax agent'),
+      opt('kokunai', '国内管理人（マンションの総会・管理組合の窓口）', "Domestic administrator (condominium owners' meetings)"),
+      opt('both', '両方', 'Both'),
+      opt('unsure', 'まだ分からない', 'Not sure yet'),
+    ],
+    subjectTag: {
+      tax: { ja: '納税管理人', en: 'tax agent' },
+      kokunai: { ja: '国内管理人', en: 'domestic administrator' },
+      both: { ja: '両方', en: 'both' },
+      unsure: { ja: '未定', en: 'not sure' },
+    },
+    hint: { ja: '納税管理人と国内管理人は別のサービスで、料金もそれぞれ年 US$200 です', en: 'These are separate services, each US$200 a year.' },
+  },
+
   // 借りたい
   { name: 'area', label: { ja: '希望エリア・沿線', en: 'Preferred area or train line' }, kind: 'text', for: ['rent', 'buy'], placeholder: { ja: '例：武蔵小杉、東横線沿線', en: 'e.g. Musashikosugi, Tokyu Toyoko line' }, maxLength: 200 },
   {
@@ -182,7 +205,7 @@ export const FIELDS: readonly FieldDef[] = [
 
   // 売りたい
   { name: 'location', label: { ja: '物件の所在地', en: 'Property location' }, kind: 'text', for: ['sell', 'lease', 'tax_agent'], placeholder: { ja: '例：川崎市中原区小杉町（番地は任意）', en: 'e.g. Kosugi-cho, Nakahara-ku, Kawasaki (street number optional)' }, maxLength: 200 },
-  { name: 'building_name', label: { ja: 'マンション名（任意）', en: 'Building name (optional)' }, kind: 'text', for: ['sell'], maxLength: 100 },
+  { name: 'building_name', label: { ja: 'マンション名（任意）', en: 'Building name (optional)' }, kind: 'text', for: ['sell', 'tax_agent'], maxLength: 100 },
   {
     name: 'sell_timing',
     label: { ja: '売却の時期感', en: 'When do you plan to sell?' },
