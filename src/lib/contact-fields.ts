@@ -67,17 +67,16 @@ export const FIELDS: readonly FieldDef[] = [
     maxLength: 30,
   },
 
-  // 借りたい・買いたい：元付（貸主・売主側の会社）から確認されることが多いため任意で聞く（2026-12-07）
+  // 全種類で任意で聞く。元付・管理会社や、納税管理人・国内管理人の手続きで確認されることが多い（2026-12-07）
   {
     name: 'nationality',
     label: { ja: '国籍（任意）', en: 'Nationality (optional)' },
     kind: 'text',
-    for: ['rent', 'buy'],
     autocomplete: 'country-name',
     placeholder: { ja: '例：日本、アメリカ', en: 'e.g. Japan, United States' },
     hint: {
-      ja: '物件によっては、申込みの前に貸主様・売主様側から確認されることがあります。先に伺っておくと、ご紹介できる物件をスムーズにお調べできます',
-      en: 'Landlords and sellers sometimes ask about this before accepting an application. Knowing it early helps us check which properties are available to you.',
+      ja: 'お取引の相手方や手続きの関係先から確認されることがあるため、先に伺っています',
+      en: 'The other party to a transaction, or the offices we file with, sometimes ask about this, so we ask in advance.',
     },
     maxLength: 100,
   },
