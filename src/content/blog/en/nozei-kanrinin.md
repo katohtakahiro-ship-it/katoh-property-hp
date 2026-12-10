@@ -100,9 +100,11 @@ A friend in Japan may be happy to help for a while, but property taxes come ever
 - **Payments**: you send the amount due in advance, and we pay it before the deadline
 - **Ending**: when you no longer need us, for example after selling the property, we file the termination
 
+US$200 a year covers up to three properties in the same city, town or ward; each further group of up to three adds US$200 (four to six properties: US$400 a year). Properties in different municipalities are counted separately for each municipality. Land and the building on it, or a jointly owned property, count as one property.
+
 The fee is paid one year in advance by credit card (renews automatically each year), Wise (US dollars) or USDC. How payments from abroad work is explained in [How to pay a real estate agent in Japan from abroad](/en/blog/kaigai-kara-shiharai-wise/).
 
-We do not prepare or file tax returns, calculate tax, give tax advice or pay taxes from our own funds. If you rent the property out, please file yourself or hire a licensed tax accountant.
+We do not prepare or file tax returns, calculate tax, give tax advice or pay taxes from our own funds. If you rent the property out, please file yourself or hire a licensed tax accountant. If you wish, we can introduce a licensed tax accounting firm we work with. The firm works in Japanese; we can help with communication in English.
 
 If you are still looking for a home, we also broker purchases mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama, in English or Japanese, as a separate engagement. See [Buying](/en/buy/).
 

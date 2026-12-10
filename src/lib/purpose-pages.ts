@@ -226,6 +226,11 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
             q: '住みながら売却できますか？',
             a: 'はい。内見は事前に日程を調整し、当社が立ち会います。空室にしてからの売却と、住みながらの売却のどちらが有利かは物件によりますので、ご相談のうえ決めます。',
           },
+          {
+            q: '相続した不動産の売却も相談できますか？',
+            a: 'はい。相続した家や土地の売却も仲介します。相続税の申告や売却後の確定申告は、ご希望があれば当社の提携する税理士法人をご紹介します。',
+            body: ['税額の見込みや申告の要否など、税金のご相談と判断は税理士が行います。当社は売却の時期と進め方を、税理士と日程を合わせてご案内します。'],
+          },
         ],
         steps: [
           { title: 'お問い合わせ', body: '物件の所在地・種別・売却の時期感を、下のフォームか LINE でお送りください。' },
@@ -240,6 +245,7 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
           { q: '査定に費用はかかりますか？', a: 'かかりません。国土交通省の成約価格データと周辺事例をもとに、根拠を示してご説明します。' },
           { q: '囲い込みはしませんか？', a: 'しません。他社経由の購入希望者にも同じ条件でご案内し、レインズにも登録します。' },
           { q: '住みながら売れますか？', a: 'はい。内見は日程を調整し、当社が立ち会います。' },
+          { q: '相続した不動産の売却も頼めますか？', a: 'はい。相続税の申告や売却後の確定申告は、ご希望があれば当社の提携する税理士法人をご紹介します。税金のご相談と判断は税理士が行います。' },
           { q: '来店は必要ですか？', a: '不要です。ご相談から媒介契約、売買契約までフォーム・LINE・オンラインで進めます。査定のための現地確認と内見の立ち会いは現地で行います。' },
         ],
         ctaTitle: '売却・査定のご相談',
@@ -427,6 +433,11 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
           q: 'Can I sell while still living there?',
           a: 'Yes. Viewings are scheduled in advance and we attend each one. Whether to sell vacant or occupied depends on the property; we decide together.',
         },
+        {
+          q: 'Can you help me sell a property I inherited?',
+          a: 'Yes. We broker the sale of inherited homes and land. For the inheritance tax return and the income tax return after the sale, we can introduce a licensed tax accounting firm we work with, if you wish.',
+          body: ['Tax advice and decisions, such as the expected tax and whether a return is needed, are given by the tax accountant. The firm works in Japanese; we can help with communication in English. We plan the timing of the sale together with the tax accountant’s schedule.'],
+        },
       ],
       steps: [
         { title: 'Contact us', body: 'Send the location, property type and your timing via the form below or LINE.' },
@@ -441,6 +452,7 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
         { q: 'Does a valuation cost anything?', a: 'No. We base it on public transaction data and nearby listings, and show you the data.' },
         { q: 'Do you hide listings from other agencies?', a: 'No. We register the property on REINS and welcome buyers from other agencies on the same terms.' },
         { q: 'Can I sell while living in the property?', a: 'Yes. Viewings are scheduled in advance and we attend them.' },
+        { q: 'Can you sell a property I inherited?', a: 'Yes. For the inheritance tax return and the income tax return after the sale, we can introduce a licensed tax accounting firm we work with (the firm works in Japanese). Tax advice is given by the tax accountant.' },
         { q: 'Do I need to visit an office?', a: 'No. Consultations, the listing agreement and the sales contract are handled via form, LINE and online meetings. The valuation visit and viewings take place on site.' },
       ],
       ctaTitle: 'Ask about selling',

@@ -2,8 +2,8 @@
  * 納税管理人ページ（/nozei-kanrinin/ ・ /en/tax-agent/）の内容。日英。
  * ルール（CLAUDE.md）: 見出しは質問文、直後に結論。「無料」は使わない。法令は要確認と書く。
  * 範囲（2026-11-05 決定）: 届出・書類の受け取りと転送・期限のお知らせ・お預かりした資金での納付。
- * 申告書の作成・提出、税額の計算、税務相談は引き受けない（税理士法）。税理士の紹介もしない（提携先なし）。
- * 料金は年 US$200。円で受け取るのは海外在住の日本人の方だけ（換算はステーブルコインと同じ、請求書の発行日のみずほ銀行 TTM）。
+ * 申告書の作成・提出、税額の計算、税務相談は引き受けない（税理士法）。税理士は希望があれば提携先を紹介する（2026-12-10 紹介手数料契約を締結。先方は日本語のみ。法人名の掲載は先方の事前承認が必要）。本人確認は身分証の写しで行い、オンライン面談はしない（2026-12-03）。
+ * 料金は年 US$200（2026-12-03：同じ市区町村の物件は3件まで US$200、以降3件ごとに US$200 加算。市区町村ごとに数える。土地と建物・共有名義は1件）。円で受け取るのは海外在住の日本人の方だけ（換算はステーブルコインと同じ、請求書の発行日のみずほ銀行 TTM）。
  * 消費税はかかるものとして扱うが、ページ・記事では触れない（US$200 は総額）。
  */
 import type { Locale } from '../i18n';
@@ -51,7 +51,7 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
       lead: '海外赴任や移住で日本を離れても、日本の家や土地には毎年税金がかかります。税金の書類を日本で受け取り、期限までに納める窓口として、当社が納税管理人になります。',
       priceLabel: '料金',
       price: '年 US$200',
-      priceNote: '1年分を前払い。クレジットカード（毎年自動で更新）・Wise（米ドル）・USDC のほか、海外にお住まいの日本人の方は日本円でもお支払いいただけます。',
+      priceNote: '同じ市区町村の物件は3件まで同じ料金で、4件目からは3件ごとに US$200 を加えます（4〜6件なら年 US$400）。市区町村が違う物件は、市区町村ごとに数えます。土地と建物、共有名義の物件は、まとめて1件と数えます。1年分を前払い。クレジットカード（毎年自動で更新）・Wise（米ドル）・USDC のほか、海外にお住まいの日本人の方は日本円でもお支払いいただけます。',
       doLabel: '当社が行うこと',
       doList: [
         '税務署・市区町村・都道府県への納税管理人の届出（申告）の提出',
@@ -82,7 +82,7 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
           q: '確定申告もお願いできますか？',
           a: 'お受けしていません。申告書の作成・提出、税額の計算、税務相談は、税理士でなければ行えない業務とされているためです（税理士法）。',
           body: [
-            '家賃収入があって確定申告が必要な方は、ご自身で申告するか、税理士にご依頼ください。税務署から届いた申告の書類は、当社から PDF で転送します。',
+            '家賃収入があって確定申告が必要な方は、ご自身で申告するか、税理士にご依頼ください。ご希望があれば、当社の提携する税理士をご紹介します。税務署から届いた申告の書類は、当社から PDF で転送します。',
           ],
         },
         {
@@ -103,7 +103,7 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
       ],
       steps: [
         { title: 'お問い合わせ', body: 'フォームか LINE で、お住まいの国、物件の所在地、届いている税金をお知らせください。' },
-        { title: 'オンライン面談と本人確認', body: 'オンラインでお話を伺い、パスポートなどでご本人を確認します。どの税金の届出が必要かを一緒に整理します。' },
+        { title: '本人確認', body: 'パスポートなどの身分証の写しをお送りいただき、ご本人を確認します。どの税金の届出が必要かは、メールか LINE で一緒に整理します。' },
         { title: 'ご契約とお支払い', body: '委任契約を結び、1年分の料金（US$200）をお支払いいただきます。' },
         { title: '届出', body: '届出書をご用意し、ご署名をいただいた後、当社が税務署・市区町村・都道府県に提出します。' },
         { title: '書類の転送と納付', body: '届いた書類は、原則として受け取りから3営業日以内に PDF でお送りします。納付をお任せいただく税金は、期限までに当社が納めます。' },
@@ -116,11 +116,11 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
         },
         {
           q: '料金はいくらですか？ 円でも払えますか？',
-          a: '年 US$200 で、1年分を前払いでお支払いいただきます。クレジットカード（毎年自動で更新）、Wise（米ドル）、USDC のいずれかでお支払いください。海外にお住まいの日本人の方は、日本円の振込でもお支払いいただけます。円の額は、請求書の発行日にみずほ銀行が公表する米ドルの対顧客電信仲値（TTM）で換算します（円未満切り捨て）。Wise・USDC・振込の送金手数料はお客様のご負担です（クレジットカードは追加の手数料なし）。',
+          a: '年 US$200 で、1年分を前払いでお支払いいただきます。クレジットカード（毎年自動で更新）、Wise（米ドル）、USDC のいずれかでお支払いください。海外にお住まいの日本人の方は、日本円の振込でもお支払いいただけます。円の額は、請求書の発行日にみずほ銀行が公表する米ドルの対顧客電信仲値（TTM）で換算します（円未満切り捨て）。Wise・USDC・振込の送金手数料はお客様のご負担です（クレジットカードは追加の手数料なし）。同じ市区町村にある物件は3件まで年 US$200 で、4件目からは3件ごとに US$200 を加えます（4〜6件なら年 US$400）。市区町村が違う物件は、市区町村ごとに数えます。土地と建物、共有名義の物件は、まとめて1件と数えます。',
         },
         {
           q: '確定申告の書類を作ってもらえますか？',
-          a: 'お受けしていません。申告書の作成・提出と税務相談は、税理士でなければ行えない業務とされています。ご自身で申告するか、税理士にご依頼ください。',
+          a: 'お受けしていません。申告書の作成・提出と税務相談は、税理士でなければ行えない業務とされています。ご自身で申告するか、税理士にご依頼ください。ご希望があれば、当社の提携する税理士をご紹介します。',
         },
         {
           q: '税金を払えなかった場合、当社が代わりに払いますか？',
@@ -132,7 +132,7 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
         },
         {
           q: '物件がどこにあっても頼めますか？',
-          a: '日本全国の物件をお引き受けします。書類の受け取りと納付は郵送やオンラインで行えるため、物件の場所によって料金は変わりません。',
+          a: '日本全国の物件をお引き受けします。書類の受け取りと納付は郵送やオンラインで行えるため、物件の地域によって料金は変わりません。複数の物件をお持ちの場合は、市区町村ごとの件数で料金を計算します。',
         },
       ],
       ctaTitle: '納税管理人について相談する',
@@ -151,7 +151,7 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
     lead: 'A holiday home or an investment property in Japan comes with Japanese tax bills, sent in Japanese to an address in Japan. We act as your tax agent: the local contact who receives those notices and pays the taxes on time.',
     priceLabel: 'Fee',
     price: 'US$200 a year',
-    priceNote: 'Paid one year in advance, by credit card (renews automatically each year), Wise (US dollars) or USDC.',
+    priceNote: 'Up to three properties in the same municipality for the same fee; each further group of up to three adds US$200. Paid one year in advance, by credit card (renews automatically each year), Wise (US dollars) or USDC.',
     doLabel: 'What we do',
     doList: [
       'File the tax agent appointment with the tax office, the city or ward office, and the prefecture',
@@ -182,7 +182,7 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
         q: 'Can you file my Japanese tax return?',
         a: 'No. In Japan, preparing and filing tax returns, calculating tax and giving tax advice are reserved for licensed tax accountants (zeirishi).',
         body: [
-          'If you rent the property out and need to file a return, please file it yourself or hire a licensed tax accountant. We forward any return forms the tax office sends.',
+          'If you rent the property out and need to file a return, please file it yourself or hire a licensed tax accountant. If you wish, we can introduce a licensed tax accounting firm we work with (the firm works in Japanese; we can help with communication in English). We forward any return forms the tax office sends.',
         ],
       },
       {
@@ -199,7 +199,7 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
     ],
     steps: [
       { title: 'Get in touch', body: 'Use the form or LINE. Tell us where you live, where the property is, and which tax notices you have received or expect.' },
-      { title: 'Online meeting and ID check', body: 'We talk online, check your passport, and work out which offices need to be notified.' },
+      { title: 'ID check', body: 'You send us a copy of your passport, and we work out by email or LINE which offices need to be notified.' },
       { title: 'Agreement and payment', body: 'We sign an engagement agreement and you pay the annual fee of US$200.' },
       { title: 'Filing the appointment', body: 'We prepare the forms, you sign them, and we file them with the tax office, the city or ward, and the prefecture.' },
       { title: 'Notices and payments', body: 'We send each notice as a PDF, normally within 3 business days of receiving it, and pay the taxes you ask us to pay before the deadline.' },
@@ -212,11 +212,11 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
       },
       {
         q: 'How much does it cost?',
-        a: 'US$200 a year, paid one year in advance by credit card (renews automatically each year), Wise (US dollars) or USDC. Transfer fees for Wise and USDC are paid by you; there is no extra charge for cards. The fee does not depend on where in Japan the property is.',
+        a: 'US$200 a year, paid one year in advance by credit card (renews automatically each year), Wise (US dollars) or USDC. Transfer fees for Wise and USDC are paid by you; there is no extra charge for cards. The fee does not depend on where in Japan the property is. US$200 a year covers up to three properties in the same city, town or ward; each further group of up to three adds US$200 (four to six properties: US$400 a year). Properties in different municipalities are counted separately for each municipality. Land and the building on it, or a jointly owned property, count as one property.',
       },
       {
         q: 'Can you prepare my tax return?',
-        a: 'No. Preparing and filing tax returns and giving tax advice are reserved for licensed tax accountants (zeirishi) in Japan. Please file yourself or hire a licensed tax accountant.',
+        a: 'No. Preparing and filing tax returns and giving tax advice are reserved for licensed tax accountants (zeirishi) in Japan. Please file yourself or hire a licensed tax accountant. If you wish, we can introduce a licensed tax accounting firm we work with (the firm works in Japanese).',
       },
       {
         q: 'If a tax goes unpaid, do you pay it?',
