@@ -6,7 +6,7 @@ description: 海外に住んだままでも、日本の実家や相続した不�
 tags: [海外在住, 売却, 相続, 源泉徴収, 納税管理人]
 cover: /images/blog/covers/kaigai-kara-baikyaku.png
 coverAlt: "海外在住のまま日本の不動産を売る：家と鍵と矢印のイラスト"
-draft: false
+draft: true
 faq:
   - q: 海外に住んだまま日本の不動産を売れますか？
     a: 売れます。媒介契約や売買契約は電子契約で結べ、登記に必要な書類は在外公館や現地の公証人で用意できます。決済の日に来日する必要はありません。

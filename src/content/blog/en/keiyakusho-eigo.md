@@ -6,7 +6,7 @@ description: When you buy or sell property in Japan, the explanation of importan
 tags: [contracts, foreign buyers, explanation of important matters, English support, buying from overseas]
 cover: /images/blog/covers/keiyakusho-eigo-en.png
 coverAlt: "Are contracts available in English: two documents marked Japanese and EN"
-draft: false
+draft: true
 faq:
   - q: Can a Japanese property contract be written only in English?
     a: The Real Estate Brokerage Act does not state that these documents must be in Japanese. But they are documents required by Japanese law, and Japanese courts work in Japanese, so the documents are generally considered to belong in Japanese. In practice, the Japanese version is binding and an English translation is attached for reference.

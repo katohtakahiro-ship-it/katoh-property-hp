@@ -6,7 +6,7 @@ description: 2024年4月から、日本に住所がない方が不動産の所�
 tags: [国内連絡先, 海外在住, 不動産登記, 住所変更登記, 納税管理人]
 cover: /images/blog/covers/kokunai-renrakusaki.png
 coverAlt: "登記の国内連絡先：封筒と地図のピンのイラスト"
-draft: false
+draft: true
 faq:
   - q: 登記の国内連絡先とは何ですか？
     a: 日本国内に住所がない方が不動産の所有者として登記されるときに、あわせて登記する国内の連絡先（氏名・住所など）です。2024年4月1日から始まった制度です。

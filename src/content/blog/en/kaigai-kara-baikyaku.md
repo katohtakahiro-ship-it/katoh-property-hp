@@ -6,7 +6,7 @@ description: You can sell a house or condominium in Japan without moving back or
 tags: [selling from overseas, non-resident seller, withholding tax, tax agent, foreign owners]
 cover: /images/blog/covers/kaigai-kara-baikyaku-en.png
 coverAlt: "Selling property in Japan from abroad: a house, a key and an arrow"
-draft: false
+draft: true
 faq:
   - q: Can I sell my property in Japan while living abroad?
     a: Yes. The brokerage agreement and the sales contract can be signed electronically, and the documents for registration can be prepared at an embassy, a consulate or a local notary. You do not need to travel to Japan for the closing.

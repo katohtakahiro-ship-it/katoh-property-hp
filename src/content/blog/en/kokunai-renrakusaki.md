@@ -6,7 +6,7 @@ description: Since April 2024, an owner with no address in Japan registers a con
 tags: [contact person in Japan, living abroad, property registration, foreign owners, tax agent]
 cover: /images/blog/covers/kokunai-renrakusaki-en.png
 coverAlt: "Your contact person in Japan: an envelope and a map pin"
-draft: false
+draft: true
 faq:
   - q: What is a contact person in Japan in the property register?
     a: When an owner with no address in Japan is registered as the owner of real estate, the name and address of a contact in Japan are also recorded in the register. The system started on 1 April 2024.

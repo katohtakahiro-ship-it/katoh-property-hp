@@ -6,7 +6,7 @@ description: Japanese property registration normally relies on a residence certi
 tags: [property registration, foreign buyers, living abroad, contact person in Japan, buying from overseas]
 cover: /images/blog/covers/kaigai-zaiju-touki-shorui-en.png
 coverAlt: "Registration documents from abroad: a passport and a signed document"
-draft: false
+draft: true
 faq:
   - q: What do I use to prove my address when registering property in Japan from abroad?
     a: Since April 2024, a foreign national living abroad uses either an address certificate issued by the government of their home country or country of residence, or a sworn statement of their name and address certified by a local notary together with a copy of a valid passport.
