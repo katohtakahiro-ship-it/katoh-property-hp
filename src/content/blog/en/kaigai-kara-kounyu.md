@@ -38,11 +38,7 @@ A non-resident who acquires real estate in Japan is generally required to report
 
 **Only a licensed real estate broker can act for you in the transaction itself.**
 
-| | What it does | Bound by the legal fee cap? |
-|---|---|---|
-| Listing platform | Aggregates and translates listings so you can search | Not applicable (not a party to the deal) |
-| Consultant or concierge | Arranges viewings, passes documents back and forth, within what needs no licence | No |
-| Licensed real estate broker (takken gyosha) | Negotiates for you, gives the explanation of important matters, handles the contract | Yes |
+![Who can act for you in a property purchase. A listing platform only finds and translates listings. A consultant also arranges viewings and documents but is not bound by the legal fee cap. Only a licensed broker negotiates on your behalf, explains important matters, handles the sales contract and is bound by the legal fee cap.](/images/blog/kaigai-kara-kounyu-broker-en.png)
 
 To broker a sale of real estate in Japan, a business needs a licence under the Real Estate Brokerage Act. The licence number appears on the broker's website and business cards in a form such as "Kanagawa Prefectural Governor (2) No. 30531". If you are not sure who you are dealing with, ask for it.
 
@@ -57,6 +53,8 @@ If you are quoted a "package fee" or "support fee" well above these amounts, it 
 ## Can I buy without travelling to Japan?
 
 **In many cases, yes. Each step can be handled while you stay abroad.**
+
+![Buying property in Japan without travelling, in five steps: 1. we check the property and report in English, 2. the explanation of important matters is given online, 3. the sales contract is signed electronically, 4. a judicial scrivener files the registration, 5. payment by international transfer. From abroad you provide proof of address, a notarised signature and a contact person in Japan for the register.](/images/blog/kaigai-kara-kounyu-flow-en.png)
 
 - **Checking the property**: we visit the property and its surroundings and report to you in English.
 - **Explanation of important matters**: before the contract, a licensed real estate transaction specialist (takkenshi) must explain the property and the terms. This can be done online.
@@ -81,6 +79,8 @@ For a property far from our office, travel and other costs of checking the prope
 ## What do I need to arrange after buying?
 
 **Mainly someone in Japan to receive tax notices and other official contact on your behalf.**
+
+![Three local roles for an owner living abroad. Tax agent: receives tax notices and pays the tax, generally required. Domestic administrator: votes at condominium owners' meetings on your instructions, optional. Contact person in Japan: recorded in the register and passes contact on to you, registered when you acquire property or update your address.](/images/blog/kaigai-kara-kounyu-madoguchi-en.png)
 
 - **Tax agent (nozei kanrinin)**: fixed asset tax is charged every year, and owners living abroad generally appoint a tax agent to receive notices and pay. See [What a tax agent does](/en/blog/nozei-kanrinin/).
 - **Contact in Japan in the property register**: since April 2024, an owner with no address in Japan registers a contact person in Japan when the property is registered in their name.

@@ -66,7 +66,7 @@
 ## デザイン方針
 - /design/index.html のトーンを踏襲：紺（#1a1a2e）×ゴールド（#c9a84c）×生成り（#faf8f3）。フォントは Noto Sans JP（2026-09-25 に明朝から変更。英字の飾り見出しのみ Cormorant Garamond）
 - ロゴ：屋根と K のマーク＋社名（src/components/Logo.astro、SVG はパス化済み。日英あり）。ファビコンはマークのみ（public/favicon.svg）。生成スクリプトはローカルの scratchpad にあるので、変更時は SVG を直接編集する
-- 記事の図解画像は Noto Sans JP で描く（public/images/blog/）
+- 記事の図解画像は Noto Sans JP で描く（public/images/blog/）。1200×675、生成り背景・白カードに青（#4554a6）かゴールド（#a8842d）の帯・左下に注記・右下に katohpm.com。2026-12-13 以降の図解は scripts/blog_figures.py（cairo）で生成する
 - 高級感より「誠実・明快」。数字（半額）が主役
 - モバイル優先
 
