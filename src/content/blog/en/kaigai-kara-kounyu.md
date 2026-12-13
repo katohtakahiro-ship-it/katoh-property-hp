@@ -46,6 +46,8 @@ To broker a sale of real estate in Japan, a business needs a licence under the R
 
 **The law caps it: for a property above ¥4 million, the maximum is 3% of the price plus ¥60,000, plus consumption tax.**
 
+![Brokerage fee by property price, including tax. ¥30 million: legal maximum ¥1,056,000, our fee ¥528,000. ¥50 million: ¥1,716,000 and ¥858,000. ¥100 million: ¥3,366,000 and ¥1,683,000. ¥200 million: ¥6,666,000 and ¥3,333,000.](/images/blog/kaigai-kara-kounyu-tesuryo-en.png)
+
 For a property priced at ¥8 million or less (before tax), a government notice allows up to ¥300,000 plus tax (¥330,000 including tax), because brokers were otherwise reluctant to handle very cheap houses.
 
 If you are quoted a "package fee" or "support fee" well above these amounts, it is worth asking in writing what it is for and how it relates to the legal cap.
@@ -80,10 +82,12 @@ For a property far from our office, travel and other costs of checking the prope
 
 **Mainly someone in Japan to receive tax notices and other official contact on your behalf.**
 
+![What arrives in the first year after you buy: closing; a FEFTA report within 20 days for non-residents (exemptions apply); an acquisition tax notice months later; whoever owns the property on 1 January pays that year's fixed asset tax; the fixed asset tax notice arrives in spring or summer. Your tax agent receives these notices.](/images/blog/kaigai-kara-kounyu-ichinen-en.png)
+
 ![Three local roles for an owner living abroad. Tax agent: receives tax notices and pays the tax, generally required. Domestic administrator: votes at condominium owners' meetings on your instructions, optional. Contact person in Japan: recorded in the register and passes contact on to you, registered when you acquire property or update your address.](/images/blog/kaigai-kara-kounyu-madoguchi-en.png)
 
 - **Tax agent (nozei kanrinin)**: fixed asset tax is charged every year, and owners living abroad generally appoint a tax agent to receive notices and pay. See [What a tax agent does](/en/blog/nozei-kanrinin/).
-- **Contact in Japan in the property register**: since April 2024, an owner with no address in Japan registers a contact person in Japan when the property is registered in their name.
+- **Contact in Japan in the property register**: since April 2024, an owner with no address in Japan registers a contact person in Japan when the property is registered in their name. If there is no one to act, you can instead state that there is no contact person in Japan, with a statement signed by you.
 - **Domestic administrator (kokunai kanrinin)**: for a condominium, the amended Unit Ownership Act in force since April 2026 lets an owner abroad appoint a representative for owners' meetings. See [What a domestic administrator does](/en/blog/kokunai-kanrinin/).
 - **Letting the property**: if you plan to rent it out, a broker can find tenants.
 

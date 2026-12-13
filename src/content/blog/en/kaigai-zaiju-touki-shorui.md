@@ -45,7 +45,7 @@ A Japanese translation is needed for any document in a foreign language. It is e
 
 **A contact person in Japan is registered at the same time.**
 
-Since April 2024, an owner with no address in Japan also registers the name and address of a contact person in Japan. Anyone with an address in Japan, individual or company, can act. See [What is a contact person in Japan](/en/blog/kokunai-renrakusaki/).
+Since April 2024, an owner with no address in Japan also registers the name and address of a contact person in Japan. Anyone with an address in Japan, individual or company, can act. See [What is a contact person in Japan](/en/blog/kokunai-renrakusaki/). If there is no one to act, you can instead state that there is no contact person in Japan, with a statement signed by you.
 
 ## What is needed for each kind of registration?
 

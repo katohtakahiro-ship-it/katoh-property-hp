@@ -167,7 +167,7 @@ def kounyu_flow(lang):
                    ('登記', '司法書士が所有権移転の登記を申請します'),
                    ('代金の支払い', '海外から日本の口座へ送金します')],
             box='海外在住の方が用意するもの',
-            items=['在留証明・署名証明（日本大使館・総領事館で発行）', '登記の国内連絡先（連絡先になる人の承諾書と印鑑証明書）'],
+            items=['在留証明・署名証明（日本大使館・総領事館で発行）', '登記の国内連絡先（連絡先になる人の承諾書と印鑑証明書。いない場合は、その旨を記載）'],
             note='必要な書類は手続きの内容によって異なります。登記に必要な書類は司法書士が案内します。'),
         'en': dict(
             title='Buying property in Japan without travelling',
@@ -179,7 +179,7 @@ def kounyu_flow(lang):
                    ('Payment', 'International transfer to a Japanese account')],
             box='What you provide from abroad',
             items=['Proof of address and a notarised signature from your country',
-                   'A contact person in Japan for the property register (consent and seal certificate)'],
+                   'A contact person in Japan for the register, or a statement that there is none'],
             note='Required documents depend on the transaction. The judicial scrivener confirms the list.'),
     }[lang]
     f.header(T['title'], T['sub'])
@@ -215,7 +215,7 @@ def kounyu_madoguchi(lang):
             rows=['何をするか', '必要か', '根拠'],
             cols=[('納税管理人', BLUE, ['税金の書類を受け取り、納める', '日本に住所がない所有者は、\n原則として届け出が必要', '国税通則法・地方税法']),
                   ('国内管理人', GOLD, ['マンションの総会で、\n議決権の行使などを行う', '選ぶことができる（任意）', '改正区分所有法\n（2026年4月施行）']),
-                  ('国内連絡先', BLUE, ['登記簿に載り、\n届いた連絡を所有者に伝える', '取得や住所変更の\n登記のときに登記する', '不動産登記法\n（2024年4月施行）'])],
+                  ('国内連絡先', BLUE, ['登記簿に載り、\n届いた連絡を所有者に伝える', '登記の申請時に記載が必要\n（いない場合はその旨を記載）', '不動産登記法\n（2024年4月施行）'])],
             note='当社は3つとも日本語・英語でお引き受けしています。物件は全国に対応します。'),
         'en': dict(
             title='Three local roles for an owner living abroad',
@@ -223,7 +223,7 @@ def kounyu_madoguchi(lang):
             rows=['What it does', 'Needed?', 'Legal basis'],
             cols=[('Tax agent\n(nozei kanrinin)', BLUE, ['Receives tax notices and pays the tax', 'Generally required for an owner with no address in Japan', 'National Tax Act and Local Tax Act']),
                   ('Domestic administrator\n(kokunai kanrinin)', GOLD, ['Votes at condominium owners\' meetings on your instructions', 'Optional', 'Amended Unit Ownership Act (April 2026)']),
-                  ('Contact person in Japan\n(kokunai renrakusaki)', BLUE, ['Recorded in the register and passes contact on to you', 'Registered when you acquire or update your address', 'Real Property Registration Act (April 2024)'])],
+                  ('Contact person in Japan\n(kokunai renrakusaki)', BLUE, ['Recorded in the register and passes contact on to you', 'Must be stated when you register (or that there is none)', 'Real Property Registration Act (April 2024)'])],
             note='We take on all three in English and Japanese, for properties anywhere in Japan.'),
     }[lang]
     f.header(T['title'], T['sub'])
@@ -288,7 +288,7 @@ def kounyu_shorui_ja():
     f.header('海外在住で登記するときに使う書類', '日本に住んでいるときの書類の代わりに、次の書類を使うのが一般的です。')
     rows = [('印鑑証明書', '署名証明', '日本大使館・総領事館、または現地の公証人で作成'),
             ('住民票', '在留証明', '日本大使館・総領事館で発行'),
-            ('（新たに必要）', '国内連絡先の登記', '連絡先になる人の承諾書と印鑑証明書（2024年4月から）')]
+            ('（新たに必要）', '国内連絡先の登記', '連絡先になる人の承諾書と印鑑証明書（2024年4月から。いない場合はその旨を記載）')]
     y0 = 165
     for k, (a, b, desc) in enumerate(rows):
         y = y0 + k * 140
@@ -305,9 +305,101 @@ def kounyu_shorui_ja():
     return f.save('kaigai-kara-kounyu-shorui')
 
 
+def kounyu_ichinen(lang):
+    """購入後1年の流れ（税と届出）"""
+    f = Fig(lang)
+    T = {
+        'ja': dict(
+            title='購入してから1年の間に届くもの・すること',
+            sub='海外にいる間は、税金の書類を受け取る納税管理人が日本側の窓口になります。',
+            steps=[('決済・引渡し', '所有権移転の登記を申請', 'Day 0'),
+                   ('外為法の報告', '非居住者の取得は、\n原則として20日以内に報告\n（自宅用などは不要）', '20日以内'),
+                   ('不動産取得税', '都道府県から\n納税通知書が届く', '数か月後'),
+                   ('所有者の確定', 'この日の所有者に、\nその年の固定資産税がかかる', '1月1日'),
+                   ('固定資産税', '市区町村から納税通知書が\n届き、年4回などで納める', '春〜初夏')],
+            note='時期は自治体によって異なります。外為法の報告の要否は取得の目的などにより異なるため、事前にご確認ください。'),
+        'en': dict(
+            title='What arrives in the first year after you buy',
+            sub='While you live abroad, your tax agent in Japan receives the tax notices for you.',
+            steps=[('Closing', 'The transfer of ownership is filed for registration', 'Day 0'),
+                   ('FEFTA report', 'A non-resident generally reports within 20 days (exemptions apply, e.g. own residence)', 'Within 20 days'),
+                   ('Acquisition tax', 'The prefecture sends a one-off real estate acquisition tax notice', 'Months later'),
+                   ('Owner of record', 'Whoever owns the property on this date pays that year\'s fixed asset tax', '1 January'),
+                   ('Fixed asset tax', 'The city sends the annual notice, usually payable in instalments', 'Spring–summer')],
+            note='Timing varies by local authority. Whether a FEFTA report is needed depends on the purpose of the purchase; please confirm in advance.'),
+    }[lang]
+    f.header(T['title'], T['sub'])
+    y = 270
+    x0, x1 = 160, W - 160
+    f.line([(x0, y), (x1, y)], LINE, 4)
+    n = len(T['steps'])
+    cw = (x1 - x0) / (n - 1)
+    for i, (name, desc, when) in enumerate(T['steps']):
+        x = x0 + i * cw
+        bar = GOLD if i == 3 else BLUE
+        f.circle(x, y, 13, bar)
+        f.circle(x, y, 5, WHITE)
+        f.text(x, y - 40, when, 18 if lang == 'ja' else 16, bar, True, 'center')
+        f.text(x, y + 56, name, 21 if lang == 'ja' else 18, NAVY, True, 'center')
+        lines = f.wrap(desc, 15, 200)
+        for m, ln in enumerate(lines):
+            f.text(x, y + 92 + m * 24, ln, 15, GRAY, False, 'center')
+    f.rect(60, 500, W - 120, 100, WHITE, LINE, r=6)
+    f.rect(60, 500, 6, 100, GOLD)
+    if lang == 'ja':
+        f.text(90, 540, '納税管理人が受け取るもの', 18, NAVY, True)
+        f.text(90, 574, '不動産取得税・固定資産税の納税通知書、そのほか税務署・市区町村・都道府県からの書類', 16, GRAY)
+    else:
+        f.text(90, 540, 'What your tax agent receives', 18, NAVY, True)
+        f.text(90, 574, 'Acquisition tax and fixed asset tax notices, and other documents from the tax office, city and prefecture', 16, GRAY)
+    f.footer(T['note'])
+    return f.save('kaigai-kara-kounyu-ichinen')
+
+
+def kounyu_tesuryo(lang):
+    """価格帯別の仲介手数料（法定上限と当社）"""
+    f = Fig(lang)
+    prices = [30_000_000, 50_000_000, 100_000_000, 200_000_000]
+    cap = [round((p * 0.03 + 60_000) * 1.1) for p in prices]
+    ours = [round((p * 0.015 + 30_000) * 1.1) for p in prices]
+    if lang == 'ja':
+        f.header('物件価格ごとの仲介手数料（税込）', '法定上限と、当社の料金（法定上限の半額）の比較です。')
+        plabel = ['3,000万円', '5,000万円', '1億円', '2億円']
+        fmt = lambda v: f'{v:,}円'
+        leg = ['法定上限（3%＋6万円＋税）', '当社（1.5%＋3万円＋税）']
+        note = '当社サイト・LINE・ご紹介から新規にご相談いただいた場合。当社が預かる広告物件と、800万円以下の物件は対象外です。'
+    else:
+        f.header('Brokerage fee by property price (including tax)', 'The legal maximum compared with our fee, half the legal maximum.')
+        plabel = ['¥30 million', '¥50 million', '¥100 million', '¥200 million']
+        fmt = lambda v: f'¥{v:,}'
+        leg = ['Legal maximum (3% + ¥60,000 + tax)', 'Our fee (1.5% + ¥30,000 + tax)']
+        note = 'For new inquiries via this site, LINE or a referral. Our own listings and properties at ¥8 million or less are not eligible.'
+    # 凡例
+    f.rect(60, 146, 18, 18, BLUE); f.text(86, 162, leg[0], 16, NAVY)
+    lx = 86 + f.width(leg[0], 16) + 40
+    f.rect(lx - 26, 146, 18, 18, GOLD); f.text(lx, 162, leg[1], 16, NAVY)
+    top, rowh = 205, 98
+    labw, maxbar = 170, 700
+    vmax = max(cap)
+    for i, p in enumerate(plabel):
+        y = top + i * rowh
+        f.text(60, y + 38, p, 20, NAVY, True)
+        for k, (v, col) in enumerate(((cap[i], BLUE), (ours[i], GOLD))):
+            by = y + 8 + k * 38
+            bw = max(4, maxbar * v / vmax)
+            f.rect(60 + labw, by, bw, 26, col, r=3)
+            f.text(60 + labw + bw + 14, by + 20, fmt(v), 17, NAVY, k == 1)
+        if i < len(plabel) - 1:
+            f.line([(60, y + rowh - 6), (W - 60, y + rowh - 6)])
+    f.footer(note)
+    return f.save('kaigai-kara-kounyu-tesuryo')
+
+
 if __name__ == '__main__':
     for lang in ('ja', 'en'):
         print(kounyu_flow(lang))
         print(kounyu_madoguchi(lang))
+        print(kounyu_ichinen(lang))
+        print(kounyu_tesuryo(lang))
     print(kounyu_broker_en())
     print(kounyu_shorui_ja())
