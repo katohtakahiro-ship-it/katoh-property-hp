@@ -46,7 +46,7 @@ The transfer of ownership is registered with Japanese documents. A judicial scri
 
 **You can ask questions and get answers directly in English.**
 
-Some Japanese practices surprise buyers from abroad: how brokerage fees are calculated, a broker acting for both buyer and seller, or how defects are handled in an "as is" sale of an older house. Having these explained in English before the contract keeps the deal from stalling at the last moment.
+Some Japanese practices surprise buyers from abroad: how brokerage fees are calculated, how the deposit (tetsukekin) works, or how defects are handled in an "as is" sale of an older house. Having these explained in English before the contract keeps the deal from stalling at the last moment.
 
 We prepare the Japanese documents as the binding version, provide English translations for reference, and handle the conversation up to and after the contract in English. A licensed real estate transaction specialist (takkenshi) gives the explanation of important matters, which can be done online.
 

@@ -14,7 +14,7 @@ export const TYPE_LABEL: Record<InquiryType, L> = {
   buy: { ja: '買いたい', en: 'I want to buy' },
   sell: { ja: '売りたい（査定・売却相談）', en: 'I want to sell' },
   lease: { ja: '貸したい（オーナー様の借主募集）', en: 'I am a landlord (tenant recruitment)' },
-  tax_agent: { ja: '納税管理人・国内管理人（海外にお住まいの方）', en: 'Tax agent / domestic administrator (living outside Japan)' },
+  tax_agent: { ja: '納税管理人・国内管理人・国内連絡先（海外にお住まいの方）', en: 'Tax agent / domestic administrator / contact person (living outside Japan)' },
   other: { ja: 'その他', en: 'Other' },
 };
 
@@ -112,7 +112,7 @@ export const FIELDS: readonly FieldDef[] = [
     subjectTag: { home: { ja: '自宅用', en: 'home' }, invest: { ja: '投資用', en: 'investment' }, undecided: { ja: '目的未定', en: 'purpose undecided' } },
   },
 
-  // 納税管理人・国内管理人（別サービス・別料金。種類は1つにまとめ、どちらかをここで選んでもらう。2026-12-07）
+  // 納税管理人・国内管理人・国内連絡先（別サービス。種類は1つにまとめ、どれかをここで選んでもらう。2026-12-07、国内連絡先は2026-12-13 追加）
   {
     name: 'manager_service',
     label: { ja: 'ご希望のサービス', en: 'Which service do you need?' },
@@ -123,16 +123,18 @@ export const FIELDS: readonly FieldDef[] = [
     options: [
       opt('tax', '納税管理人', 'Tax agent'),
       opt('kokunai', '国内管理人（マンションの総会・管理組合の窓口）', "Domestic administrator (condominium owners' meetings)"),
-      opt('both', '両方', 'Both'),
+      opt('both', '納税管理人と国内管理人の両方', 'Both tax agent and domestic administrator'),
+      opt('contact', '国内連絡先（不動産登記の連絡先）', 'Contact person in Japan (property register)'),
       opt('unsure', 'まだ分からない', 'Not sure yet'),
     ],
     subjectTag: {
       tax: { ja: '納税管理人', en: 'tax agent' },
       kokunai: { ja: '国内管理人', en: 'domestic administrator' },
-      both: { ja: '両方', en: 'both' },
+      both: { ja: '納税・国内管理人の両方', en: 'tax agent + domestic administrator' },
+      contact: { ja: '国内連絡先', en: 'contact person' },
       unsure: { ja: '未定', en: 'not sure' },
     },
-    hint: { ja: '納税管理人と国内管理人は別のサービスで、料金もそれぞれ年 US$200 です', en: 'These are separate services, each US$200 a year.' },
+    hint: { ja: 'それぞれ別のサービスで、料金は年 US$200 ずつです。納税管理人か国内管理人をご依頼の方は、国内連絡先は追加料金なしです', en: 'These are separate services, each US$200 a year. The contact person service is at no extra charge if you also appoint us as your tax agent or domestic administrator.' },
   },
 
   // 借りたい

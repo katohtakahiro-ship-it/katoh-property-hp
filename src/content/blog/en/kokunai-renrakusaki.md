@@ -84,6 +84,6 @@ For the contact person service on its own, the fee is paid one year in advance, 
 
 We do not handle disputes with neighbours, arrange repairs or clearance, or negotiate on your behalf.
 
-If you are thinking of selling, see [Selling property in Japan while living abroad](/en/blog/kaigai-kara-baikyaku/). To get in touch, use the form or LINE and tell us where you live, where the property is and what registration is planned (a purchase, an inheritance or an address update).
+If you are thinking of selling, see [Selling property in Japan while living abroad](/en/blog/kaigai-kara-baikyaku/). To get in touch, use the [contact form](/en/?type=tax_agent#contact) or LINE and tell us where you live, where the property is and what registration is planned (a purchase, an inheritance or an address update).
 
 > **Note**: This article summarises the law, Ministry of Justice materials and our own practice as of December 2026. It is general information, not legal advice. The documents needed for registration depend on your circumstances and the registry office; please confirm with a judicial scrivener. The Japanese version of this article is the original; this English version is provided for reference.
