@@ -7,7 +7,7 @@ tags: [about us, Musashikosugi, Kawasaki, brokerage fees, English support]
 draft: false
 faq:
   - q: Where is Katoh Property Management and what does it do?
-    a: We are a family-run, licensed real estate broker (Kanagawa Prefecture Governor (2) No. 30531) with an office in Kizuki, Nakahara-ku, Kawasaki, run by Takahiro Katoh together with his parents and his wife. Building on the parents' 40-plus years running a real estate company in Yokohama and Kawasaki, we handle rentals and sales across Tokyo, Kanagawa, Chiba and Saitama, with Musashikosugi, Kawasaki and Yokohama as our home ground.
+    a: We are a family-run, licensed real estate broker (Kanagawa Prefecture Governor (2) No. 30531) with an office in Nakahara-ku, Kawasaki, run by Takahiro Katoh together with his parents and his wife. Building on the parents' 40-plus years running a real estate company in Yokohama and Kawasaki, we handle rentals and sales across Tokyo, Kanagawa, Chiba and Saitama, with Musashikosugi, Kawasaki and Yokohama as our home ground.
   - q: Who is Takahiro Katoh?
     a: One of the managing members of Katoh Property Management LLC and host of the travel YouTube channel "Katoh Travel" (360,000 subscribers). Born in Yokohama and living in Kawasaki, where his grandparents' home also was, he grew up in a family that has run a real estate company in Yokohama and Kawasaki for over 40 years. He handles rental and sales consultations around Musashikosugi with a local's perspective.
   - q: Which areas do you accept landlord listings (tenant recruitment) for?
@@ -30,7 +30,7 @@ We are a small company run by my family: my parents, my wife and me. My parents 
 
 - **Company**: Katoh Property Management LLC (合同会社加藤プロパティマネジメント)
 - **License**: Real estate broker, Kanagawa Prefecture Governor (2) No. 30531
-- **Address**: 4-51-1 Kizuki, Nakahara-ku, Kawasaki, Kanagawa 211-0025, Japan
+- **Address**: Nakahara-ku, Kawasaki, Kanagawa, Japan
 - **Managing members**: Yoshie Katoh, Takahiro Katoh (family-run)
 - **Service area**: Tokyo, Kanagawa, Chiba and Saitama. Home ground: Musashikosugi, Kawasaki and Yokohama
 - **Brokerage fees**: rentals, half a month's rent (0.5 months plus tax); sales, half the legal maximum (1.5% of the sale price plus ¥30,000, plus tax)

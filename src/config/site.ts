@@ -11,12 +11,16 @@ export const SITE = {
     '川崎市・横浜市（武蔵小杉が拠点）で、新築戸建て・中古マンション・中古戸建ての購入と売却を仲介する宅地建物取引業者。売買の仲介手数料は法定上限（成約価格の3%＋6万円）の半額、賃貸も家賃の半額（0.5ヶ月分＋税）。東京都・千葉県・埼玉県にも対応。来店不要。ご相談と契約手続きはフォーム・LINE・オンラインで進め、内見は現地でご案内。',
   license: '宅地建物取引業 神奈川県知事（2）第30531号',
   licenseNumber: '神奈川県知事（2）第30531号',
+  /**
+   * 所在地。事務所は自宅兼用のため、サイト・JSON-LD・メールには区まで（full / region / locality）だけを出す（2026-12-01 決定）。
+   * postalCode / street は免許上の正式な住所（物件広告・契約書類用）。サイトには出さないこと。
+   */
   address: {
     postalCode: '211-0025',
     region: '神奈川県',
     locality: '川崎市中原区',
     street: '木月4-51-1',
-    full: '〒211-0025 神奈川県川崎市中原区木月4-51-1',
+    full: '神奈川県川崎市中原区',
   },
   areaServed: ['東京都', '神奈川県', '千葉県', '埼玉県'],
   /** 主力の営業エリア（市）。JSON-LD の areaServed で都県より前に出す */
@@ -114,7 +118,7 @@ export const SITE_EN: SiteConfig = {
     region: 'Kanagawa',
     locality: 'Nakahara-ku, Kawasaki',
     street: '4-51-1 Kizuki',
-    full: '4-51-1 Kizuki, Nakahara-ku, Kawasaki, Kanagawa 211-0025, Japan',
+    full: 'Nakahara-ku, Kawasaki, Kanagawa, Japan',
   },
   areaServed: ['Tokyo', 'Kanagawa', 'Chiba', 'Saitama'],
   areaServedCities: ['Kawasaki', 'Yokohama'],

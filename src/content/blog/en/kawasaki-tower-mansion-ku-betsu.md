@@ -155,7 +155,7 @@ If all are completed as planned, Saiwai will have 21 and Nakahara 19, so the ran
 
 Even within the same ward, tower condominium prices vary widely with building age, floor and distance from the station. In our valuations for sellers, we show you the figures behind our price, based on MLIT transaction data.
 
-To get in touch, see our pages for [buyers](/en/buy/), [sellers](/en/sell/) and [renters](/en/rent/). For new inquiries through this website, our brokerage fee is half the legal maximum. (These rates apply to new inquiries received through this website, LINE or a personal referral. For properties we list ourselves on behalf of a seller or landlord, including on portal sites, the fee stated in that listing applies.)
+If you own a condominium in Kawasaki, our [instant valuation](/en/sell/valuation/) gives you a price range from the building name alone. To get in touch, see our pages for [buyers](/en/buy/), [sellers](/en/sell/) and [renters](/en/rent/). For new inquiries through this website, our brokerage fee is half the legal maximum. (These rates apply to new inquiries received through this website, LINE or a personal referral. For properties we list ourselves on behalf of a seller or landlord, including on portal sites, the fee stated in that listing applies.)
 
 ## How we counted
 

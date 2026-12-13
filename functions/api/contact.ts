@@ -29,7 +29,7 @@ const COMPANY = {
   from: 'info@katohpm.com',
   site: 'https://katohpm.com',
   license: { ja: '宅地建物取引業 神奈川県知事（2）第30531号', en: 'Licensed real estate broker: Kanagawa Prefecture Governor (2) No. 30531' },
-  address: { ja: '〒211-0025 神奈川県川崎市中原区木月4-51-1', en: '4-51-1 Kizuki, Nakahara-ku, Kawasaki, Kanagawa 211-0025, Japan' },
+  address: { ja: '神奈川県川崎市中原区', en: 'Nakahara-ku, Kawasaki, Kanagawa, Japan' },
 };
 
 const json = (body: unknown, status = 200) =>

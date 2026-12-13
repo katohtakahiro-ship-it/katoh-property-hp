@@ -134,7 +134,7 @@ Commonly cited background factors include rising new and resale condominium pric
 - **If you are thinking of selling**: condominiums built in 2005 or later in Musashikosugi are now in a very different price range from four years ago. If you base your thinking on what you paid four years ago, or on a valuation from a few years back, you may be out of step with the actual market. In our valuations, we narrow down the same MLIT transaction data used in this article by district and building age, and show you the underlying data as it is.
 - **If you are thinking of buying**: dividing simply by the 2025 median price per square meter, ¥100 million buys about 67 m² around Musashikosugi Station and about 87 m² around Kawasaki Station. It is worth comparing the two with your commute and daily life in mind. Conversely, a market that has kept rising will not necessarily keep rising at the same angle, so we recommend planning your mortgage repayments with room to spare, including for higher interest rates.
 
-For help with selling or buying, see our pages for [sellers](/en/sell/) and [buyers](/en/buy/).
+If you own a condominium in Kawasaki, our [instant valuation](/en/sell/valuation/) gives you a price range from the building name alone. For help with selling or buying, see our pages for [sellers](/en/sell/) and [buyers](/en/buy/).
 
 ## Data and method
 
