@@ -1,7 +1,7 @@
 ---
 page_slug: keiyakusho-eigo
 title: Are Japanese property contracts available in English? Why the Japanese version is binding
-date: 2026-12-04
+date: 2026-12-13
 description: When you buy or sell property in Japan, the explanation of important matters and the sales contract are prepared in Japanese. This Q&A explains why, whether a broker must explain in your language, how an English translation should be attached, and what to check in the translation before you sign.
 tags: [contracts, foreign buyers, explanation of important matters, English support, buying from overseas]
 cover: /images/blog/covers/keiyakusho-eigo-en.png

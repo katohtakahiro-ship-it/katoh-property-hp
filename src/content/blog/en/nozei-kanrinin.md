@@ -66,9 +66,9 @@ Short-term rentals (minpaku) have their own rules: the property generally has to
 
 ## Are there any other filings after I buy?
 
-**Possibly a report under the Foreign Exchange and Foreign Trade Act.** A non-resident who acquires real estate in Japan is generally required to report it to the Minister of Finance through the Bank of Japan within 20 days.
+**Yes, a report under the Foreign Exchange and Foreign Trade Act.** A non-resident who acquires real estate in Japan must report it to the Minister of Finance through the Bank of Japan within 20 days, whatever the price or size.
 
-There are exemptions, including property acquired for the residential use of yourself or your relatives. Whether a holiday home you use only part of the year falls under the exemption is something to confirm before you buy.
+Since 1 April 2026, this also applies to a home bought for yourself or your relatives. The remaining exemptions cover only rights such as leaseholds acquired for residential, office or non-profit use.
 
 ## What does a tax agent do, and what can't they do?
 

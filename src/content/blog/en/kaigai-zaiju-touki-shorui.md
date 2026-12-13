@@ -1,7 +1,7 @@
 ---
 page_slug: kaigai-zaiju-touki-shorui
 title: Registering property in Japan while living abroad - which documents do I need?
-date: 2026-12-04
+date: 2026-12-13
 description: Japanese property registration normally relies on a residence certificate and a seal certificate, which people living abroad do not have. This Q&A explains the address documents accepted from foreign nationals living abroad since April 2024, how signatures are certified, the contact person in Japan, translations and how long preparation can take.
 tags: [property registration, foreign buyers, living abroad, contact person in Japan, buying from overseas]
 cover: /images/blog/covers/kaigai-zaiju-touki-shorui-en.png

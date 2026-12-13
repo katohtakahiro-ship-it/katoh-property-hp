@@ -1,7 +1,7 @@
 ---
 page_slug: kaigai-zaiju-touki-shorui
 title: 海外在住で日本の不動産を登記するときの書類は？ 署名証明・在留証明・国内連絡先のまとめ
-date: 2026-12-04
+date: 2026-12-13
 description: 海外に住んでいると、住民票も印鑑証明も取れません。日本の不動産を買う・相続する・売るときの登記で、海外在住の日本人が代わりに用意する署名証明と在留証明、2024年4月から必要になった国内連絡先、準備にかかる時間の目安を Q&A 形式でまとめます。
 tags: [海外在住, 不動産登記, 署名証明, 在留証明, 国内連絡先]
 cover: /images/blog/covers/kaigai-zaiju-touki-shorui.png

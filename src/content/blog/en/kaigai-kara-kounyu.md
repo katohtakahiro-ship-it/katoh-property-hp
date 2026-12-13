@@ -1,7 +1,7 @@
 ---
 page_slug: kaigai-kara-kounyu
 title: Buying property in Japan from abroad - why a licensed broker matters
-date: 2026-11-29
+date: 2026-12-13
 description: Foreigners and people living outside Japan can buy Japanese real estate on the same terms as Japanese citizens. This Q&A explains the difference between a listing platform, a consultant and a licensed real estate broker, the legal cap on brokerage fees, how a purchase can be completed without travelling to Japan, why the Japanese contract is the binding version, and what you need to arrange after you buy.
 tags: [buying from overseas, foreign buyers, brokerage fees, licensed broker, tax agent]
 cover: /images/blog/covers/kaigai-kara-kounyu-en.png
@@ -9,7 +9,7 @@ coverAlt: "Buying property in Japan from abroad: a line from a globe to a house"
 draft: false
 faq:
   - q: Can foreigners or non-residents buy property in Japan?
-    a: Yes. Japan does not restrict ownership of land or buildings by nationality or visa status, and you do not need to live in Japan. A non-resident may need to file a report under the Foreign Exchange and Foreign Trade Act after the purchase.
+    a: Yes. Japan does not restrict ownership of land or buildings by nationality or visa status, and you do not need to live in Japan. A non-resident must file a report under the Foreign Exchange and Foreign Trade Act within 20 days of the purchase.
   - q: What is the difference between a platform, a consultant and a licensed broker?
     a: A listing platform aggregates and translates listings. A consultant or concierge helps with tasks that need no licence and is not bound by the legal fee cap. Only a licensed real estate broker (takken gyosha) can act for you in the transaction, negotiate, give the legally required explanation of important matters and handle the contract.
   - q: How much is the brokerage fee in Japan?
@@ -32,7 +32,7 @@ This article explains who can buy, who can legally act for you, what you can be 
 
 You acquire full ownership of the land and the building, on the same terms as a Japanese citizen.
 
-A non-resident who acquires real estate in Japan is generally required to report it to the Minister of Finance through the Bank of Japan within 20 days, under the Foreign Exchange and Foreign Trade Act. There are exemptions, including property acquired for the residential use of yourself or your relatives. Whether your purchase needs a report is worth confirming before you buy.
+A non-resident who acquires real estate in Japan must report it to the Minister of Finance through the Bank of Japan within 20 days, under the Foreign Exchange and Foreign Trade Act, whatever the price or size. Since 1 April 2026, this also applies to a home bought for yourself or your relatives; the remaining exemptions cover only rights such as leaseholds acquired for residential, office or non-profit use. The report can be filed by a resident agent on your behalf.
 
 ## What is the difference between a platform, a consultant and a licensed broker?
 
@@ -82,7 +82,7 @@ For a property far from our office, travel and other costs of checking the prope
 
 **Mainly someone in Japan to receive tax notices and other official contact on your behalf.**
 
-![What arrives in the first year after you buy: closing; a FEFTA report within 20 days for non-residents (exemptions apply); an acquisition tax notice months later; whoever owns the property on 1 January pays that year's fixed asset tax; the fixed asset tax notice arrives in spring or summer. Your tax agent receives these notices.](/images/blog/kaigai-kara-kounyu-ichinen-en.png)
+![What arrives in the first year after you buy: closing; a FEFTA report within 20 days for non-residents, including for a home for your own use; an acquisition tax notice months later; whoever owns the property on 1 January pays that year's fixed asset tax; the fixed asset tax notice arrives in spring or summer. Your tax agent receives these notices.](/images/blog/kaigai-kara-kounyu-ichinen-en.png)
 
 ![Three local roles for an owner living abroad. Tax agent: receives tax notices and pays the tax, generally required. Domestic administrator: votes at condominium owners' meetings on your instructions, optional. Contact person in Japan: recorded in the register and passes contact on to you, registered when you acquire property or update your address.](/images/blog/kaigai-kara-kounyu-madoguchi-en.png)
 
@@ -103,4 +103,4 @@ These rates apply to new inquiries received through this website, LINE or a pers
 
 To get in touch, use the form or LINE and tell us where you live, the area you are interested in and your budget. See also [Buying](/en/buy/).
 
-> **Note**: This article summarises general rules and our own practice as of November 2026. It is general information, not legal or tax advice. Requirements for reports, registration documents and contract terms depend on your circumstances; please confirm them for your purchase. Legal points on the language of contracts and on fee display are subject to confirmation. This English article is written for buyers living outside Japan and is not a translation of the Japanese version, which is written for Japanese nationals living abroad.
+> **Note**: This article summarises general rules and our own practice as of December 2026. It is general information, not legal or tax advice. Requirements for reports, registration documents and contract terms depend on your circumstances; please confirm them for your purchase. Legal points on the language of contracts and on fee display are subject to confirmation. This English article is written for buyers living outside Japan and is not a translation of the Japanese version, which is written for Japanese nationals living abroad.

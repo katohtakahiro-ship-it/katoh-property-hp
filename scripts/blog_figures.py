@@ -313,20 +313,20 @@ def kounyu_ichinen(lang):
             title='購入してから1年の間に届くもの・すること',
             sub='海外にいる間は、税金の書類を受け取る納税管理人が日本側の窓口になります。',
             steps=[('決済・引渡し', '所有権移転の登記を申請', 'Day 0'),
-                   ('外為法の報告', '非居住者の取得は、\n原則として20日以内に報告\n（自宅用などは不要）', '20日以内'),
+                   ('外為法の報告', '非居住者の取得は、\n20日以内に報告\n（2026年4月から\n自宅用も対象）', '20日以内'),
                    ('不動産取得税', '都道府県から\n納税通知書が届く', '数か月後'),
                    ('所有者の確定', 'この日の所有者に、\nその年の固定資産税がかかる', '1月1日'),
                    ('固定資産税', '市区町村から納税通知書が\n届き、年4回などで納める', '春〜初夏')],
-            note='時期は自治体によって異なります。外為法の報告の要否は取得の目的などにより異なるため、事前にご確認ください。'),
+            note='時期は自治体によって異なります。外為法上の非居住者にあたるかどうかは、事前にご確認ください。'),
         'en': dict(
             title='What arrives in the first year after you buy',
             sub='While you live abroad, your tax agent in Japan receives the tax notices for you.',
             steps=[('Closing', 'The transfer of ownership is filed for registration', 'Day 0'),
-                   ('FEFTA report', 'A non-resident generally reports within 20 days (exemptions apply, e.g. own residence)', 'Within 20 days'),
+                   ('FEFTA report', 'A non-resident reports within 20 days, including for a home for own use (since April 2026)', 'Within 20 days'),
                    ('Acquisition tax', 'The prefecture sends a one-off real estate acquisition tax notice', 'Months later'),
                    ('Owner of record', 'Whoever owns the property on this date pays that year\'s fixed asset tax', '1 January'),
                    ('Fixed asset tax', 'The city sends the annual notice, usually payable in instalments', 'Spring–summer')],
-            note='Timing varies by local authority. Whether a FEFTA report is needed depends on the purpose of the purchase; please confirm in advance.'),
+            note='Timing varies by local authority. Please confirm in advance whether you count as a non-resident under FEFTA.'),
     }[lang]
     f.header(T['title'], T['sub'])
     y = 270

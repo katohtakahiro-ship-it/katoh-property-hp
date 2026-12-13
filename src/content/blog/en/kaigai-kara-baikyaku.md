@@ -1,7 +1,7 @@
 ---
 page_slug: kaigai-kara-baikyaku
 title: Selling property in Japan while living abroad - withholding tax, signatures and the tax return
-date: 2026-12-04
+date: 2026-12-13
 description: You can sell a house or condominium in Japan without moving back or flying in for the closing. This Q&A explains the 10.21% withholding tax a buyer deducts when the seller lives abroad, the certificates that replace a Japanese seal certificate, the address registration needed before a sale, and the Japanese tax return that settles the withheld tax.
 tags: [selling from overseas, non-resident seller, withholding tax, tax agent, foreign owners]
 cover: /images/blog/covers/kaigai-kara-baikyaku-en.png
