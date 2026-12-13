@@ -1,5 +1,6 @@
 ---
-page_slug: kaigai-zaiju-touki-shorui
+page_slug: property-registration-documents-from-abroad
+ja_slug: kaigai-zaiju-touki-shorui
 title: Registering property in Japan while living abroad - which documents do I need?
 date: 2026-12-13
 description: Japanese property registration normally relies on a residence certificate and a seal certificate, which people living abroad do not have. This Q&A explains the address documents accepted from foreign nationals living abroad since April 2024, how signatures are certified, the contact person in Japan, translations and how long preparation can take.
@@ -45,7 +46,7 @@ A Japanese translation is needed for any document in a foreign language. It is e
 
 **A contact person in Japan is registered at the same time.**
 
-Since April 2024, an owner with no address in Japan also registers the name and address of a contact person in Japan. Anyone with an address in Japan, individual or company, can act. See [What is a contact person in Japan](/en/blog/kokunai-renrakusaki/). If there is no one to act, you can instead state that there is no contact person in Japan, with a statement signed by you.
+Since April 2024, an owner with no address in Japan also registers the name and address of a contact person in Japan. Anyone with an address in Japan, individual or company, can act. See [What is a contact person in Japan](/en/blog/contact-person-in-japan-property-register/). If there is no one to act, you can instead state that there is no contact person in Japan, with a statement signed by you.
 
 ## What is needed for each kind of registration?
 
@@ -69,8 +70,8 @@ Notary and consulate appointments can take time to get. Working back from the cl
 
 **Yes. We broker sales and purchases in English and Japanese, and act as tax agent, domestic administrator and contact person in Japan.**
 
-- Buying from abroad: [Buying property in Japan from abroad](/en/blog/kaigai-kara-kounyu/)
-- Selling from abroad: [Selling property in Japan while living abroad](/en/blog/kaigai-kara-baikyaku/)
+- Buying from abroad: [Buying property in Japan from abroad](/en/blog/buying-property-in-japan-from-abroad/)
+- Selling from abroad: [Selling property in Japan while living abroad](/en/blog/selling-property-in-japan-from-abroad/)
 
 To get in touch, use the form or LINE and tell us where you live and where the property is.
 

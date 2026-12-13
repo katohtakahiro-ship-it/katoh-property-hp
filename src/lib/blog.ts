@@ -14,10 +14,12 @@ export async function getPosts(locale: Locale): Promise<Post[]> {
   return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
+/** 日英を対にするキー（＝日本語記事のスラッグ）。英語記事は ja_slug があればそれ、なければ自分のスラッグ */
+const pairKey = (post: Post): string => (postLocale(post) === 'en' ? post.data.ja_slug : undefined) ?? postSlug(post);
+
 /** 対になる言語の記事があればそのパス、なければ null（hreflang と言語切替に使う） */
 export async function getAlternatePath(post: Post): Promise<string | null> {
-  const other = otherLocale(postLocale(post));
-  const slug = postSlug(post);
-  const candidates = await getCollection('blog', ({ id, data }) => (!data.draft || import.meta.env.DEV) && id === `${other}/${slug}`);
-  return candidates.length > 0 ? localePath(other, `/blog/${slug}/`) : null;
+  const others = await getPosts(otherLocale(postLocale(post)));
+  const pair = others.find((p) => pairKey(p) === pairKey(post));
+  return pair ? postPath(pair) : null;
 }

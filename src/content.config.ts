@@ -12,6 +12,8 @@ const blog = defineCollection({
   schema: z.object({
     /** URL 用スラッグ。ファイル名と一致させる（Sveltia CMS が {{fields.page_slug}} でファイル名を決める。frontmatter の slug は Astro が ID に使うので使わない） */
     page_slug: z.string().optional(),
+    /** 英語記事だけ：対になる日本語記事のスラッグ。日英でスラッグが違うときに書く（省略時は同じスラッグとみなす） */
+    ja_slug: z.preprocess((v) => (v === '' || v == null ? undefined : v), z.string().optional()),
     title: z.string(),
     date: z.coerce.date(),
     description: z.string(),

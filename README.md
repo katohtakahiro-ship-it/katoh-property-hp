@@ -99,7 +99,7 @@ faq:
 4. 記事末尾の FAQ ブロックと FAQPage の JSON-LD は、frontmatter の `faq` から自動生成される
 5. タグに「賃貸」「購入」「売却」「売買」を付けると、対応する目的別ページ（/rent/ /buy/ /sell/）の「関連する記事」に自動で表示される（対応表は `src/lib/purpose-pages.ts` の `RELATED_TAGS`）
 6. 公開するときは `draft: false` にして commit、main に push。数分で本番に反映される
-7. 英語版を出す場合は `src/content/blog/en/` に**同じファイル名**で置く。日英の記事ページが自動で相互リンクされ、hreflang が付く
+7. 英語版を出す場合は `src/content/blog/en/` に英文のファイル名で置き、frontmatter の `ja_slug` に日本語記事のスラッグを書く（同じファイル名なら `ja_slug` は不要）。日英の記事ページが自動で相互リンクされ、hreflang が付く
 
 ### 方法 2: ブラウザから書く（Sveltia CMS）
 

@@ -58,7 +58,12 @@ collections:
         widget: string
         i18n: duplicate
         pattern: ['^[a-z0-9-]+$', '半角小文字の英数字とハイフンのみ']
-        hint: '例: musashikosugi-chukai-tesuryo。日英で同じ値にする（自動で複製されます）'
+        hint: '例: musashikosugi-chukai-tesuryo。日英で同じ値が複製されます。英語だけ英文の URL にする場合は、ファイルを直接編集し、英語記事の ja_slug に日本語記事のスラッグを書く'
+      - label: 対になる日本語記事のスラッグ（英語記事だけ・任意）
+        name: ja_slug
+        widget: string
+        required: false
+        i18n: true
       - label: タイトル（質問文にする）
         name: title
         widget: string

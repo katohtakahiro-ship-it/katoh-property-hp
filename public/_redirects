@@ -8,3 +8,7 @@
 /en/company/    /en/#company  301
 /en/about       /en/#company  301
 /en/about/      /en/#company  301
+
+# 英語記事のスラッグを英文に変更（2026-12-13）
+/en/blog/kaigai-kara-kounyu   /en/blog/buying-property-in-japan-from-abroad/  301
+/en/blog/kaigai-kara-kounyu/  /en/blog/buying-property-in-japan-from-abroad/  301
