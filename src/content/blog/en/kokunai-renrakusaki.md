@@ -2,7 +2,7 @@
 page_slug: kokunai-renrakusaki
 title: What is a contact person in Japan (kokunai renrakusaki) in the property register? We act for owners living abroad for US$200 a year
 date: 2026-12-13
-description: Since April 2024, an owner with no address in Japan registers a contact person in Japan when a property is registered in their name. This Q&A explains when you need one, who can act as one, what documents are needed and what the role does and does not involve. We act as the contact person for US$200 a year, at no extra charge if you also appoint us as your tax agent or domestic administrator.
+description: Since April 2024, an owner with no address in Japan registers a contact person in Japan when a property is registered in their name. This Q&A explains when you need one, who can act as one, what documents are needed and what the role does and does not involve. We act as the contact person for US$200 a year, at no extra charge if you buy the property from abroad through us or also appoint us as your tax agent or domestic administrator.
 tags: [contact person in Japan, living abroad, property registration, foreign owners, tax agent]
 cover: /images/blog/covers/kokunai-renrakusaki-en.png
 coverAlt: "Your contact person in Japan: an envelope and a map pin"
@@ -17,7 +17,7 @@ faq:
   - q: Does the contact person pay my taxes or act for me?
     a: No. The contact person is a point of contact, not your representative. Receiving tax notices and paying taxes is the role of a tax agent (nozei kanrinin), and dealing with condominium owners' meetings is the role of a domestic administrator (kokunai kanrinin).
   - q: How much does your contact person service cost?
-    a: US$200 a year. If you also appoint us as your tax agent or domestic administrator, we act as your contact person at no extra charge.
+    a: US$200 a year for the contact person service on its own. There is no extra charge if you buy the property from abroad through us as your broker, or if you also appoint us as your tax agent or domestic administrator.
 ---
 
 An owner living outside Japan may need up to three kinds of local representative: a **tax agent (nozei kanrinin)** for tax notices and payments, a **domestic administrator (kokunai kanrinin)** for condominium owners' meetings, and a **contact person in Japan (kokunai renrakusaki)** recorded in the property register.
@@ -75,7 +75,12 @@ The property register is open to anyone, so the contact person's name and addres
 - **Passing on contact**: we forward contact and mail that reaches us about your property, with a note in English on what it is
 - **Ending**: when the service ends, you (or your judicial scrivener) register the change of contact person
 
-If you also appoint us as your [tax agent](/en/blog/nozei-kanrinin/) or [domestic administrator](/en/blog/kokunai-kanrinin/), we act as your contact person at no extra charge. The fee is paid one year in advance, by the same methods as our tax agent service.
+We act as your contact person at no extra charge if:
+
+- **You buy the property from abroad through us as your broker.** This applies to the property you buy, whether or not we are your tax agent, and continues if our tax agent service ends. For a condominium, we also act as your domestic administrator at no extra charge.
+- **You also appoint us as your [tax agent](/en/blog/nozei-kanrinin/) or [domestic administrator](/en/blog/kokunai-kanrinin/).**
+
+For the contact person service on its own, the fee is paid one year in advance, by the same methods as our tax agent service.
 
 We do not handle disputes with neighbours, arrange repairs or clearance, or negotiate on your behalf.
 

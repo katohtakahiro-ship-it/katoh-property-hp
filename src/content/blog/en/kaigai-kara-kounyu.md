@@ -91,7 +91,7 @@ For a property far from our office, travel and other costs of checking the prope
 - **Domestic administrator (kokunai kanrinin)**: for a condominium, the amended Unit Ownership Act in force since April 2026 lets an owner abroad appoint a representative for owners' meetings. See [What a domestic administrator does](/en/blog/kokunai-kanrinin/).
 - **Letting the property**: if you plan to rent it out, a broker can find tenants.
 
-We take on all of these in English, as separate services.
+We take on all of these in English. If you buy from abroad through us as your broker, we act as your **contact person in Japan** and, for a condominium, your **domestic administrator** for that property at no extra charge. The tax agent service is separate, at US$200 a year.
 
 ## What does Katoh Property Management offer?
 
