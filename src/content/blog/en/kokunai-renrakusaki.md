@@ -77,7 +77,7 @@ The property register is open to anyone, so the contact person's name and addres
 
 We act as your contact person at no extra charge if:
 
-- **You buy the property from abroad through us as your broker.** This applies to the property you buy, whether or not we are your tax agent, and continues if our tax agent service ends. For a condominium, we also act as your domestic administrator at no extra charge.
+- **You buy the property from abroad through us as your broker.** This applies to the property you buy, whether or not we are your tax agent, and continues if our tax agent service ends.
 - **You also appoint us as your [tax agent](/en/blog/nozei-kanrinin/) or [domestic administrator](/en/blog/kokunai-kanrinin/).**
 
 For the contact person service on its own, the fee is paid one year in advance, by the same methods as our tax agent service.

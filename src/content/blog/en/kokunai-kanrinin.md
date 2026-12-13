@@ -47,9 +47,7 @@ We do not handle disputes with the management association, and we do not pay man
 
 US$200 a year covers up to three units in the same condominium; each further group of up to three adds US$200 (four to six units: US$400 a year). Units in different condominiums are counted separately for each condominium (management association). The fee is paid one year in advance by credit card (renews automatically each year), Wise (US dollars) or USDC. Japanese nationals living abroad can also pay by bank transfer in Japanese yen. How payments from abroad work is explained in [How to pay a real estate agent in Japan from abroad](/en/blog/kaigai-kara-shiharai-wise/).
 
-If you buy a condominium in Japan from abroad through us as your broker, we act as your domestic administrator for that unit at no extra charge.
-
-The domestic administrator and the tax agent are separate services, each US$200 a year. If you also need someone to receive fixed asset tax notices and pay the tax, see our [tax agent page](/en/tax-agent/).
+The domestic administrator and the tax agent are separate services, each US$200 a year (US$400 for both). If you buy a condominium in Japan from abroad through us as your broker, the two together are US$300 a year for that unit, for as long as we provide both. If you also need someone to receive fixed asset tax notices and pay the tax, see our [tax agent page](/en/tax-agent/).
 
 ## What is a domestic administrator?
 
