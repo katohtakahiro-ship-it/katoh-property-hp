@@ -47,7 +47,7 @@ We do not handle disputes with the management association, and we do not pay man
 
 US$200 a year covers up to three units in the same condominium; each further group of up to three adds US$200 (four to six units: US$400 a year). Units in different condominiums are counted separately for each condominium (management association). The fee is paid one year in advance by credit card (renews automatically each year), Wise (US dollars) or USDC. Japanese nationals living abroad can also pay by bank transfer in Japanese yen. How payments from abroad work is explained in [How to pay a real estate agent in Japan from abroad](/en/blog/kaigai-kara-shiharai-wise/).
 
-The domestic administrator and the tax agent are separate services, each US$200 a year. If you also need someone to receive fixed asset tax notices and pay the tax, see our [tax agent page](/en/tax-agent/).
+The domestic administrator and the tax agent are separate services, each US$200 a year (US$400 for both). If you buy a condominium in Japan from abroad through us as your broker, the two together are US$300 a year for that unit, for as long as we provide both. If you also need someone to receive fixed asset tax notices and pay the tax, see our [tax agent page](/en/tax-agent/).
 
 ## What is a domestic administrator?
 
@@ -146,7 +146,7 @@ The model rules are a template that associations use when drafting their own. Ea
 
 ## How do I appoint you as my domestic administrator?
 
-**Use the [contact form](/en/?type=tax_agent#contact) or LINE to tell us which country you live in and where the property is.** On the form, choose "Tax agent / domestic administrator" and then "Domestic administrator". If the management association has asked you to appoint a domestic administrator, please mention that too.
+**Use the [contact form](/en/?type=tax_agent#contact) or LINE to tell us which country you live in and where the property is.** On the form, choose "Tax agent / domestic administrator / contact person" and then "Domestic administrator". If the management association has asked you to appoint a domestic administrator, please mention that too.
 
 Owners' meeting papers include major repair plans, reviews of repair reserve contributions and other information about the building's future. That information also helps when you are deciding, from abroad, whether to keep, let or sell your flat in Japan. We are also a real estate broker for sales and rentals, so we can help with selling or letting as a separate engagement. Sales brokerage is mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama; tenant recruitment for landlords focuses on properties in Nakahara-ku, Saiwai-ku and Kawasaki-ku in Kawasaki City.
 
