@@ -8,6 +8,7 @@ import '../styles/purpose.css';
 import Base from '../layouts/Base.astro';
 import Faq from './Faq.astro';
 import ContactForm from './ContactForm.astro';
+import TypeSections from './TypeSections.astro';
 import { getBuyTypePages, BUY_TYPE_PATH, type BuyTypeKey } from '../lib/buy-type-pages';
 import { getPurposePages } from '../lib/purpose-pages';
 import { getPosts, postPath, postSlug } from '../lib/blog';
@@ -96,49 +97,7 @@ const jsonLd = [
 
   <section class="purpose-body">
     <div class="container">
-      {page.sections.map((s) => (
-        <article class="qa">
-          <h2>{s.q}</h2>
-          <p class="qa-answer"><strong>{s.a}</strong></p>
-          {s.figure && (
-            <figure class="type-figure">
-              <img src={s.figure.src} alt={s.figure.alt} width={s.figure.width} height={s.figure.height} loading="lazy" decoding="async" />
-            </figure>
-          )}
-          {s.table && (
-            <p class="type-table-caption" aria-hidden="true">{s.table.caption}</p>
-            <div class="type-table-wrap">
-              <table class="type-table">
-                <caption class="visually-hidden">{s.table.caption}</caption>
-                <thead><tr>{s.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
-                <tbody>
-                  {s.table.rows.map((r) => (
-                    <tr class:list={{ 'is-city': r[0].includes('全体') || r[0].includes('whole city') || r[0].includes('(all)') }}>
-                      <th scope="row">{r[0]}</th>
-                      {r.slice(1).map((c) => <td>{c}</td>)}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-          {s.table?.note && <p class="type-table-note">{s.table.note}</p>}
-          {s.body?.map((b) => <p>{b}</p>)}
-          {s.list && (
-            <ul>
-              {s.list.map((li) => <li>{li}</li>)}
-            </ul>
-          )}
-          {s.links && (
-            <ul class="type-links">
-              {s.links.map((l) => (
-                <li>{l.external ? <a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a> : <a href={l.href}>{l.label} →</a>}</li>
-              ))}
-            </ul>
-          )}
-        </article>
-      ))}
-      {page.notes.map((n) => <p class="type-source-note">{n}</p>)}
+      <TypeSections sections={page.sections} notes={page.notes} />
     </div>
   </section>
 
@@ -229,79 +188,6 @@ const jsonLd = [
   }
   .type-breadcrumb a {
     color: inherit;
-  }
-  .type-figure {
-    margin: 1.5rem 0;
-  }
-  .type-figure img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-  }
-  .type-table-wrap {
-    overflow-x: auto;
-    margin: 1.5rem 0 0.6rem;
-  }
-  .type-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.88rem;
-  }
-  .type-table-caption {
-    font-weight: 700;
-    color: var(--ink) !important;
-    margin: 1.5rem 0 0 !important;
-  }
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-  .type-table th,
-  .type-table td {
-    border: 1px solid var(--border);
-    padding: 0.55rem 0.8rem;
-    text-align: left;
-    white-space: nowrap;
-  }
-  .type-table td {
-    text-align: right;
-  }
-  .type-table thead th {
-    background: var(--cream);
-    font-weight: 600;
-  }
-  .type-table tbody th {
-    font-weight: 500;
-  }
-  .type-table tr.is-city th,
-  .type-table tr.is-city td {
-    background: var(--cream);
-    font-weight: 700;
-  }
-  .type-table-note,
-  .type-source-note {
-    font-size: 0.8rem !important;
-    line-height: 1.8 !important;
-    color: var(--charcoal);
-  }
-  .type-source-note {
-    margin-top: 3rem;
-  }
-  .type-links {
-    list-style: none;
-    margin-left: 0 !important;
-  }
-  .type-links a {
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: var(--gold);
-    text-underline-offset: 3px;
   }
 </style>
 

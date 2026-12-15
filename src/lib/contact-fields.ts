@@ -13,7 +13,7 @@ export const TYPE_LABEL: Record<InquiryType, L> = {
   rent: { ja: '借りたい（お部屋探し）', en: 'I want to rent' },
   buy: { ja: '買いたい', en: 'I want to buy' },
   sell: { ja: '売りたい（査定・売却相談）', en: 'I want to sell' },
-  lease: { ja: '貸したい（オーナー様の借主募集）', en: 'I am a landlord (tenant recruitment)' },
+  lease: { ja: '貸したい（オーナー様の借主募集・管理）', en: 'I am a landlord (tenant recruitment and management)' },
   tax_agent: { ja: '納税管理人・国内管理人・国内連絡先（海外にお住まいの方）', en: 'Tax agent / domestic administrator / contact person (living outside Japan)' },
   other: { ja: 'その他', en: 'Other' },
 };
@@ -224,14 +224,14 @@ export const FIELDS: readonly FieldDef[] = [
     kind: 'select',
     for: ['lease'],
     options: [opt('unit', '区分（1室）', 'Single unit'), opt('units', '区分（複数室）', 'Several units'), opt('building', '一棟', 'Whole building'), opt('house', '一戸建て', 'House')],
-    hint: { ja: '借主募集は川崎市中原区・幸区・川崎区の物件が中心です', en: 'Tenant recruitment focuses on properties in Nakahara-ku, Saiwai-ku and Kawasaki-ku, Kawasaki City.' },
+    hint: { ja: '借主募集と管理は川崎市・横浜市・東京23区の物件が中心です', en: 'Mainly for properties in Kawasaki, Yokohama and the 23 wards of Tokyo.' },
   },
   {
     name: 'lease_status',
     label: { ja: '現在の状況', en: 'Current status' },
     kind: 'select',
     for: ['lease'],
-    options: [opt('vacant', '空室', 'Vacant'), opt('leaving', '入居中で退去予定', 'Occupied, tenant leaving'), opt('new', '新築・取得予定', 'New or to be acquired')],
+    options: [opt('living', '自分が居住中（転勤・引っ越し予定）', 'I live there now (moving out)'), opt('vacant', '空室', 'Vacant'), opt('leaving', '入居中で退去予定', 'Occupied, tenant leaving'), opt('new', '新築・取得予定', 'New or to be acquired')],
   },
 
   // 納税管理人

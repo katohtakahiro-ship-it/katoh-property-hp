@@ -11,7 +11,7 @@ faq:
   - q: Who is Takahiro Katoh?
     a: One of the managing members of Katoh Property Management LLC and host of the travel YouTube channel "Katoh Travel" (360,000 subscribers). Born in Yokohama and living in Kawasaki, where his grandparents' home also was, he grew up in a family that has run a real estate company in Yokohama and Kawasaki for over 40 years. He handles rental and sales consultations around Musashikosugi with a local's perspective.
   - q: Which areas do you accept landlord listings (tenant recruitment) for?
-    a: Sales brokerage and tenant-side rental brokerage are available mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama. Tenant recruitment for landlords focuses on properties in Nakahara-ku, Saiwai-ku and Kawasaki-ku in Kawasaki City.
+    a: Sales brokerage and tenant-side rental brokerage are available mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama. Tenant recruitment and rental management for landlords are mainly for properties in Kawasaki, Yokohama and the 23 wards of Tokyo.
   - q: What are the brokerage fees?
     a: Rentals are half a month's rent (0.5 months plus tax). Sales are half the legal maximum, which is 3% of the sale price plus ¥60,000 plus tax, so 1.5% plus ¥30,000 plus tax. A fee is charged only when a contract is concluded. Nothing is charged for consultations or estimates.
   - q: Do I need to visit an office? How do I get in touch?
@@ -66,7 +66,7 @@ A fee is charged only when a contract is concluded. Nothing is charged for consu
 
 - **Sales**: buying and selling land, condominiums and houses, mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama
 - **Rentals (tenant side)**: from the search and viewings to the lease contract, mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama
-- **Landlord listings (tenant recruitment)**: we take on properties from landlords **mainly in Nakahara-ku, Saiwai-ku and Kawasaki-ku in Kawasaki City**. Keeping this close to home lets us handle viewings and management properly
+- **Landlord listings (tenant recruitment and management)**: we take on properties from landlords **mainly in Kawasaki, Yokohama and the 23 wards of Tokyo**. Focusing on areas we can reach easily lets us handle viewings and management properly
 - **Areas**: Kanagawa (Musashikosugi, Kawasaki, Yokohama) first, plus Tokyo, Chiba and Saitama
 
 For the tower condominiums of Kawasaki and Yokohama, this blog will publish a quarterly review of transaction prices based on the public data released by Japan's Ministry of Land, Infrastructure, Transport and Tourism, with sources cited.
