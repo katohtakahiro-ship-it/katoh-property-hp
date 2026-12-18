@@ -3,10 +3,16 @@
 既存の図解（kaigai-kara-shiharai-wise.png など）と同じ見た目：生成りの背景、紺の見出し、
 白いカードに青またはゴールドの帯、左下に注記、右下に katohpm.com。
 出力：public/images/blog/<name>.png（日本語）と <name>-en.png（英語）
-使い方：python3 scripts/blog_figures.py
+使い方：python3 scripts/blog_figures.py [記事の slug]（省略時は全部）
+cairocffi がない環境（Windows）では、同じ図形を Pillow で描く
 """
+import sys
 from pathlib import Path
-import cairocffi as cairo
+try:
+    import cairocffi as cairo
+except (ImportError, OSError):
+    cairo = None
+    from PIL import Image, ImageDraw, ImageFont
 
 OUT = Path(__file__).resolve().parent.parent / 'public' / 'images' / 'blog'
 W, H = 1200, 675
@@ -151,6 +157,168 @@ class Fig:
 
     def dash(self, x, y):
         self.line([(x - 9, y), (x + 9, y)], LIGHT, 3.5)
+
+
+if cairo is None:
+    _CairoFig = Fig
+
+    class Fig(_CairoFig):
+        """Pillow 版。3倍で描いて縮小する"""
+        K = 3
+        _fonts = {}
+
+        def __init__(self, lang):
+            self.lang = lang
+            self.img = Image.new('RGB', (W * self.K, H * self.K), BG)
+            self.d = ImageDraw.Draw(self.img)
+
+        def rect(self, x, y, w, h, fill=None, stroke=None, r=0, lw=1.5):
+            k = self.K
+            self.d.rounded_rectangle((x * k, y * k, (x + w) * k, (y + h) * k), radius=r * k, fill=fill,
+                                     outline=stroke, width=round(lw * k) if stroke else 0)
+
+        def line(self, pts, color=LINE, lw=1.5):
+            k, hw = self.K, lw * self.K / 2
+            pts = [(x * k, y * k) for x, y in pts]
+            self.d.line(pts, fill=color, width=round(lw * k), joint='curve')
+            for x, y in pts:
+                self.d.ellipse((x - hw, y - hw, x + hw, y + hw), fill=color)
+
+        def circle(self, x, y, r, fill):
+            k = self.K
+            self.d.ellipse(((x - r) * k, (y - r) * k, (x + r) * k, (y + r) * k), fill=fill)
+
+        def font(self, size, bold=False):
+            key = (size, bold)
+            if key not in self._fonts:
+                f = ImageFont.truetype('C:/Windows/Fonts/NotoSansJP-VF.ttf', size * self.K)
+                f.set_variation_by_axes([700 if bold else 400])
+                self._fonts[key] = f
+            return self._fonts[key]
+
+        def width(self, s, size, bold=False):
+            return self.font(size, bold).getlength(s) / self.K
+
+        def text(self, x, y, s, size=20, color=NAVY, bold=False, align='left'):
+            anchor = {'left': 'ls', 'center': 'ms', 'right': 'rs'}[align]
+            self.d.text((x * self.K, y * self.K), s, font=self.font(size, bold), fill=color, anchor=anchor)
+
+        def save(self, name):
+            path = OUT / (f'{name}.png' if self.lang == 'ja' else f'{name}-en.png')
+            self.img.resize((W, H), Image.LANCZOS).save(path, optimize=True)
+            return path
+
+
+# ======================= tenkin-kaigai-funin-baikyaku =======================
+
+def tenkin_kigen(lang):
+    """3,000万円特別控除の期限：年末と年明けの引っ越しで1年変わる"""
+    f = Fig(lang)
+    T = {
+        'ja': dict(
+            title='3,000万円特別控除の売却期限は、引っ越した日で決まる',
+            sub='住まなくなった日から3年を経過する日の属する年の、12月31日までに売ることが条件のひとつです。',
+            rows=[('年末に引っ越した場合', '2026年12月20日', '3年を経過する日', '2029年12月20日', '2029年12月31日まで'),
+                  ('年明けに引っ越した場合', '2027年1月10日', '3年を経過する日', '2030年1月10日', '2030年12月31日まで')],
+            move='引っ越し', limit='売却の期限', year='{}年',
+            box='引っ越しが21日違うだけで、期限は1年変わります',
+            note='控除を使うには、このほかの条件を満たし、確定申告をする必要があります。'),
+        'en': dict(
+            title='Your move-out date sets the deadline for the deduction',
+            sub='To use the ¥30 million deduction, sell by December 31 of the year that includes the third anniversary.',
+            rows=[('Moving out at year end', 'Dec 20, 2026', 'Third anniversary', 'Dec 20, 2029', 'By Dec 31, 2029'),
+                  ('Moving out in the new year', 'Jan 10, 2027', 'Third anniversary', 'Jan 10, 2030', 'By Dec 31, 2030')],
+            move='Move-out', limit='Deadline to sell', year='{}',
+            box='Moving out 21 days later gives you one more year to sell',
+            note='Other conditions apply, and you must file a Japanese tax return to use the deduction.'),
+    }[lang]
+    f.header(T['title'], T['sub'])
+    x0, x1 = 100, 1100
+    X = lambda t: x0 + (x1 - x0) * (t - 2026.5) / (2031.15 - 2026.5)
+    data = [(2026.968, 2029.968, 2030.0, BLUE), (2027.027, 2030.027, 2031.0, GOLD)]
+    for k, ((name, d1, l2, d2, d3), (m, a, e, col)) in enumerate(zip(T['rows'], data)):
+        y0 = 150 + k * 188
+        f.rect(60, y0, W - 120, 174, WHITE, LINE, r=6)
+        f.rect(60, y0, 6, 174, col)
+        f.text(90, y0 + 34, name, 19, NAVY, True)
+        y = y0 + 106
+        f.line([(X(2026.5), y), (X(2031.15), y)], LINE, 3)
+        for yr in range(2027, 2032):
+            f.line([(X(yr), y - 8), (X(yr), y + 8)], LIGHT, 1.5)
+            if yr < 2031:
+                f.text(X(yr + 0.5), y + 25, T['year'].format(yr), 14, LIGHT, False, 'center')
+        f.line([(X(m), y), (X(e), y)], col, 8)
+        f.circle(X(m), y, 11, col)
+        f.circle(X(m), y, 4, WHITE)
+        f.text(X(m), y - 20, d1, 16, NAVY, True, 'center')
+        f.text(X(m), y + 46, T['move'], 14, GRAY, False, 'center')
+        f.circle(X(a), y, 7, WHITE)
+        f.circle(X(a), y, 4, NAVY)
+        if k == 0:
+            f.text(X(a) - 16, y - 20, l2 + ('：' if lang == 'ja' else ': ') + d2, 14, GRAY, False, 'right')
+        else:
+            f.text(X(a) + 4, y - 20, l2 + ('：' if lang == 'ja' else ': ') + d2, 14, GRAY, False, 'center')
+        f.line([(X(e), y - 22), (X(e), y + 22)], col, 4)
+        ax = min(X(e) + 8, 1120)
+        f.text(X(e) + (6 if k == 0 else 45), y0 + 34, d3, 21, col, True, 'left' if k == 0 else 'right')
+        f.text(X(e) + (6 if k == 0 else 45), y0 + 58, T['limit'], 14, GRAY, False, 'left' if k == 0 else 'right')
+    f.text(W / 2, 575, T['box'], 22, NAVY, True, 'center')
+    f.footer(T['note'])
+    return f.save('tenkin-kaigai-funin-baikyaku-kigen')
+
+
+def tenkin_flow(lang):
+    """出国と引き渡しの順番による違い"""
+    f = Fig(lang)
+    T = {
+        'ja': dict(
+            title='海外赴任では、出国と引き渡しの順番で手続きが変わる',
+            sub='売り出しは、どちらの場合も出国の前に始めておくと進めやすくなります。',
+            cols=[('出国の前に引き渡す', ['売り出し', '売買契約', '引き渡し', '出国']),
+                  ('出国の後に引き渡す', ['売り出し', '出国', '売買契約', '引き渡し'])],
+            rows=['代金からの\n源泉徴収', '登記に使う\n書類', '3,000万円\n特別控除', '売った翌年の\n確定申告'],
+            cells=[['原則なし', '印鑑証明書など', '条件を満たせば使える', '出国後は納税管理人を通じて'],
+                   ['10.21%（個人が住まいとして\n1億円以下で買う場合はなし）', '署名証明など', '条件を満たせば使える', '納税管理人を通じて']],
+            go='出国',
+            note='1年以上の予定で赴任し、日本の非居住者になる場合の一般的な例です。個別の扱いは税務署・税理士にご確認ください。'),
+        'en': dict(
+            title='Moving abroad: what changes with the handover date',
+            sub='Either way, it helps to put the home on the market before you leave Japan.',
+            cols=[('Handover before you leave', ['Listing', 'Contract', 'Handover', 'Departure']),
+                  ('Handover after you leave', ['Listing', 'Departure', 'Contract', 'Handover'])],
+            rows=['Withholding\nfrom the price', 'Papers for\nregistration', '¥30 million\ndeduction', 'Tax return the\nfollowing year'],
+            cells=[['None, as a rule', 'Seal certificate, etc.', 'Available if you qualify', 'Through a tax agent once abroad'],
+                   ['10.21% (none if an individual buys\nit to live in for up to ¥100 million)', 'Certified signature, etc.', 'Available if you qualify', 'Through a tax agent']],
+            go='Departure',
+            note='General example for a posting of one year or more, when you become a non-resident. Please confirm your own case.'),
+    }[lang]
+    f.header(T['title'], T['sub'])
+    lab, gap = 150, 20
+    cw = (W - 120 - lab - gap) / 2
+    y0, ch = 150, 465
+    ry = [y0 + 206 + i * 66 for i in range(4)]
+    for r, y in zip(T['rows'], ry):
+        for m, ln in enumerate(r.split('\n')):
+            f.text(60, y + m * 22 - 3, ln, 16, GRAY)
+    for i, (name, steps) in enumerate(T['cols']):
+        x, col = 60 + lab + i * (cw + gap), (BLUE, GOLD)[i]
+        f.card(x, y0, cw, ch, col)
+        f.text(x + cw / 2, y0 + 46, name, 22, col if i else NAVY, True, 'center')
+        sx0, sx1, sy = x + 62, x + cw - 62, y0 + 88
+        f.line([(sx0, sy), (sx1, sy)], LINE, 4)
+        for j, st in enumerate(steps):
+            px = sx0 + (sx1 - sx0) * j / 3
+            go = st == T['go']
+            f.circle(px, sy, 12, NAVY if go else col)
+            f.circle(px, sy, 4.5, WHITE)
+            f.text(px, sy + 38, st, 16, NAVY, go, 'center')
+        for cell, y in zip(T['cells'][i], ry):
+            f.line([(x + 20, y - 32), (x + cw - 20, y - 32)])
+            lines = cell.split('\n')
+            for m, ln in enumerate(lines):
+                f.text(x + cw / 2, y + (8 if len(lines) == 1 else -3) + m * 23, ln, 17, NAVY, False, 'center')
+    f.footer(T['note'])
+    return f.save('tenkin-kaigai-funin-baikyaku-junban')
 
 
 # ======================= kaigai-kara-kounyu =======================
@@ -396,6 +564,13 @@ def kounyu_tesuryo(lang):
 
 
 if __name__ == '__main__':
+    only = sys.argv[1:]
+    if not only or 'tenkin-kaigai-funin-baikyaku' in only:
+        for lang in ('ja', 'en'):
+            print(tenkin_kigen(lang))
+            print(tenkin_flow(lang))
+    if only and 'kaigai-kara-kounyu' not in only:
+        sys.exit()
     for lang in ('ja', 'en'):
         print(kounyu_flow(lang))
         print(kounyu_madoguchi(lang))

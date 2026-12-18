@@ -2,8 +2,10 @@
 
 出力：public/images/blog/covers/<slug>.png と <slug>-en.png
 フォント：Noto Sans CJK JP（Noto Sans JP と同じ字形）
-使い方：python3 scripts/blog_covers.py
+使い方：python3 scripts/blog_covers.py [slug ...]（省略時は全部）
+        Windows では C:/Windows/Fonts/NotoSansJP-VF.ttf を使う
 """
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -15,7 +17,15 @@ JP_INDEX = 0  # .ttc 内の JP フェイス（下で名前から探す）
 S = 2  # 描画倍率（縮小してなめらかにする）
 
 
+WIN_FONT = Path('C:/Windows/Fonts/NotoSansJP-VF.ttf')
+WGHT = {'Regular': 400, 'Medium': 500, 'Bold': 700}
+
+
 def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
+    if WIN_FONT.exists():
+        f = ImageFont.truetype(str(WIN_FONT), size * S)
+        f.set_variation_by_axes([WGHT[weight]])
+        return f
     path = f'{FONT_DIR}/NotoSansCJK-{weight}.ttc'
     for i in range(10):
         f = ImageFont.truetype(path, size * S, index=i)
@@ -130,7 +140,25 @@ def icon_touki(d):
            fill=GOLD, width=5 * S, joint='curve')
 
 
+def icon_tenkin(d):
+    """家と、飛び立つ飛行機"""
+    house(d, 70, 490, 1.15)
+    dashed_curve(d, (285, 420), (345, 400), (368, 262), n=10)
+    # 飛行機（上から見た形。右上向きに45度回す）
+    import math
+    body = [(0, -62), (9, -48), (9, -16), (62, 18), (62, 32), (9, 16), (7, 46), (24, 60), (24, 70), (0, 63),
+            (-24, 70), (-24, 60), (-7, 46), (-9, 16), (-62, 32), (-62, 18), (-9, -16), (-9, -48), (0, -62)]
+    a = math.radians(35)
+    cx, cy = 385, 190
+    L(d, [(cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a)) for x, y in body], w=5)
+
+
 COVERS = {
+    'tenkin-kaigai-funin-baikyaku': dict(
+        icon=icon_tenkin,
+        ja=('転勤・海外赴任が決まった方へ', '自宅を売るのは\n赴任の前？ 赴任中？', '3,000万円控除の期限・源泉徴収・手続き'),
+        en=('Leaving Japan or relocating', 'Sell your home\nbefore or after\nyou move?', 'Tax deadline, withholding and paperwork'),
+    ),
     'kaigai-kara-kounyu': dict(
         icon=icon_kounyu,
         ja=('海外在住の方へ', '海外から日本の\n不動産を買う', '署名証明・国内連絡先・外為法・納税管理人'),
@@ -189,6 +217,9 @@ def draw(slug: str, spec: dict, lang: str) -> Path:
 
 
 if __name__ == '__main__':
+    only = sys.argv[1:]
     for slug, spec in COVERS.items():
+        if only and slug not in only:
+            continue
         for lang in ('ja', 'en'):
             print(draw(slug, spec, lang))
