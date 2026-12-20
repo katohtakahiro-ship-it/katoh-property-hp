@@ -30,10 +30,11 @@ OUT_IMG = ROOT / "public" / "images" / "blog"
 NAKAHARA = "14133"
 TSUBO = 3.30579
 MIN_COUNT = 5  # 直近1年でこれ未満の建物は平均を出さない
+MIN_AREA = 30  # ㎡。同じ町名・築年の単身者向けマンション（20㎡台の1K）を除く
 
 # 期間（四半期の範囲、両端を含む）
-LATEST = ("2025Q2", "2026Q1")
-PREV = ("2024Q2", "2025Q1")
+LATEST = ("2025Q3", "2026Q2")
+PREV = ("2024Q3", "2025Q2")
 
 # (キー, 日本語名, 英語名, 町名, 国のデータ上の築年, 階数の表記, 竣工年の表記)
 BUILDINGS = [
@@ -78,6 +79,8 @@ def load():
                     continue
                 m = re.match(r"(\d{4})年", r["BuildingYear"])
                 if not m:
+                    continue
+                if int(r["Area"]) < MIN_AREA:
                     continue
                 key = keys.get((r["DistrictName"], int(m.group(1))))
                 if key:
@@ -149,16 +152,16 @@ SHORT = {
 TEXT = {
     "ja": {
         "title": "武蔵小杉のタワーマンション別　成約㎡単価（平均）",
-        "sub": "2025年4月〜2026年3月の成約　○は1年前（2024年4月〜2025年3月）",
+        "sub": "2025年7月〜2026年6月の成約　○は1年前（2024年7月〜2025年6月）",
         "label": "{:.0f}万円（{}件）",
-        "note": "国のデータに建物名はないため、町名と築年で当てはめた。同じ町名・築年の建物は合算。成約5件以上の建物のみ",
+        "note": "国のデータに建物名はないため、町名と築年で当てはめた。同じ町名・築年の建物は合算（金色）。30㎡以上、成約5件以上の建物のみ",
         "src": "出典：国土交通省「不動産情報ライブラリ」の成約価格情報をもとに加藤プロパティマネジメントが集計",
     },
     "en": {
         "title": "Musashikosugi tower condominiums: average closed price per m²",
-        "sub": "Sales closed April 2025 to March 2026. ○ = a year earlier (April 2024 to March 2025)",
+        "sub": "Sales closed July 2025 to June 2026. ○ = a year earlier (July 2024 to June 2025)",
         "label": "¥{:.2f}M ({} sales)",
-        "note": "The data has no building names, so buildings are matched by district and year built; buildings sharing both are combined. Only buildings with 5+ sales",
+        "note": "The data has no building names, so buildings are matched by district and year built; buildings sharing both are combined (gold). Units of 30 m²+, buildings with 5+ sales",
         "src": "Source: compiled by Katoh Property Management from MLIT Real Estate Information Library contract price data",
     },
 }
@@ -177,7 +180,7 @@ def chart(rows, lang):
         if "prev_unit_man" in r:
             ax.plot(r["prev_unit_man"], y, "o", ms=7, mfc=BG, mec=SUB, mew=1.5, zorder=3)
         val = r["unit_man"] if lang == "ja" else r["unit_man"] / 100
-        ax.text(r["unit_man"] + 3, y, t["label"].format(val, r["count"]), va="center", fontsize=9.5, color=INK)
+        ax.text(max(r["unit_man"], r.get("prev_unit_man", 0) + 2) + 3, y, t["label"].format(val, r["count"]), va="center", fontsize=9.5, color=INK)
         name = SHORT[r["key"]][0 if lang == "ja" else 1]
         ax.text(-4, y, name, va="center", ha="right", fontsize=10, color=INK)
     ax.set_yticks([])

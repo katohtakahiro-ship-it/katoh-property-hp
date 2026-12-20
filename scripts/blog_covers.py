@@ -153,7 +153,22 @@ def icon_tenkin(d):
     L(d, [(cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a)) for x, y in body], w=5)
 
 
+def icon_towers(d):
+    """高さの違う3棟のタワーマンション"""
+    for x0, top, x1 in ((75, 270, 165), (190, 150, 290), (315, 220, 405)):
+        R(d, (x0, top, x1, 500), r=4)
+        for y in range(top + 34, 470, 32):
+            L(d, [(x0 + 20, y), (x1 - 20, y)], w=4)
+    L(d, [(240, 150), (240, 112)], w=5)
+    L(d, [(50, 500), (430, 500)])
+
+
 COVERS = {
+    'musashikosugi-tower-souba': dict(
+        icon=icon_towers,
+        ja=('成約価格データで見る', '武蔵小杉のタワマン\nいくらで売れている？', '建物別の㎡単価・70㎡換算・1年の変化'),
+        en=('Closed prices by building', 'What do\nMusashikosugi\ntowers sell for?', 'Price per square meter and one-year change'),
+    ),
     'tenkin-kaigai-funin-baikyaku': dict(
         icon=icon_tenkin,
         ja=('転勤・海外赴任が決まった方へ', '自宅を売るのは\n赴任の前？ 赴任中？', '3,000万円控除の期限・源泉徴収・手続き'),

@@ -6,6 +6,7 @@
 使い方：python3 scripts/blog_figures.py [記事の slug]（省略時は全部）
 cairocffi がない環境（Windows）では、同じ図形を Pillow で描く
 """
+import csv
 import sys
 from pathlib import Path
 try:
@@ -321,6 +322,161 @@ def tenkin_flow(lang):
     return f.save('tenkin-kaigai-funin-baikyaku-junban')
 
 
+# ======================= musashikosugi-tower-souba =======================
+# 建物別の数値は scripts/musashikosugi_tower_prices.py が出す CSV から読む
+
+KOSUGI = {
+    'citytower': ('シティタワー武蔵小杉', 'City Tower'),
+    'third': ('コスギ サード アヴェニュー', 'Kosugi 3rd Avenue'),
+    'grandwing': ('グランドウイングタワー', 'Grand Wing Tower'),
+    'eclas': ('エクラスタワー武蔵小杉', 'Eclas Tower'),
+    'gte': ('ガーデンタワーズイースト', 'Garden Towers East'),
+    'proud': ('プラウドタワー武蔵小杉', 'Proud Tower'),
+    'gtw': ('ガーデンタワーズウエスト', 'Garden Towers West'),
+    'dresser': ('ドレッセタワー武蔵小杉', 'Dresser Tower'),
+    'residence': ('レジデンス・ザ・武蔵小杉', 'Residence The Musashikosugi'),
+    'sft_midsky': ('ステーションフォレスト＋ミッドスカイ', 'Station Forest + Mid Sky'),
+    'kosugi_rieto': ('ザ・コスギタワー＋リエトコート2棟', 'The Kosugi Tower + Lieto Court x2'),
+}
+KOSUGI_SRC = {'ja': '出典：国土交通省「不動産情報ライブラリ」の成約価格情報をもとに当社が集計。',
+              'en': 'Compiled by us from MLIT Real Estate Information Library contract price data. '}
+
+
+def kosugi_rows():
+    path = Path(__file__).resolve().parent.parent / 'data' / 'musashikosugi_tower_prices.csv'
+    with path.open(encoding='utf-8') as fh:
+        return [r for r in csv.DictReader(fh) if r['unit_man']]
+
+
+def kosugi_haba(lang):
+    """建物別の成約価格の幅と平均"""
+    f, ja = Fig(lang), lang == 'ja'
+    if ja:
+        f.header('同じ建物でも、成約価格には数千万円の幅がある', '2025年7月〜2026年6月の成約価格。帯は一番安い成約から一番高い成約まで、丸は平均です。')
+    else:
+        f.header('Prices vary by tens of millions of yen in one building', 'Sales closed July 2025 to June 2026. Bars run from the lowest to the highest sale; dots are averages.')
+    x0, x1, y0, rh = 400, 960, 182, 39
+    X = lambda v: x0 + (x1 - x0) * (v - 6000) / 14000
+    rows = sorted(kosugi_rows(), key=lambda r: -float(r['price_man']))
+    bottom = y0 + rh * len(rows)
+    for v, l in ((8000, '8,000万円'), (10000, '1億円'), (12000, '1.2億円'), (14000, '1.4億円'), (16000, '1.6億円'), (18000, '1.8億円')):
+        hot = v == 10000
+        f.line([(X(v), y0), (X(v), bottom)], GOLD if hot else LINE, 2 if hot else 1.5)
+        f.text(X(v), y0 - 10, l if ja else f'¥{v // 100}M', 14, GOLD if hot else GRAY, hot, 'center')
+    f.text(W - 60, y0 - 10, '平均' if ja else 'Average', 14, GRAY, False, 'right')
+    for i, r in enumerate(rows):
+        y = y0 + rh * i + rh / 2
+        lo, hi, av = (float(r[k]) for k in ('price_min_man', 'price_max_man', 'price_man'))
+        f.text(60, y + 6, KOSUGI[r['key']][0 if ja else 1], 16)
+        f.rect(X(lo), y - 8, X(hi) - X(lo), 16, '#b9c0e0', r=8)
+        f.circle(X(av), y, 8, NAVY)
+        a = round(av / 10) * 10
+        s = f'{a // 10000}億{a % 10000:,}万円' if ja else f'¥{av / 100:.1f}M'
+        f.text(W - 60, y + 6, s, 17, NAVY, True, 'right')
+    f.footer(KOSUGI_SRC[lang] + ('30㎡以上、成約5件以上の建物。' if ja else 'Units of 30 m²+.'))
+    return f.save('musashikosugi-tower-souba-haba')
+
+
+def kosugi_ichioku(lang):
+    """1億円未満の成約の割合（1マス＝1%）"""
+    f, ja = Fig(lang), lang == 'ja'
+    if ja:
+        f.header('1億円未満の成約の割合は、1年で40%から16%に', '武蔵小杉のタワーマンションの成約を100マスで表しました。金色が1億円未満です。')
+        cols = [('1年前', '2024年7月〜2025年6月', 40, '160件のうち64件'), ('直近1年', '2025年7月〜2026年6月', 16, '164件のうち26件')]
+        cap = '1億円未満'
+    else:
+        f.header('Share of sales under ¥100 million: from 40% to 16%', 'Musashikosugi tower sales shown as 100 squares. Gold squares are sales under ¥100 million.')
+        cols = [('A year earlier', 'July 2024 – June 2025', 40, '64 of 160 sales'), ('Latest year', 'July 2025 – June 2026', 16, '26 of 164 sales')]
+        cap = 'Under ¥100M'
+    cw = 520
+    for i, (name, period, pct, cnt) in enumerate(cols):
+        x, y = 60 + i * (cw + 40), 155
+        f.card(x, y, cw, 445, BLUE if i == 0 else GOLD)
+        f.text(x + 30, y + 52, name, 24, NAVY, True)
+        f.text(x + cw - 30, y + 52, period, 16, GRAY, False, 'right')
+        for n in range(100):  # 下の段から積み上げる
+            col, row = n % 10, 9 - n // 10
+            f.rect(x + 30 + col * 29, y + 100 + row * 31, 25, 27, GOLD if n < pct else '#dfe2f0', r=3)
+        tx = x + 420
+        f.text(tx, y + 215, cap, 17, GRAY, False, 'center')
+        f.text(tx, y + 285, f'{pct}%', 62, GOLD, True, 'center')
+        f.text(tx, y + 325, cnt, 17, NAVY, False, 'center')
+    f.footer(KOSUGI_SRC[lang] + ('30㎡以上の成約。' if ja else 'Units of 30 m²+.'))
+    return f.save('musashikosugi-tower-souba-ichioku')
+
+
+def kosugi_henka(lang):
+    """㎡単価の平均の1年の変化"""
+    f, ja = Fig(lang), lang == 'ja'
+    if ja:
+        f.header('1年で、10のうち9つの建物・グループが値上がり', '成約㎡単価の平均の変化。2024年7月〜2025年6月と、2025年7月〜2026年6月の比較です。')
+        leg = ['どちらの期間も成約10件以上', '成約10件未満の期間がある（参考）']
+    else:
+        f.header('Prices rose in 9 of 10 buildings or groups in a year', 'Change in average price per m², July 2024 – June 2025 to July 2025 – June 2026.')
+        leg = ['10 or more sales in both periods', 'Fewer than 10 sales in either period (rough guide)']
+    pale = '#b9c0e0'
+    f.rect(60, 146, 18, 18, BLUE); f.text(86, 161, leg[0], 16)
+    lx = 86 + f.width(leg[0], 16) + 40
+    f.rect(lx - 26, 146, 18, 18, pale); f.text(lx, 161, leg[1], 16)
+    rows = sorted((r for r in kosugi_rows() if r['change_pct']), key=lambda r: -float(r['change_pct']))
+    zero, sc, y0, rh = 430, 15, 186, 42
+    for i, r in enumerate(rows):
+        y, v = y0 + rh * i + rh / 2, float(r['change_pct'])
+        if i:
+            f.line([(60, y - rh / 2), (W - 60, y - rh / 2)], LINE, 1)
+        f.text(60, y + 6, KOSUGI[r['key']][0 if ja else 1], 16)
+        w = abs(v) * sc
+        f.rect(zero if v > 0 else zero - w, y - 12, w, 24, BLUE if min(int(r['count']), int(r['prev_count'])) >= 10 else pale)
+        f.text(zero + (w if v > 0 else 0) + 10, y + 7, f'{v:+.0f}%'.replace('-', '−'), 19, NAVY, True)
+        a, b = float(r['prev_unit_man']), float(r['unit_man'])
+        s = f'{a:.0f}万 → {b:.0f}万円/㎡' if ja else f'¥{a / 100:.2f}M → ¥{b / 100:.2f}M'
+        f.text(W - 60, y + 6, s, 16, GRAY, False, 'right')
+    f.line([(zero, y0), (zero, y0 + rh * len(rows))], NAVY, 2)
+    f.footer(KOSUGI_SRC[lang] + ('30㎡以上の成約。' if ja else 'Units of 30 m²+.'))
+    return f.save('musashikosugi-tower-souba-henka')
+
+
+def kosugi_shokai(lang):
+    """個別紹介の流れ"""
+    f, ja = Fig(lang), lang == 'ja'
+    if ja:
+        f.header('広告に載せられない物件も、個別にご紹介できます', 'ご希望を伺ってから、条件に合う物件をお一人ずつご案内します。')
+        steps = [('ご希望を送る', 'フォームかLINEで、ご希望の棟・広さ・ご予算をお送りください'),
+                 ('物件を探す', '不動産会社の間で共有されている物件から、条件に合うものを探します'),
+                 ('個別にご紹介', '広告への掲載が認められていない物件も含めます'),
+                 ('現地で内見', '気になる部屋を現地でご案内します')]
+        box, items = 'お送りいただきたいこと', ['ご希望の棟（決まっていなければ「武蔵小杉のタワマン」で構いません）', '広さ・間取りと、ご予算の上限', '入居したい時期']
+        note = '条件に合う物件が、すぐに見つからない場合もあります。'
+    else:
+        f.header('We can introduce units that cannot be advertised', 'Tell us what you are looking for, and we introduce matching units to you individually.')
+        steps = [('Tell us your needs', 'Send the towers, size and budget you have in mind by form or LINE'),
+                 ('We search', 'We look through units shared among real estate companies'),
+                 ('Introductions', 'We introduce matching units, including those not cleared for advertising'),
+                 ('Viewing', 'We show you the units you like on site')]
+        box, items = 'What to send us', ['The towers you like (or just "a tower in Musashikosugi")', 'Size, layout and maximum budget', 'When you would like to move in']
+        note = 'A matching unit may not be available right away.'
+    gap, y0, ch = 24, 155, 235
+    cw = (W - 120 - gap * 3) / 4
+    for i, (name, desc) in enumerate(steps):
+        x = 60 + i * (cw + gap)
+        f.card(x, y0, cw, ch, GOLD if i == 2 else BLUE)
+        f.circle(x + 38, y0 + 48, 19, NAVY)
+        f.text(x + 38, y0 + 55, str(i + 1), 20, WHITE, True, 'center')
+        f.text(x + 20, y0 + 108, name, 22, NAVY, True)
+        f.para(x + 20, y0 + 144, desc, 16, cw - 40, GRAY, lh=1.6)
+        if i < 3:
+            ax, ay = x + cw + gap / 2, y0 + ch / 2
+            f.line([(ax - 4, ay - 8), (ax + 4, ay), (ax - 4, ay + 8)], GOLD, 3)
+    by = y0 + ch + 24
+    f.rect(60, by, W - 120, 180, WHITE, LINE, r=6)
+    f.text(86, by + 44, box, 20, NAVY, True)
+    for j, it in enumerate(items):
+        f.circle(94, by + 78 + j * 36, 5, GOLD)
+        f.text(112, by + 84 + j * 36, it, 17)
+    f.footer(note)
+    return f.save('musashikosugi-tower-souba-shokai')
+
+
 # ======================= kaigai-kara-kounyu =======================
 
 def kounyu_flow(lang):
@@ -569,6 +725,10 @@ if __name__ == '__main__':
         for lang in ('ja', 'en'):
             print(tenkin_kigen(lang))
             print(tenkin_flow(lang))
+    if not only or 'musashikosugi-tower-souba' in only:
+        for lang in ('ja', 'en'):
+            for draw in (kosugi_haba, kosugi_ichioku, kosugi_henka, kosugi_shokai):
+                print(draw(lang))
     if only and 'kaigai-kara-kounyu' not in only:
         sys.exit()
     for lang in ('ja', 'en'):
