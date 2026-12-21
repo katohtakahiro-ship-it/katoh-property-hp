@@ -153,6 +153,26 @@ def icon_tenkin(d):
     L(d, [(cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a)) for x, y in body], w=5)
 
 
+def icon_urukasu(d):
+    """家から2つに分かれる道：売る（円の硬貨）と貸す（鍵）"""
+    house(d, 155, 310, 1.0)
+    L(d, [(235, 335), (235, 375)], w=5)
+    L(d, [(125, 415), (125, 375), (345, 375), (345, 415)], w=5)
+    for x in (125, 345):
+        L(d, [(x - 12, 403), (x, 417), (x + 12, 403)], w=5)
+    # 硬貨
+    E(d, (77, 437, 173, 533))
+    L(d, [(105, 459), (125, 485), (145, 459)], w=5)
+    L(d, [(125, 485), (125, 514)], w=5)
+    L(d, [(107, 489), (143, 489)], w=4)
+    L(d, [(107, 501), (143, 501)], w=4)
+    # 鍵
+    E(d, (285, 458, 339, 512))
+    L(d, [(339, 485), (412, 485)])
+    L(d, [(387, 485), (387, 508)])
+    L(d, [(408, 485), (408, 504)])
+
+
 def icon_towers(d):
     """高さの違う3棟のタワーマンション"""
     for x0, top, x1 in ((75, 270, 165), (190, 150, 290), (315, 220, 405)):
@@ -168,6 +188,11 @@ COVERS = {
         icon=icon_towers,
         ja=('成約価格データで見る', '武蔵小杉のタワマン\nいくらで売れている？', '建物別の㎡単価・70㎡換算・1年の変化'),
         en=('Closed prices by building', 'What do\nMusashikosugi\ntowers sell for?', 'Price per square meter and one-year change'),
+    ),
+    'tenkin-jitaku-uru-kasu': dict(
+        icon=icon_urukasu,
+        ja=('転勤・海外駐在が決まった方へ', '自宅は売る？\n貸す？', '社宅・3,000万円控除・住宅ローン控除で比べる'),
+        en=('Transferred or posted overseas', 'Sell your home\nor rent it out?', 'Company housing and two tax breaks compared'),
     ),
     'tenkin-kaigai-funin-baikyaku': dict(
         icon=icon_tenkin,

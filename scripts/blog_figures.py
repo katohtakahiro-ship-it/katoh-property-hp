@@ -322,6 +322,103 @@ def tenkin_flow(lang):
     return f.save('tenkin-kaigai-funin-baikyaku-junban')
 
 
+# ======================= tenkin-jitaku-uru-kasu =======================
+
+def urukasu_kuhaku(lang):
+    """売った年ごとに、次の家で住宅ローン控除を使える入居年"""
+    f = Fig(lang)
+    T = {
+        'ja': dict(
+            title='次の家で住宅ローン控除を使えるのは、何年の入居から？',
+            sub='自宅を売って3,000万円特別控除を使った年ごとに、次の家に入居する年で見た表です。',
+            rows=['2026年に売る', '2027年に売る', '2028年に売る'], year='{}年',
+            sale='売却', no='使えない', yes='使える', tbd='未定',
+            end='今の制度は2030年12月31日の入居まで',
+            box='2027年中に売れば、2030年の入居に間に合う',
+            note='控除を使うには、このほかの条件も満たす必要があります。2026年12月時点の制度です。'),
+        'en': dict(
+            title='When can you use the mortgage tax credit on your next home?',
+            sub='By the year you sell using the ¥30 million deduction, and the year you move into the next home.',
+            rows=['Sell in 2026', 'Sell in 2027', 'Sell in 2028'], year='{}',
+            sale='Sale', no='Not available', yes='Available', tbd='Undecided',
+            end='Current system covers move-ins up to December 31, 2030',
+            box='Sell by the end of 2027 to be in time for a 2030 move-in',
+            note='Other conditions also apply. Based on the rules as of December 2026.'),
+    }[lang]
+    f.header(T['title'], T['sub'])
+    lab, x0 = 170, 230
+    cw, y0, rh = (W - 60 - x0) / 6, 200, 100
+    f.rect(60, 150, W - 120, 50 + rh * 3, WHITE, LINE, r=6)
+    for j in range(6):
+        f.text(x0 + (j + .5) * cw, 183, T['year'].format(2026 + j), 18, LIGHT if j == 5 else GRAY, True, 'center')
+    for i, r in enumerate(T['rows']):
+        y = y0 + i * rh
+        f.line([(60, y), (W - 60, y)])
+        f.text(84, y + rh / 2 + 7, r, 19, NAVY, True)
+        for j in range(i, 6):
+            x = x0 + j * cw
+            k = j - i
+            cx, cy = x + cw / 2, y + rh / 2
+            bx = (x + 5, y + 14, cw - 10, rh - 28)
+            if k < 3:
+                f.rect(*bx, fill='#eeece6', r=4)
+                if k == 0:
+                    f.text(cx, cy - 5, T['sale'], 18, NAVY, True, 'center')
+                    f.text(cx, cy + 19, T['no'], 14, GRAY, False, 'center')
+                else:
+                    f.text(cx, cy + 6, T['no'], 16, GRAY, False, 'center')
+            elif j < 5:
+                f.rect(*bx, fill=BLUE, r=4)
+                f.text(cx, cy + 7, T['yes'], 19, WHITE, True, 'center')
+            else:
+                f.rect(*bx, fill=WHITE, stroke=LIGHT, r=4)
+                f.text(cx, cy + 6, T['tbd'], 16, GRAY, False, 'center')
+    xe = x0 + 5 * cw
+    f.line([(xe, 156), (xe, y0 + rh * 3 + 14)], GOLD, 3)
+    f.text(xe, y0 + rh * 3 + 38, T['end'], 16, GOLD, True, 'center' if lang == 'ja' else 'right')
+    f.text(W / 2, 594, T['box'], 22, NAVY, True, 'center')
+    f.footer(T['note'])
+    return f.save('tenkin-jitaku-uru-kasu-kuhaku')
+
+
+def urukasu_hikaku(lang):
+    """今売る場合と比べた、貸してから売る場合の手取りの差（万円）"""
+    f = Fig(lang)
+    data = [(769, 288), (409, -25), (16, -338), (-378, -652)]
+    if lang == 'ja':
+        f.header('貸してから売ると、今売る場合より手取りは増えるか', '8,000万円のマンションを月25万円で貸した場合の試算。売るときの価格ごとに比べています。')
+        lab = ['5%上がった', '変わらない', '5%下がった', '10%下がった']
+        leg = ['3年貸して、3,000万円控除の期限までに売る', '4年貸して、期限の後に売る']
+        sides = ['今売るほうが多い', '貸してから売るほうが多い']
+        fmt = lambda v: f'{v:+,}万円'.replace('-', '−')
+        note = '国内の転勤で、今売れば利益が約2,560万円の場合の仮の試算です。詳しい条件は記事の末尾にあります。'
+    else:
+        f.header('Does renting first leave you with more than selling now?', 'Example: an ¥80 million condominium rented at ¥250,000 a month, by price change at the time of sale.')
+        lab = ['Up 5%', 'No change', 'Down 5%', 'Down 10%']
+        leg = ['Rent 3 years, sell by the deduction deadline', 'Rent 4 years, sell after the deadline']
+        sides = ['Selling now leaves more', 'Renting first leaves more']
+        fmt = lambda v: ('+' if v > 0 else '−') + f'¥{abs(v) * 10000:,}'
+        note = 'Illustration for a transfer within Japan and a gain of about ¥25.6 million if sold now. Assumptions are in the article.'
+    f.rect(60, 146, 18, 18, BLUE); f.text(86, 162, leg[0], 16, NAVY)
+    lx = 86 + f.width(leg[0], 16) + 40
+    f.rect(lx - 26, 146, 18, 18, GOLD); f.text(lx, 162, leg[1], 16, NAVY)
+    zero, sc, top, rowh = 690, 0.42, 232, 92
+    f.text(zero - 16, 206, '← ' + sides[0], 16, GRAY, False, 'right')
+    f.text(zero + 16, 206, sides[1] + ' →', 16, GRAY)
+    for i, (l, vals) in enumerate(zip(lab, data)):
+        y = top + i * rowh
+        if i:
+            f.line([(60, y - 7), (W - 60, y - 7)])
+        f.text(60, y + 45, l, 20, NAVY, True)
+        for k, (v, col) in enumerate(zip(vals, (BLUE, GOLD))):
+            by, w = y + 6 + k * 36, abs(v) * sc
+            f.rect(zero if v > 0 else zero - w, by, w, 28, col)
+            f.text(zero + w + 10 if v > 0 else zero - w - 10, by + 21, fmt(v), 17, NAVY, True, 'left' if v > 0 else 'right')
+    f.line([(zero, top - 12), (zero, top + rowh * 4 - 10)], NAVY, 2)
+    f.footer(note)
+    return f.save('tenkin-jitaku-uru-kasu-hikaku')
+
+
 # ======================= musashikosugi-tower-souba =======================
 # 建物別の数値は scripts/musashikosugi_tower_prices.py が出す CSV から読む
 
@@ -725,6 +822,10 @@ if __name__ == '__main__':
         for lang in ('ja', 'en'):
             print(tenkin_kigen(lang))
             print(tenkin_flow(lang))
+    if not only or 'tenkin-jitaku-uru-kasu' in only:
+        for lang in ('ja', 'en'):
+            print(urukasu_kuhaku(lang))
+            print(urukasu_hikaku(lang))
     if not only or 'musashikosugi-tower-souba' in only:
         for lang in ('ja', 'en'):
             for draw in (kosugi_haba, kosugi_ichioku, kosugi_henka, kosugi_shokai):
