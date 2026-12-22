@@ -165,6 +165,6 @@ faq:
 - 新しい家をローンで買うか、賃貸に移るかで、使える特例が変わります。
 - 売却損の計算には、買ったときの売買契約書や諸費用の領収書が必要です。今のうちから大切に保管しておきましょう。
 
-特例を実際に使うときは、税務署か税理士に確認してください。売却と買い替えの時期や進め方は、[売りたい方](/sell/)・[買いたい方](/buy/)のページから、フォームか LINE でお気軽にご相談ください。
+特例を実際に使うときは、税務署か税理士に確認してください。売却と買い替えの時期や進め方は、[売りたい方](/sell/)・[買いたい方](/buy/)のページから、フォームでお気軽にご相談ください。
 
 > **参考**：[東京カンテイ「中古マンション価格」2026年11月24日発表](https://www.kantei.ne.jp/wp-content/uploads/c202610.pdf)、[財務省「居住用財産の買換え等の場合の譲渡損失の損益通算及び繰越控除」](https://www.mof.go.jp/tax_policy/summary/income/064.pdf)、[令和8年度税制改正要望に対する結果概要（速報）](https://www.takuken.or.jp/saisei/topics-img/2026/0108-zei-gaiyou1.pdf)、[税理士法人チェスター「令和8年度税制改正大綱（資産税関連）」](https://chester-tax.com/revision_menu/revision13.html)、[国税庁 タックスアンサー No.3261「建物の取得費の計算」](https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3261.htm)、国土交通省「令和8年度税制改正要望事項」（[居住用財産の買換え等の場合の譲渡損失](https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/request/mlit/08y_mlit_k_19.pdf)・[特定の居住用財産の譲渡損失](https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/request/mlit/08y_mlit_k_20.pdf)）。計算例は説明のための仮の数字で、税額は所得やほかの控除によって変わります。特例の適用は、税務署または税理士にご確認ください。

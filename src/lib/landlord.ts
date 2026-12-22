@@ -143,7 +143,7 @@ export function getLandlordPage(locale: Locale): LandlordContent {
       ],
       notes: ['法令と税金の説明は2026年12月時点の一般的な内容です。個別の扱いは、税務署・税理士・金融機関などにご確認ください。'],
       steps: [
-        { title: 'お問い合わせ', body: 'フォームか LINE で、物件の所在地、貸し始めたい時期、戻る予定の時期をお知らせください。' },
+        { title: 'お問い合わせ', body: 'フォームで、物件の所在地、貸し始めたい時期、戻る予定の時期をお知らせください。' },
         { title: '賃料の査定', body: '募集する賃料の目安と、費用の見積もりをお出しします。売却と比べたい方には、売却の査定もお出しします。' },
         { title: 'ご契約', body: '現地で室内を確認したうえで、媒介契約と、入居後の管理に関する覚書を結びます。' },
         { title: '募集と審査', body: '募集を始め、内見をご案内します。申し込みがあれば保証会社の審査を手配し、どなたに貸すかはオーナー様にお決めいただきます。' },
@@ -269,7 +269,7 @@ export function getLandlordPage(locale: Locale): LandlordContent {
     ],
     notes: ['The legal and tax information is general and reflects our understanding as of December 2026. Please confirm your own case with the tax office, a tax accountant or your bank. Contracts are in Japanese, and English versions are for reference.'],
     steps: [
-      { title: 'Get in touch', body: 'Use the form or LINE. Tell us where the home is, when you want to start renting it out and when you expect to return.' },
+      { title: 'Get in touch', body: 'Use the form. Tell us where the home is, when you want to start renting it out and when you expect to return.' },
       { title: 'Rent estimate', body: 'We send you an estimated rent and a breakdown of costs. If you are also considering a sale, we estimate the sale price too.' },
       { title: 'Agreement', body: 'After checking the home on site, we sign a brokerage agreement and a short memorandum on management during the lease.' },
       { title: 'Finding a tenant', body: 'We advertise the home, show it to applicants and arrange screening by a guarantor company. You decide who to rent to.' },

@@ -55,8 +55,8 @@ We prepare the Japanese documents as the binding version, provide English transl
 
 **Half the legal maximum: 1.5% of the price plus ¥30,000, plus tax.**
 
-These rates apply to new inquiries received through this website, LINE or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
+These rates apply to new inquiries received through this website or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
 
-Our main area is Kawasaki and Yokohama and the wider Tokyo area, and we also handle properties elsewhere in Japan. For the wider picture of buying from abroad, see [Buying property in Japan from abroad](/en/blog/buying-property-in-japan-from-abroad/). To get in touch, use the form or LINE.
+Our main area is Kawasaki and Yokohama and the wider Tokyo area, and we also handle properties elsewhere in Japan. For the wider picture of buying from abroad, see [Buying property in Japan from abroad](/en/blog/buying-property-in-japan-from-abroad/). To get in touch, use the form.
 
 > **Note**: This article summarises the law, case law and our own practice as of December 2026. It is general information, not legal advice. For a legal opinion on contract language or translation, please consult a lawyer. This English article is written for buyers and sellers who do not read Japanese and is not a translation of the Japanese version, which is written for Japanese sellers and buyers dealing with a foreign counterparty.

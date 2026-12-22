@@ -132,12 +132,12 @@ We also help owners with [renting out a home while they are away](/en/rent-out/)
 
 On a ¥50 million sale, that is ¥780,000 plus tax (¥858,000 including tax). The legal maximum is ¥1,560,000 plus tax (¥1,716,000 including tax), so you pay ¥858,000 less.
 
-These rates apply to new inquiries received through this website, LINE or a personal referral. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
+These rates apply to new inquiries received through this website or a personal referral. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
 
 ## What should I tell you when I get in touch?
 
 **Where the home is, when you are moving, and whether you plan to come back.**
 
-We broker sales mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama. You are welcome to contact us as soon as you hear about your move, or before you have decided whether to sell or rent out. Use the form on our [Selling page](/en/sell/) or LINE, in English or Japanese.
+We broker sales mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama. You are welcome to contact us as soon as you hear about your move, or before you have decided whether to sell or rent out. Use the form on our [Selling page](/en/sell/), in English or Japanese.
 
 > **Sources** (in Japanese): [Act on Special Measures Concerning Taxation, Article 35 (e-Gov)](https://laws.e-gov.go.jp/law/332AC0000000026); National Tax Agency [No. 3302, special rule for selling your own home](https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3302.htm), [No. 2879, buying land or buildings from a non-resident](https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2879.htm) and [No. 1926, real estate income while working abroad](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1926.htm). This article is general information as of December 2026. Whether a rule applies and how much tax you pay depend on your circumstances, so please confirm with the tax office or a licensed tax accountant. The [Japanese version](/blog/tenkin-kaigai-funin-baikyaku/) is the original.

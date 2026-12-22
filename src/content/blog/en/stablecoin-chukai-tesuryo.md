@@ -37,9 +37,9 @@ Only the brokerage fee you pay us can be paid in stablecoins. This article expla
 
 A stablecoin is a digital currency issued to hold a one-to-one value with a currency such as the US dollar or the Japanese yen. It is not designed to swing in price like bitcoin, but it is sent over a blockchain in the same way as crypto assets.
 
-For new inquiries through this site, LINE or a referral, our brokerage fee is half the legal maximum (for rentals, half a month's rent plus tax; for sales, 1.5% of the sale price plus ¥30,000, excluding tax). Paying in stablecoins does not change the fee.
+For new inquiries through this site or a referral, our brokerage fee is half the legal maximum (for rentals, half a month's rent plus tax; for sales, 1.5% of the sale price plus ¥30,000, excluding tax). Paying in stablecoins does not change the fee.
 
-These rates apply to new inquiries received through this website, LINE or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies.
+These rates apply to new inquiries received through this website or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies.
 
 ## Can you pay the purchase price or rent in stablecoins too?
 
@@ -148,7 +148,7 @@ USDT is a widely used stablecoin, but registered providers in Japan hardly handl
 
 ## What should you tell us when you get in touch?
 
-**Send your first inquiry through the form or LINE as usual.** Just add that you would like to pay the brokerage fee in stablecoins.
+**Send your first inquiry through the form as usual.** Just add that you would like to pay the brokerage fee in stablecoins.
 
 Details such as the coin, chain and timing of payment are agreed at the viewing or application stage. What we agree (payment method, conversion rate and treatment of network fees) is written into the brokerage agreement as special terms. For how each service works and what it costs, see [Renting](/en/rent/), [Buying](/en/buy/) and [Selling](/en/sell/). How the process works without visiting an office is explained in [How do you rent or buy in Japan without visiting an agency office?](/en/blog/raiten-fuyo-keiyaku-nagare/)
 

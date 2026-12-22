@@ -73,6 +73,6 @@ Notary and consulate appointments can take time to get. Working back from the cl
 - Buying from abroad: [Buying property in Japan from abroad](/en/blog/buying-property-in-japan-from-abroad/)
 - Selling from abroad: [Selling property in Japan while living abroad](/en/blog/selling-property-in-japan-from-abroad/)
 
-To get in touch, use the form or LINE and tell us where you live and where the property is.
+To get in touch, use the form and tell us where you live and where the property is.
 
 > **Note**: This article summarises Ministry of Justice materials and our own practice as of December 2026. It is general information, not legal advice. Required documents depend on the transaction and the registry office; please confirm with a judicial scrivener. This English article is written for foreign nationals living outside Japan and is not a translation of the Japanese version, which is written for Japanese nationals living abroad.

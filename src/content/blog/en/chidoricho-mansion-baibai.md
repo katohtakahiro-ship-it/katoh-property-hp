@@ -13,7 +13,7 @@ faq:
   - q: How much have condominium prices in Chidori risen since 2021?
     a: The median price per square meter rose about 24%, from ¥700,000 in 2021 to ¥871,000 in 2025. Over the same period, Ota City as a whole rose about 19%, from ¥673,000 to ¥800,000. Chidori has only 13 to 20 transactions a year, and the median moves with the age and size of the units that happen to sell, so please treat these as rough guides.
   - q: What is the brokerage fee for buying or selling a condominium in Chidoricho?
-    a: For new inquiries through our website, LINE or a personal referral, the fee is 1.5% of the price plus ¥30,000 (plus tax). For a ¥50 million property, that is ¥858,000 including tax, half of the legal maximum of ¥1,716,000 including tax. Properties we list ourselves on behalf of a seller, and properties priced at ¥8 million or less, are not eligible.
+    a: For new inquiries through our website or a personal referral, the fee is 1.5% of the price plus ¥30,000 (plus tax). For a ¥50 million property, that is ¥858,000 including tax, half of the legal maximum of ¥1,716,000 including tax. Properties we list ourselves on behalf of a seller, and properties priced at ¥8 million or less, are not eligible.
   - q: Can a Kawasaki real estate company handle a sale or purchase in Ota City?
     a: Yes. A licensed real estate broker in Japan can handle properties anywhere in the country, whichever prefecture issued its license. We hold a Kanagawa Governor's license and broker sales mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama, and we receive many inquiries from Ota City, just across the Tama River.
 ---
@@ -109,7 +109,7 @@ Source: Ministry of Land, Infrastructure, Transport and Tourism, Real Estate Inf
 
 ## What is the brokerage fee for buying or selling a condominium in Chidoricho?
 
-**For new inquiries through our website, LINE or a personal referral, the fee is 1.5% of the price plus ¥30,000 (plus tax), half of the legal maximum.**
+**For new inquiries through our website or a personal referral, the fee is 1.5% of the price plus ¥30,000 (plus tax), half of the legal maximum.**
 
 | Price | Legal maximum (3% + ¥60,000 + tax) | Our fee (1.5% + ¥30,000 + tax) | Difference |
 | --- | --- | --- | --- |
@@ -119,7 +119,7 @@ Source: Ministry of Land, Infrastructure, Transport and Tourism, Real Estate Inf
 
 All amounts include 10% consumption tax.
 
-These rates apply to new inquiries received through this website, LINE or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
+These rates apply to new inquiries received through this website or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
 
 The fee is the same whether you are selling or buying. How the legal maximum is calculated is explained in detail in our article on [how to keep brokerage fees down](/en/blog/chukai-tesuryo-yasuku-osaeru/).
 
@@ -127,6 +127,6 @@ The fee is the same whether you are selling or buying. How the legal maximum is 
 
 **Yes. A licensed real estate broker in Japan can handle properties anywhere in the country, whichever prefecture issued its license.** We hold a Kanagawa Governor's license and broker sales mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama. We receive many inquiries from Ota City, just across the Tama River.
 
-To get in touch, simply send us, through the form or LINE, whether you want to sell or buy, where the property is (district or building name), and your timing. If you are selling, we will propose a price while showing you the supporting data, based on closed prices in the same building and nearby. If you are buying, send us the URL of a property you found on a portal site and we will check whether we can handle it. For how the process works, see our pages for [sellers](/en/sell/) and [buyers](/en/buy/).
+To get in touch, simply send us, through the form, whether you want to sell or buy, where the property is (district or building name), and your timing. If you are selling, we will propose a price while showing you the supporting data, based on closed prices in the same building and nearby. If you are buying, send us the URL of a property you found on a portal site and we will check whether we can handle it. For how the process works, see our pages for [sellers](/en/sell/) and [buyers](/en/buy/).
 
 > **Notes**: Closed prices are our own tabulation of the closed-price data in the Ministry of Land, Infrastructure, Transport and Tourism's Real Estate Information Library (Q1 2021 to Q1 2026) and do not indicate the price of any individual property. Building names are our inference from completion dates and districts. Yen amounts are converted from the 万円 figures in the Japanese version (87.1万円 = ¥871,000). The legal maximum brokerage fee is based on the Real Estate Brokerage Act and a ministry notice. This English article is a translation for reference; the Japanese version is the original.

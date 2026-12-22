@@ -15,7 +15,7 @@ faq:
   - q: What are the brokerage fees?
     a: Rentals are half a month's rent (0.5 months plus tax). Sales are half the legal maximum, which is 3% of the sale price plus ¥60,000 plus tax, so 1.5% plus ¥30,000 plus tax. A fee is charged only when a contract is concluded. Nothing is charged for consultations or estimates.
   - q: Do I need to visit an office? How do I get in touch?
-    a: No office visit is needed. The office is home-based, so we do not take walk-ins. Contact us through the form on this site or via LINE. Consultations and contract paperwork are handled online, and viewings take place on site with us.
+    a: No office visit is needed. The office is home-based, so we do not take walk-ins. Contact us through the form on this site. Consultations and contract paperwork are handled online, and viewings take place on site with us.
   - q: Do you work in English?
     a: Yes, in English or Japanese. In Japan the Japanese contract and the Japanese explanation of important matters are the legally binding documents. We provide English translations for reference and explain every document in English.
 ---
@@ -49,7 +49,7 @@ I was born in Yokohama and now live in Kawasaki. My grandparents' home was also 
 
 **In short: we have no shopfront. The office is home-based and consultations and paperwork run online, which keeps fixed costs and advertising costs low.**
 
-A typical agency pays for a shop near the station, shop staff and listings on portal sites, and recovers those costs through brokerage fees. We have none of them. Consultations come in by form and LINE, interviews and contracts are handled online, and viewings are arranged on site. That structure is what makes a half-price fee workable.
+A typical agency pays for a shop near the station, shop staff and listings on portal sites, and recovers those costs through brokerage fees. We have none of them. Consultations come in through the form, interviews and contracts are handled online, and viewings are arranged on site. That structure is what makes a half-price fee workable.
 
 The numbers are the same everywhere on this site.
 
@@ -73,9 +73,9 @@ For the tower condominiums of Kawasaki and Yokohama, this blog will publish a qu
 
 ## How does the process work?
 
-**In short: contact us by form or LINE, then an interview, property proposals, viewings on site, and the contract. No office visit needed.**
+**In short: contact us by form, then an interview, property proposals, viewings on site, and the contract. No office visit needed.**
 
-1. **Contact**: send a message through the form on this site or via LINE
+1. **Contact**: send a message through the form on this site
 2. **Interview**: area, budget, timing and conditions, discussed online
 3. **Proposals**: we shortlist several properties that match
 4. **Viewings**: we meet you on site and visit the properties together
@@ -95,4 +95,4 @@ Every heading is a question, and the answer comes first, so you reach what you n
 - How to think about renting, buying and selling a home in the greater Tokyo area, including Tokyo, Chiba and Saitama
 - Renting and buying in Japan as a non-Japanese resident: the process step by step
 
-If you are looking for a place or thinking about selling, get in touch through the form or LINE.
+If you are looking for a place or thinking about selling, get in touch through the form.

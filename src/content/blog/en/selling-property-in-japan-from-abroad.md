@@ -18,7 +18,7 @@ faq:
   - q: Do I need to update my address in the property register before selling?
     a: If the address in the register differs from your current address, the register must be updated before or at the time of the sale. Since April 2026, updating the registered address is mandatory, and an owner who moves abroad also registers a contact person in Japan.
   - q: How much is your brokerage fee for a sale?
-    a: Half the legal maximum, 1.5% of the price plus ¥30,000, plus tax, for new inquiries through this website, LINE or a referral. Properties priced at ¥8 million or less are not eligible.
+    a: Half the legal maximum, 1.5% of the price plus ¥30,000, plus tax, for new inquiries through this website or a referral. Properties priced at ¥8 million or less are not eligible.
 ---
 
 You bought a flat in Tokyo while working here and have since moved home. You kept a holiday house that you no longer visit. Or you inherited a share of a property from a Japanese spouse or parent. Whatever the reason, you can sell property in Japan without moving back.
@@ -82,7 +82,7 @@ Arranging certificates abroad can take time, so it is worth starting as soon as 
 
 **Half the legal maximum: 1.5% of the price plus ¥30,000, plus tax.**
 
-These rates apply to new inquiries received through this website, LINE or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
+These rates apply to new inquiries received through this website or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
 
 ## Which areas do you cover?
 
@@ -90,6 +90,6 @@ These rates apply to new inquiries received through this website, LINE or a pers
 
 For a property far from our office, travel and other costs of checking the property on site may be charged at cost, only if you request the visit and agree in advance. We always quote these before we go.
 
-Until the sale, we can also act as your [tax agent](/en/blog/nozei-kanrinin/) and, for a condominium, your [domestic administrator](/en/blog/kokunai-kanrinin/), as separate services. To get in touch, use the form or LINE and tell us where you live and where the property is. See also [Selling](/en/sell/).
+Until the sale, we can also act as your [tax agent](/en/blog/nozei-kanrinin/) and, for a condominium, your [domestic administrator](/en/blog/kokunai-kanrinin/), as separate services. To get in touch, use the form and tell us where you live and where the property is. See also [Selling](/en/sell/).
 
 > **Note**: This article summarises general rules and our own practice as of December 2026. It is general information, not legal or tax advice. Withholding, the tax on your gain and the documents needed for registration depend on your circumstances; please confirm with a licensed tax accountant and a judicial scrivener. This English article is written for owners living outside Japan and is not a translation of the Japanese version, which is written for Japanese nationals living abroad.

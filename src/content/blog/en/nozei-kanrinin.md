@@ -108,6 +108,6 @@ We do not prepare or file tax returns, calculate tax, give tax advice or pay tax
 
 If you are still looking for a home, we also broker purchases mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama, in English or Japanese, as a separate engagement. See [Buying](/en/buy/).
 
-Details of the service are on our [tax agent page](/en/tax-agent/). To get in touch, use the form or LINE and tell us where you live and where the property is (or will be).
+Details of the service are on our [tax agent page](/en/tax-agent/). To get in touch, use the form and tell us where you live and where the property is (or will be).
 
 > **Note**: This article summarises general rules and our own practice as of November 2026. Whether a filing is needed, the forms used and the amount of tax depend on your circumstances and on the office concerned; please confirm with the tax office, the local government or a licensed tax accountant. This English article is written for owners who live outside Japan and is not a translation of the Japanese version, which is written for Japanese owners moving abroad.

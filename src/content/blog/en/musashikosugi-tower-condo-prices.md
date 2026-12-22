@@ -124,19 +124,19 @@ For a list of towers across Kawasaki, see [Which ward of Kawasaki has the most t
 
 ![How individual introductions work: 1 send us the towers, size and budget you have in mind, 2 we search for matching units, 3 we introduce them, including units not cleared for advertising, 4 viewing on site.](/images/blog/musashikosugi-tower-souba-shokai-en.png)
 
-Some units are shared among real estate companies but are not cleared for advertising. We cannot show them on this site, but we can introduce them to clients who have asked us to help them buy. Send us your requirements through the [inquiry form for buyers](/en/buy/#contact) or on [LINE](https://lin.ee/uRSd3Se). Our [guide to buying a resale condominium](/en/buy/resale-condo/) covers how to choose a unit and what it costs.
+Some units are shared among real estate companies but are not cleared for advertising. We cannot show them on this site, but we can introduce them to clients who have asked us to help them buy. Send us your requirements through the [inquiry form for buyers](/en/buy/#contact). Our [guide to buying a resale condominium](/en/buy/resale-condo/) covers how to choose a unit and what it costs.
 
 ## How do I find out what my own unit would sell for?
 
 **A building's average is only a guide. Prices vary widely within the same building depending on floor, orientation, view and layout.**
 
-For a quick estimate, use our [instant valuation](/en/sell/valuation/), where you only need to choose the building name. For a price for your own unit, we prepare a valuation that takes the floor and orientation into account. Contact us through the [inquiry form for sellers](/en/sell/#contact) or on LINE.
+For a quick estimate, use our [instant valuation](/en/sell/valuation/), where you only need to choose the building name. For a price for your own unit, we prepare a valuation that takes the floor and orientation into account. Contact us through the [inquiry form for sellers](/en/sell/#contact).
 
 ## How much is the brokerage fee?
 
 **For both buying and selling, our fee is half the legal maximum: 1.5% of the sale price plus ¥30,000, plus tax.** For a ¥120 million sale, that is ¥1,830,000 (¥2,013,000 including tax).
 
-These rates apply to new inquiries received through this website, LINE or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
+These rates apply to new inquiries received through this website or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
 
 ## Data and method
 

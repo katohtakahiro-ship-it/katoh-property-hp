@@ -37,9 +37,9 @@ For payments from overseas, we offer three options: a yen transfer to our Japane
 
 ![Comparison of three ways to pay the brokerage fee from overseas. Yen transfer: send Japanese yen to our Japanese bank account, converting on your side. Wise (foreign currency): send USD, EUR, GBP or others to our Wise account, converted at Mizuho Bank's TTM on the invoice date. Stablecoins: send USDC (Solana, Ethereum, Arbitrum) or JPYC (Ethereum) to our wallet; USDC is also converted at the TTM on the invoice date. Transfer fees are paid by the customer in every case.](/images/blog/kaigai-kara-shiharai-wise-en.png)
 
-For new inquiries through this site, LINE or a referral, our brokerage fee is half the legal maximum (for rentals, half a month's rent plus tax; for sales, 1.5% of the sale price plus ¥30,000, excluding tax). The payment method does not change the fee.
+For new inquiries through this site or a referral, our brokerage fee is half the legal maximum (for rentals, half a month's rent plus tax; for sales, 1.5% of the sale price plus ¥30,000, excluding tax). The payment method does not change the fee.
 
-These rates apply to new inquiries received through this website, LINE or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
+These rates apply to new inquiries received through this website or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
 
 ## How do you pay with Wise in a foreign currency?
 
@@ -123,7 +123,7 @@ The rental brokerage fee can also be paid by credit card (charged in yen). Sales
 
 ## What should you tell us when you get in touch?
 
-**Send your first inquiry through the form or LINE.** It is enough to mention that you live outside Japan and which payment method you would like to use (yen, foreign currency or USDC).
+**Send your first inquiry through the form.** It is enough to mention that you live outside Japan and which payment method you would like to use (yen, foreign currency or USDC).
 
 Details such as the currency and timing of payment are agreed at the viewing or application stage. What we agree (payment method, conversion rate and treatment of transfer fees) is written into the brokerage agreement as special terms. How the process works without visiting an office is explained in [How do you rent or buy in Japan without visiting an agency office?](/en/blog/raiten-fuyo-keiyaku-nagare/), and for how each service works and what it costs, see [Renting](/en/rent/), [Buying](/en/buy/) and [Selling](/en/sell/).
 

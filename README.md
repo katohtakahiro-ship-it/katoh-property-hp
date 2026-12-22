@@ -176,5 +176,5 @@ npx wrangler pages dev dist --port 8788
 
 - エリアページ（/area/musashikosugi/ など）、会社概要ページ（/company/）
 - Search Console のサイトマップ送信・GA4 のキーイベント設定（generate_lead を「キーイベント」にする）
-- トップページに LINE ボタンを出す場合は `src/config/site.ts` の `lineUrl` に https://lin.ee/uRSd3Se を設定
+- サイト上の LINE ボタンは 2026-12-22 に外した（`src/config/site.ts` の `lineUrl` が空だと非表示。戻す場合は https://lin.ee/uRSd3Se を設定し、最初の問い合わせの案内文と半額の条件の文言も合わせて見直す）
 - タワーマンション成約価格ウォッチ用のスクリプト（`/scripts/`、`/data/`）

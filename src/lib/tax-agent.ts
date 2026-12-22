@@ -103,7 +103,7 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
         },
       ],
       steps: [
-        { title: 'お問い合わせ', body: 'フォームか LINE で、お住まいの国、物件の所在地、届いている税金をお知らせください。' },
+        { title: 'お問い合わせ', body: 'フォームで、お住まいの国、物件の所在地、届いている税金をお知らせください。' },
         { title: '本人確認', body: 'パスポートなどの身分証の写しをお送りいただき、ご本人を確認します。どの税金の届出が必要かは、メールか LINE で一緒に整理します。' },
         { title: 'ご契約とお支払い', body: '委任契約を結び、1年分の料金（US$200）をお支払いいただきます。' },
         { title: '届出', body: '届出書をご用意し、ご署名をいただいた後、当社が税務署・市区町村・都道府県に提出します。' },
@@ -200,7 +200,7 @@ export function getTaxAgentPage(locale: Locale): TaxAgentContent {
       },
     ],
     steps: [
-      { title: 'Get in touch', body: 'Use the form or LINE. Tell us where you live, where the property is, and which tax notices you have received or expect.' },
+      { title: 'Get in touch', body: 'Use the form. Tell us where you live, where the property is, and which tax notices you have received or expect.' },
       { title: 'ID check', body: 'You send us a copy of your passport, and we work out by email or LINE which offices need to be notified.' },
       { title: 'Agreement and payment', body: 'We sign an engagement agreement and you pay the annual fee of US$200.' },
       { title: 'Filing the appointment', body: 'We prepare the forms, you sign them, and we file them with the tax office, the city or ward, and the prefecture.' },

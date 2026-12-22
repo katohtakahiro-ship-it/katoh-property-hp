@@ -83,7 +83,7 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
           },
         ],
         steps: [
-          { title: 'お問い合わせ', body: '希望エリア・家賃・間取り・入居時期を、下のフォームか LINE でお送りください。' },
+          { title: 'お問い合わせ', body: '希望エリア・家賃・間取り・入居時期を、下のフォームでお送りください。' },
           { title: '物件のご提案', body: '条件に合う物件を複数ご紹介します。気になる物件の持ち込みも歓迎です。' },
           { title: '内見', body: '現地でお待ち合わせし、実際にお部屋をご確認いただきます。' },
           { title: '申込・審査', body: '入居申込と保証会社の審査を進めます。必要書類はその時点でご案内します。' },
@@ -174,7 +174,7 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
           },
         ],
         steps: [
-          { title: 'お問い合わせ', body: '希望エリア・物件種別・予算・時期を、下のフォームか LINE でお送りください。' },
+          { title: 'お問い合わせ', body: '希望エリア・物件種別・予算・時期を、下のフォームでお送りください。' },
           { title: '資金計画とご提案', body: 'ご予算に合わせて物件をご提案します。住宅ローンの事前審査のタイミングもご案内します。' },
           { title: '内見', body: '現地でお待ち合わせし、物件と周辺環境をご確認いただきます。' },
           { title: '購入申込・契約', body: '価格や条件の交渉、重要事項説明、売買契約を進めます。' },
@@ -233,7 +233,7 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
           },
         ],
         steps: [
-          { title: 'お問い合わせ', body: '物件の所在地・種別・売却の時期感を、下のフォームか LINE でお送りください。' },
+          { title: 'お問い合わせ', body: '物件の所在地・種別・売却の時期感を、下のフォームでお送りください。' },
           { title: '査定', body: '公的な成約価格データと周辺事例をもとに、価格の目安をご説明します。' },
           { title: '媒介契約・売り出し', body: '契約の種類をご説明のうえ、レインズとポータルサイトに掲載します。' },
           { title: '内見対応・交渉', body: '内見に立ち会い、購入希望者との条件交渉を行います。' },
@@ -289,7 +289,7 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
         },
       ],
       steps: [
-        { title: 'Contact us', body: 'Send your preferred area, rent, layout and move-in date via the form below or LINE.' },
+        { title: 'Contact us', body: 'Send your preferred area, rent, layout and move-in date via the form below.' },
         { title: 'Proposals', body: 'We shortlist matching apartments. Listings you found yourself are welcome.' },
         { title: 'Viewings', body: 'We meet you on site and view the apartments together.' },
         { title: 'Application and screening', body: 'We handle the application and the guarantor company screening, and tell you which documents are needed.' },
@@ -381,7 +381,7 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
         },
       ],
       steps: [
-        { title: 'Contact us', body: 'Send your preferred area, property type, budget and timing via the form below or LINE.' },
+        { title: 'Contact us', body: 'Send your preferred area, property type, budget and timing via the form below.' },
         { title: 'Financing and proposals', body: 'We propose properties within your budget and guide you on mortgage pre-approval.' },
         { title: 'Viewings', body: 'We meet you on site and check the property and the neighborhood together.' },
         { title: 'Offer and contract', body: 'We negotiate price and conditions, then handle the explanation of important matters and the sales contract.' },
@@ -440,7 +440,7 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
         },
       ],
       steps: [
-        { title: 'Contact us', body: 'Send the location, property type and your timing via the form below or LINE.' },
+        { title: 'Contact us', body: 'Send the location, property type and your timing via the form below.' },
         { title: 'Valuation', body: 'We explain a price range based on public transaction data and nearby listings.' },
         { title: 'Listing agreement and marketing', body: 'We explain the agreement types, then list on REINS and portal sites.' },
         { title: 'Viewings and negotiation', body: 'We attend viewings and negotiate with prospective buyers.' },

@@ -11,7 +11,7 @@ faq:
   - q: What do you do once I send the listing link?
     a: We check with REINS and the listing agency whether the property is still on the market and whether we can introduce a buyer, and let you know. If we can, we act as your agent through the viewing, price and terms negotiation, contract and closing.
   - q: How much is the difference in the brokerage fee?
-    a: On a ¥70 million second-hand condominium, our fee is ¥1,188,000 including tax against the legal maximum of ¥2,376,000, a difference of ¥1,188,000. On ¥50 million it is ¥858,000 against ¥1,716,000. These rates apply to new inquiries through this website, LINE or a personal referral; properties we list ourselves for a seller and properties priced at ¥8 million or less are not eligible.
+    a: On a ¥70 million second-hand condominium, our fee is ¥1,188,000 including tax against the legal maximum of ¥2,376,000, a difference of ¥1,188,000. On ¥50 million it is ¥858,000 against ¥1,716,000. These rates apply to new inquiries through this website or a personal referral; properties we list ourselves for a seller and properties priced at ¥8 million or less are not eligible.
   - q: I have already contacted the listing agency. Can I still ask you?
     a: If you have only made an inquiry, usually yes. But as a rule we cannot take over a property you have already viewed through that agency or made an offer on, because it can lead to disputes. When you find a property you like, send us the link before contacting the listing agency.
   - q: Does the same work for rentals?
@@ -24,7 +24,7 @@ faq:
 
 Japanese property portals such as SUUMO, LIFULL HOME'S and at home show an agency to contact for each listing, so it is easy to assume you have to go through that agency. In fact, most second-hand condominiums and houses can be bought on the same terms through another agency.
 
-![Buying a property you found on SUUMO, step by step. 1 Send the link by form or LINE. 2 We check its REINS status and whether we can introduce you. 3 Viewing: we arrange a time and meet you on site. 4 Offer: we negotiate price and terms for you. 5 Contract: from the explanation of important matters through to closing. On a ¥70 million second-hand condominium the brokerage fee is ¥1,188,000 with us against the legal maximum of ¥2,376,000 (both including tax), a difference of ¥1,188,000. Send us the link before you contact the listing agency. As a rule, we cannot take over after a viewing or an offer.](/images/blog/portal-bukken-url-chukai-en.png)
+![Buying a property you found on SUUMO, step by step. 1 Send the link by form. 2 We check its REINS status and whether we can introduce you. 3 Viewing: we arrange a time and meet you on site. 4 Offer: we negotiate price and terms for you. 5 Contract: from the explanation of important matters through to closing. On a ¥70 million second-hand condominium the brokerage fee is ¥1,188,000 with us against the legal maximum of ¥2,376,000 (both including tax), a difference of ¥1,188,000. Send us the link before you contact the listing agency. As a rule, we cannot take over after a viewing or an offer.](/images/blog/portal-bukken-url-chukai-en.png)
 
 ## Why can another agency submit an offer?
 
@@ -47,13 +47,13 @@ Any licensed agency can submit an offer as the buyer’s agent on a property reg
 
 We do not add loan-processing or similar fees. The fee is charged only when a sale contract is concluded.
 
-These rates apply to new inquiries received through this website, LINE or a personal referral. For properties we list ourselves on behalf of a seller (including on portal sites), the fee stated in that listing and in the brokerage agreement applies (within the legal maximum). Properties priced at ¥8 million or less (excluding tax) are not eligible either (a government notice provides a special rule for this price band, so we explain the fee before the brokerage agreement).
+These rates apply to new inquiries received through this website or a personal referral. For properties we list ourselves on behalf of a seller (including on portal sites), the fee stated in that listing and in the brokerage agreement applies (within the legal maximum). Properties priced at ¥8 million or less (excluding tax) are not eligible either (a government notice provides a special rule for this price band, so we explain the fee before the brokerage agreement).
 
 ## What happens after I send the link?
 
 **We check the property and tell you whether we can handle it, then move on to the viewing, offer and contract.**
 
-1. **Send the link**: Paste the listing URL into the “Link to a property you are interested in” field of the inquiry form, or send it on LINE. Several links are fine.
+1. **Send the link**: Paste the listing URL into the “Link to a property you are interested in” field of the inquiry form. Several links are fine.
 2. **We check**: We check the REINS registration and ask the listing agency whether the property is still available and whether we can introduce a buyer. We also give you the management and repair-reserve fees and a comparison with past sale prices.
 3. **Viewing**: We arrange a time with the listing agency and meet you on site.
 4. **Offer and negotiation**: We negotiate the price, handover date and other terms on your side.
@@ -87,6 +87,6 @@ Some rental properties, such as those a management company only lets itself, can
 
 We are a licensed real estate broker (Kanagawa Prefecture Governor (2) No. 30531) with an office in Kawasaki, handling sales and rentals mainly in Kawasaki and Yokohama, across Tokyo, Kanagawa, Chiba and Saitama. The office is home-based, so no office visit is needed: consultations and contract paperwork are handled via form, LINE and online meetings, and we meet you on site for viewings. We work in English or Japanese.
 
-Send us the listing link through the inquiry form on [Buying](/en/buy/#contact) or [Renting](/en/rent/#contact), or on LINE. If you are thinking of selling, try our [instant condo valuation for Kawasaki](/en/sell/valuation/).
+Send us the listing link through the inquiry form on [Buying](/en/buy/#contact) or [Renting](/en/rent/#contact). If you are thinking of selling, try our [instant condo valuation for Kawasaki](/en/sell/valuation/).
 
 > **Note**: The REINS registration duty and status recording are based on the Real Estate Brokerage Act and related ordinances and guidelines. The amounts in this article are illustrative; actual amounts depend on the property and the terms of the contract. The application of the law includes points that need to be confirmed, so please check before signing. This English article is a translation for reference; the Japanese version is the original.

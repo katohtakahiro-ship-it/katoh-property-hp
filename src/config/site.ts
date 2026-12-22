@@ -33,12 +33,12 @@ export const SITE = {
     saleNote: '法定上限は成約価格の3%＋6万円（税別）',
     rent: '家賃の半額（0.5ヶ月分＋税）',
     /** 半額の適用条件（短文）。「半額」の表示のすぐ近くに置く（景表法の打消し表示の考え方。要確認） */
-    condition: '※当社サイト・LINE・ご紹介から新規にご相談いただいた場合の料金です。当社が売主様・貸主様からお預かりして広告掲載している物件のご購入・ご入居は、各広告に表示する条件となります。売買価格800万円以下の物件は対象外です（国土交通省告示の特例の対象となるため、媒介契約の前に報酬額をご説明します）。',
+    condition: '※当社サイト・ご紹介から新規にご相談いただいた場合の料金です。当社が売主様・貸主様からお預かりして広告掲載している物件のご購入・ご入居は、各広告に表示する条件となります。売買価格800万円以下の物件は対象外です（国土交通省告示の特例の対象となるため、媒介契約の前に報酬額をご説明します）。',
     /** 賃貸だけの適用条件（短文）。売買の条件（800万円以下）を含まない。JSON-LD の賃貸 Offer で使う */
-    conditionRent: '※当社サイト・LINE・ご紹介から新規にご相談いただいた場合の料金です。当社が貸主様からお預かりして広告掲載している物件へのご入居は、各広告に表示する条件となります。',
+    conditionRent: '※当社サイト・ご紹介から新規にご相談いただいた場合の料金です。当社が貸主様からお預かりして広告掲載している物件へのご入居は、各広告に表示する条件となります。',
     /** 半額の適用条件（詳細） */
     conditionDetail: [
-      '対象：当社サイトのフォーム・LINE、または当社のお客様・知人からのご紹介を通じて新規にご相談いただいた、お部屋探し（借主側の仲介）、住まいの購入、住まいの売却のご依頼',
+      '対象：当社サイトのフォーム、または当社のお客様・知人からのご紹介を通じて新規にご相談いただいた、お部屋探し（借主側の仲介）、住まいの購入、住まいの売却のご依頼',
       '対象外：当社が売主様・貸主様からお預かりし、ポータルサイト等に広告掲載している物件へのお問い合わせ（当社サイト経由の場合を含む）。この場合の仲介手数料は、各広告および媒介契約書に表示する額（法定上限の範囲内）となります',
       '対象外：売買価格800万円以下（税抜）の物件の購入・売却。この価格帯は国土交通省告示の特例（報酬の上限30万円＋税）の対象となるため、媒介契約の前に報酬額をご説明し、合意のうえで決めます',
       '適用の有無は最初のお問い合わせの時点で決まり、媒介契約書（賃貸は重要事項説明）に適用する報酬額を明記します',
@@ -46,9 +46,9 @@ export const SITE = {
     /** 賃貸で「半額」が仲介手数料だけだと分かるようにする FAQ（トップ・/rent/ で使う） */
     /** 目的別の「半額になる条件は？」FAQ の答え。conditionDetail から各目的に関係する部分だけをまとめたもの（/rent/ /buy/ /sell/ と物件種別ページで使う） */
     conditionFaq: {
-      buy: 'はい。当社サイトのフォーム・LINE、またはご紹介から新規にご相談いただいた購入が対象です。次の2つは対象外です。①当社が売主様からお預かりして広告掲載している物件（当社サイトからのお問い合わせを含む）は、各広告と媒介契約書に表示する額（法定上限の範囲内）になります。②売買価格800万円以下（税抜）の物件は、国土交通省告示の特例（報酬の上限30万円＋税）の対象となるため、媒介契約の前に報酬額をご説明し、合意のうえで決めます。適用の有無は最初のお問い合わせの時点で決まり、媒介契約書に明記します。',
-      sell: 'はい。当社サイトのフォーム・LINE、またはご紹介から新規にご相談いただいた売却が対象です。売買価格800万円以下（税抜）の物件は対象外で、国土交通省告示の特例（報酬の上限30万円＋税）の対象となるため、媒介契約の前に報酬額をご説明し、合意のうえで決めます。適用の有無は最初のお問い合わせの時点で決まり、媒介契約書に明記します。',
-      rent: 'はい。当社サイトのフォーム・LINE、またはご紹介から新規にご相談いただいたお部屋探しが対象です。当社が貸主様からお預かりして広告掲載している物件（当社サイトからのお問い合わせを含む）は対象外で、各広告と媒介契約書に表示する額（法定上限の範囲内）になります。適用の有無は最初のお問い合わせの時点で決まり、重要事項説明に明記します。',
+      buy: 'はい。当社サイトのフォーム、またはご紹介から新規にご相談いただいた購入が対象です。次の2つは対象外です。①当社が売主様からお預かりして広告掲載している物件（当社サイトからのお問い合わせを含む）は、各広告と媒介契約書に表示する額（法定上限の範囲内）になります。②売買価格800万円以下（税抜）の物件は、国土交通省告示の特例（報酬の上限30万円＋税）の対象となるため、媒介契約の前に報酬額をご説明し、合意のうえで決めます。適用の有無は最初のお問い合わせの時点で決まり、媒介契約書に明記します。',
+      sell: 'はい。当社サイトのフォーム、またはご紹介から新規にご相談いただいた売却が対象です。売買価格800万円以下（税抜）の物件は対象外で、国土交通省告示の特例（報酬の上限30万円＋税）の対象となるため、媒介契約の前に報酬額をご説明し、合意のうえで決めます。適用の有無は最初のお問い合わせの時点で決まり、媒介契約書に明記します。',
+      rent: 'はい。当社サイトのフォーム、またはご紹介から新規にご相談いただいたお部屋探しが対象です。当社が貸主様からお預かりして広告掲載している物件（当社サイトからのお問い合わせを含む）は対象外で、各広告と媒介契約書に表示する額（法定上限の範囲内）になります。適用の有無は最初のお問い合わせの時点で決まり、重要事項説明に明記します。',
     },
     rentOtherCostsFaq: {
       q: '更新料や礼金も半額になりますか？',
@@ -57,7 +57,7 @@ export const SITE = {
   },
   /** 電話番号はサイトに掲載しない（CLAUDE.md 作業ルール）。以下は未設定なら非表示 */
   /** LINE 公式アカウントの URL */
-  lineUrl: 'https://lin.ee/uRSd3Se' as string,
+  lineUrl: '' as string,
   /** Google ビジネスプロフィール（住所非表示のサービス提供地域型）。JSON-LD の sameAs / hasMap に使う */
   googleBusinessProfileUrl: 'https://maps.google.com/?cid=17616079581879737384',
   /** ロゴ画像（JSON-LD の logo / image。brand/mark-navy-1024.png の複製） */
@@ -128,18 +128,18 @@ export const SITE_EN: SiteConfig = {
     sale: 'half the legal maximum (1.5% of the sale price + ¥30,000, plus tax)',
     saleNote: 'the legal maximum is 3% of the sale price + ¥60,000, plus tax',
     rent: 'half a month’s rent (0.5 months + tax)',
-    condition: 'These rates apply to new inquiries received through this website, LINE or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).',
-    conditionRent: 'This rate applies to new inquiries received through this website, LINE or a personal referral. For properties we list ourselves on behalf of a landlord (including on portal sites), the fee stated in that listing applies.',
+    condition: 'These rates apply to new inquiries received through this website or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).',
+    conditionRent: 'This rate applies to new inquiries received through this website or a personal referral. For properties we list ourselves on behalf of a landlord (including on portal sites), the fee stated in that listing applies.',
     conditionDetail: [
-      'Eligible: new rental searches, home purchases and home sales requested through the form on this site, LINE, or a referral from one of our clients or acquaintances',
+      'Eligible: new rental searches, home purchases and home sales requested through the form on this site or a referral from one of our clients or acquaintances',
       'Not eligible: inquiries about properties we list on behalf of a seller or landlord on portal sites or elsewhere, even if you contact us through this site. For those, the fee stated in the listing and in the brokerage agreement applies (within the legal maximum)',
       'Not eligible: buying or selling a property priced at ¥8 million or less (before tax). A Ministry of Land, Infrastructure, Transport and Tourism notice allows a fee of up to ¥300,000 plus tax for this price band, so we explain and agree the fee with you before the brokerage agreement',
       'Eligibility is fixed at the time of your first inquiry, and the applicable fee is written into the brokerage agreement (for rentals, the explanation of important matters)',
     ],
     conditionFaq: {
-      buy: 'Yes. The half-price fee applies to new purchase inquiries made through the form on this site, LINE, or a referral. Two cases are not eligible. (1) Properties we list ourselves on behalf of a seller (even if you contact us through this site): the fee stated in the listing and the brokerage agreement applies, within the legal maximum. (2) Properties priced at ¥8 million or less (before tax): a government notice allows a fee of up to ¥300,000 plus tax for this price band, so we explain and agree the fee with you before the brokerage agreement. Eligibility is fixed at your first inquiry and written into the brokerage agreement.',
-      sell: 'Yes. The half-price fee applies to new sale inquiries made through the form on this site, LINE, or a referral. Properties priced at ¥8 million or less (before tax) are not eligible: a government notice allows a fee of up to ¥300,000 plus tax for this price band, so we explain and agree the fee with you before the brokerage agreement. Eligibility is fixed at your first inquiry and written into the brokerage agreement.',
-      rent: 'Yes. The half-price fee applies to new rental searches requested through the form on this site, LINE, or a referral. Properties we list ourselves on behalf of a landlord (even if you contact us through this site) are not eligible: the fee stated in the listing and the brokerage agreement applies, within the legal maximum. Eligibility is fixed at your first inquiry and written into the explanation of important matters.',
+      buy: 'Yes. The half-price fee applies to new purchase inquiries made through the form on this site or a referral. Two cases are not eligible. (1) Properties we list ourselves on behalf of a seller (even if you contact us through this site): the fee stated in the listing and the brokerage agreement applies, within the legal maximum. (2) Properties priced at ¥8 million or less (before tax): a government notice allows a fee of up to ¥300,000 plus tax for this price band, so we explain and agree the fee with you before the brokerage agreement. Eligibility is fixed at your first inquiry and written into the brokerage agreement.',
+      sell: 'Yes. The half-price fee applies to new sale inquiries made through the form on this site or a referral. Properties priced at ¥8 million or less (before tax) are not eligible: a government notice allows a fee of up to ¥300,000 plus tax for this price band, so we explain and agree the fee with you before the brokerage agreement. Eligibility is fixed at your first inquiry and written into the brokerage agreement.',
+      rent: 'Yes. The half-price fee applies to new rental searches requested through the form on this site or a referral. Properties we list ourselves on behalf of a landlord (even if you contact us through this site) are not eligible: the fee stated in the listing and the brokerage agreement applies, within the legal maximum. Eligibility is fixed at your first inquiry and written into the explanation of important matters.',
     },
     rentOtherCostsFaq: {
       q: 'Are renewal fees and key money also half price?',

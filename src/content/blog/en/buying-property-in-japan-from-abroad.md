@@ -100,8 +100,8 @@ We take on all of these in English. If you buy from abroad through us as your br
 - **English from search to contract, registration and after the purchase**
 - **Brokerage fee at half the legal maximum**: 1.5% of the price plus ¥30,000, plus tax
 
-These rates apply to new inquiries received through this website, LINE or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
+These rates apply to new inquiries received through this website or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
 
-To get in touch, use the form or LINE and tell us where you live, the area you are interested in and your budget. See also [Buying](/en/buy/).
+To get in touch, use the form and tell us where you live, the area you are interested in and your budget. See also [Buying](/en/buy/).
 
 > **Note**: This article summarises general rules and our own practice as of December 2026. It is general information, not legal or tax advice. Requirements for reports, registration documents and contract terms depend on your circumstances; please confirm them for your purchase. Legal points on the language of contracts and on fee display are subject to confirmation. This English article is written for buyers living outside Japan and is not a translation of the Japanese version, which is written for Japanese nationals living abroad.

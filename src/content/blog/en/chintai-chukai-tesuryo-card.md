@@ -30,7 +30,7 @@ We accept credit cards for the rental brokerage fee, and for guarantee company f
 
 Our rental brokerage fee is half a month's rent (0.5 months + tax). For an apartment at ¥100,000 a month, that is ¥55,000 including tax, half of the usual one month plus tax (¥110,000).
 
-*This fee applies to new inquiries made through our website, LINE or a referral. For properties we list on behalf of a landlord, the terms shown in each listing apply.*
+*This fee applies to new inquiries made through our website or a referral. For properties we list on behalf of a landlord, the terms shown in each listing apply.*
 
 Whether card payment is accepted differs from agency to agency. If you use another agency, please ask them.
 
@@ -75,6 +75,6 @@ Card details are handled by the payment service Stripe; your card number never r
 
 **No. We do not accept card payment for sales brokerage fees.** They are paid by bank transfer.
 
-To start your apartment search, send us a message through the form on [Renting](/en/rent/#contact) or on LINE.
+To start your apartment search, send us a message through the form on [Renting](/en/rent/#contact).
 
 > **Note**: The amounts in this article are illustrative; actual amounts depend on the property and the terms of the contract. The Japanese lease and explanation of important matters are the binding documents. This English article is a translation for reference; the Japanese version is the original.

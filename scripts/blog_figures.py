@@ -538,7 +538,7 @@ def kosugi_shokai(lang):
     f, ja = Fig(lang), lang == 'ja'
     if ja:
         f.header('広告に載せられない物件も、個別にご紹介できます', 'ご希望を伺ってから、条件に合う物件をお一人ずつご案内します。')
-        steps = [('ご希望を送る', 'フォームかLINEで、ご希望の棟・広さ・ご予算をお送りください'),
+        steps = [('ご希望を送る', 'フォームで、ご希望の棟・広さ・ご予算をお送りください'),
                  ('物件を探す', '不動産会社の間で共有されている物件から、条件に合うものを探します'),
                  ('個別にご紹介', '広告への掲載が認められていない物件も含めます'),
                  ('現地で内見', '気になる部屋を現地でご案内します')]
@@ -546,7 +546,7 @@ def kosugi_shokai(lang):
         note = '条件に合う物件が、すぐに見つからない場合もあります。'
     else:
         f.header('We can introduce units that cannot be advertised', 'Tell us what you are looking for, and we introduce matching units to you individually.')
-        steps = [('Tell us your needs', 'Send the towers, size and budget you have in mind by form or LINE'),
+        steps = [('Tell us your needs', 'Send the towers, size and budget you have in mind through the form'),
                  ('We search', 'We look through units shared among real estate companies'),
                  ('Introductions', 'We introduce matching units, including those not cleared for advertising'),
                  ('Viewing', 'We show you the units you like on site')]
@@ -788,13 +788,13 @@ def kounyu_tesuryo(lang):
         plabel = ['3,000万円', '5,000万円', '1億円', '2億円']
         fmt = lambda v: f'{v:,}円'
         leg = ['法定上限（3%＋6万円＋税）', '当社（1.5%＋3万円＋税）']
-        note = '当社サイト・LINE・ご紹介から新規にご相談いただいた場合。当社が預かる広告物件と、800万円以下の物件は対象外です。'
+        note = '当社サイト・ご紹介から新規にご相談いただいた場合。当社が預かる広告物件と、800万円以下の物件は対象外です。'
     else:
         f.header('Brokerage fee by property price (including tax)', 'The legal maximum compared with our fee, half the legal maximum.')
         plabel = ['¥30 million', '¥50 million', '¥100 million', '¥200 million']
         fmt = lambda v: f'¥{v:,}'
         leg = ['Legal maximum (3% + ¥60,000 + tax)', 'Our fee (1.5% + ¥30,000 + tax)']
-        note = 'For new inquiries via this site, LINE or a referral. Our own listings and properties at ¥8 million or less are not eligible.'
+        note = 'For new inquiries via this site or a referral. Our own listings and properties at ¥8 million or less are not eligible.'
     # 凡例
     f.rect(60, 146, 18, 18, BLUE); f.text(86, 162, leg[0], 16, NAVY)
     lx = 86 + f.width(leg[0], 16) + 40

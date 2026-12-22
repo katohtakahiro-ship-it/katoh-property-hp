@@ -11,7 +11,7 @@ faq:
   - q: Can the explanation of important matters be given online?
     a: Yes. For both rentals and sales, the explanation of important matters may be given by video call (known in Japan as "IT juusetsu"). We send the documents in advance, and a licensed real estate transaction specialist shows their license on screen before explaining. Your consent is required, so let us know if you prefer an in-person explanation or paper documents.
   - q: When is the brokerage fee half price?
-    a: It applies to new rental searches, home purchases and home sales requested through the form on this site, LINE, or a referral. Inquiries about properties we list on portal sites or elsewhere on behalf of a seller or landlord are not eligible; for those, the fee stated in each listing and in the brokerage agreement applies. Eligibility is fixed at the time of your first inquiry and written into the brokerage agreement (for rentals, the explanation of important matters).
+    a: It applies to new rental searches, home purchases and home sales requested through the form on this site or a referral. Inquiries about properties we list on portal sites or elsewhere on behalf of a seller or landlord are not eligible; for those, the fee stated in each listing and in the brokerage agreement applies. Eligibility is fixed at the time of your first inquiry and written into the brokerage agreement (for rentals, the explanation of important matters).
   - q: Are renewal fees and key money also half price?
     a: No. Only the brokerage fee you pay us when the lease is signed is half price. Renewal fees, key money (reikin), guarantee company fees, fire insurance and key replacement are set by the landlord, the management company or the guarantee company, and are separate from our fee.
 ---
@@ -32,7 +32,7 @@ That said, not everything is done online. Photos and videos cannot tell you ever
 
 **In the basic flow, the only day you go anywhere is the day of the viewing.**
 
-1. **Inquiry**: Send us your preferred area, rent, layout and move-in date via the form or LINE. You can also just send the link to a listing you found on a portal site
+1. **Inquiry**: Send us your preferred area, rent, layout and move-in date via the form. You can also just send the link to a listing you found on a portal site
 2. **Proposals**: We send you apartments that match your conditions
 3. **Viewing (on site)**: We meet you in front of the building and view the apartment together
 4. **Application and screening**: The application and the guarantee company's screening are handled online. We tell you which documents are needed at that point
@@ -64,7 +64,7 @@ Some landlords or management companies require the explanation of important matt
 
 ## When is the brokerage fee half price?
 
-**It applies to new rental searches, home purchases and home sales requested through the form on this site, LINE, or a referral.**
+**It applies to new rental searches, home purchases and home sales requested through the form on this site or a referral.**
 
 | | Typical maximum | Our fee (eligible inquiries) |
 |---|---|---|
@@ -88,7 +88,7 @@ Before you sign, we give you a list of all the costs other than the brokerage fe
 
 ## What should you send when you contact us?
 
-**Just tell us via the form or LINE whether you want to rent, buy or sell, your preferred area, and your timing.** If something is not decided yet, simply say so.
+**Just tell us via the form whether you want to rent, buy or sell, your preferred area, and your timing.** If something is not decided yet, simply say so.
 
 If you have a specific property in mind, send us the link and we will check whether we can handle it. For how each service works and what it costs, see [Renting](/en/rent/), [Buying](/en/buy/) and [Selling](/en/sell/).
 

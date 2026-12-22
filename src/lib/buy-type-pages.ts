@@ -569,7 +569,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
           },
         ],
         steps: [
-          { title: 'お問い合わせ', body: '希望エリア・予算・時期や、気になる物件の URL を、下のフォームか LINE でお送りください。' },
+          { title: 'お問い合わせ', body: '希望エリア・予算・時期や、気になる物件の URL を、下のフォームでお送りください。' },
           { title: '相場と資金計画', body: '成約価格データで相場をご説明し、住宅ローンの事前審査のタイミングをご案内します。' },
           { title: '内見と書類の確認', body: '現地で物件をご案内し、重要事項調査報告書や長期修繕計画で管理の状態を確認します。' },
           { title: '購入申込・契約', body: '価格や条件の交渉、重要事項説明、売買契約を進めます。' },
@@ -651,7 +651,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
           },
         ],
         steps: [
-          { title: 'お問い合わせ', body: '希望エリア・予算・時期や、気になる物件の URL を、下のフォームか LINE でお送りください。' },
+          { title: 'お問い合わせ', body: '希望エリア・予算・時期や、気になる物件の URL を、下のフォームでお送りください。' },
           { title: '相場と資金計画', body: '成約価格データで相場をご説明し、住宅ローンの事前審査のタイミングをご案内します。' },
           { title: '内見と書類の確認', body: '現地で物件をご案内し、重要事項調査報告書や長期修繕計画で管理の状態を確認します。' },
           { title: '購入申込・契約', body: '価格や条件の交渉、重要事項説明、売買契約を進めます。' },
@@ -763,7 +763,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
           },
         ],
         steps: [
-          { title: 'お問い合わせ', body: '希望エリア・予算・時期や、気になる物件の URL を、下のフォームか LINE でお送りください。' },
+          { title: 'お問い合わせ', body: '希望エリア・予算・時期や、気になる物件の URL を、下のフォームでお送りください。' },
           { title: '相場と資金計画', body: '成約価格データで相場をご説明し、住宅ローンの事前審査のタイミングをご案内します。' },
           { title: '内見と現地の確認', body: '現地で物件をご案内し、境界・接道・擁壁と建物の状態を確認します。必要に応じて建物状況調査をご相談します。' },
           { title: '購入申込・契約', body: '価格や条件の交渉、重要事項説明、売買契約を進めます。' },
@@ -855,7 +855,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
           },
         ],
         steps: [
-          { title: 'お問い合わせ', body: '希望エリア・予算・時期や、気になる物件の URL を、下のフォームか LINE でお送りください。' },
+          { title: 'お問い合わせ', body: '希望エリア・予算・時期や、気になる物件の URL を、下のフォームでお送りください。' },
           { title: '相場と資金計画', body: '成約価格データで相場をご説明し、住宅ローンの事前審査のタイミングをご案内します。' },
           { title: '内見と現地の確認', body: '現地で物件をご案内し、接道・セットバック・境界と建物の状態を確認します。必要に応じて建物状況調査をご相談します。' },
           { title: '購入申込・契約', body: '価格や条件の交渉、重要事項説明、売買契約を進めます。' },
@@ -955,7 +955,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
           },
         ],
         steps: [
-          { title: 'お問い合わせ', body: '希望エリア・予算・時期や、気になる物件の URL を、下のフォームか LINE でお送りください。' },
+          { title: 'お問い合わせ', body: '希望エリア・予算・時期や、気になる物件の URL を、下のフォームでお送りください。' },
           { title: '相場と資金計画', body: '成約価格データで相場をご説明し、住宅ローンの事前審査のタイミングをご案内します。' },
           { title: '内見と書類の確認', body: '現地で物件をご案内し、建築確認・保証・土地の条件を確認します。建築中の物件は図面と仕様書で確かめます。' },
           { title: '購入申込・交渉・契約', body: '価格や条件の交渉に努め、重要事項説明、売買契約を進めます。' },
@@ -1072,7 +1072,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
           },
         ],
         steps: [
-          { title: 'お問い合わせ', body: '希望エリア・予算・時期や、気になる物件の URL を、下のフォームか LINE でお送りください。' },
+          { title: 'お問い合わせ', body: '希望エリア・予算・時期や、気になる物件の URL を、下のフォームでお送りください。' },
           { title: '相場と資金計画', body: '成約価格データで相場をご説明し、住宅ローンの事前審査のタイミングをご案内します。' },
           { title: '内見と書類の確認', body: '現地で物件をご案内し、建築確認・保証・土地の条件を確認します。建築中の物件は図面と仕様書で確かめます。' },
           { title: '購入申込・交渉・契約', body: '価格や条件の交渉に努め、重要事項説明、売買契約を進めます。' },
@@ -1181,7 +1181,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
         },
       ],
       steps: [
-        { title: 'Contact us', body: 'Send your preferred area, budget and timing, or a link to a property you like, via the form below or LINE.' },
+        { title: 'Contact us', body: 'Send your preferred area, budget and timing, or a link to a property you like, via the form below.' },
         { title: 'Market prices and financing', body: 'We explain prices with transaction data and guide you on mortgage pre-approval.' },
         { title: 'Viewings and documents', body: 'We show you the property on site and check its management through the report on important matters and the repair plan.' },
         { title: 'Offer and contract', body: 'We negotiate price and conditions, then handle the explanation of important matters and the sales contract.' },
@@ -1263,7 +1263,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
         },
       ],
       steps: [
-        { title: 'Contact us', body: 'Send your preferred area, budget and timing, or a link to a property you like, via the form below or LINE.' },
+        { title: 'Contact us', body: 'Send your preferred area, budget and timing, or a link to a property you like, via the form below.' },
         { title: 'Market prices and financing', body: 'We explain prices with transaction data and guide you on mortgage pre-approval.' },
         { title: 'Viewings and documents', body: 'We show you the property on site and check its management through the report on important matters and the repair plan.' },
         { title: 'Offer and contract', body: 'We negotiate price and conditions, then handle the explanation of important matters and the sales contract.' },
@@ -1375,7 +1375,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
         },
       ],
       steps: [
-        { title: 'Contact us', body: 'Send your preferred area, budget and timing, or a link to a property you like, via the form below or LINE.' },
+        { title: 'Contact us', body: 'Send your preferred area, budget and timing, or a link to a property you like, via the form below.' },
         { title: 'Market prices and financing', body: 'We explain prices with transaction data and guide you on mortgage pre-approval.' },
         { title: 'Viewings and site checks', body: 'We show you the property on site and check the boundaries, road access, retaining walls and the building’s condition. We can arrange a building inspection if needed.' },
         { title: 'Offer and contract', body: 'We negotiate price and conditions, then handle the explanation of important matters and the sales contract.' },
@@ -1467,7 +1467,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
         },
       ],
       steps: [
-        { title: 'Contact us', body: 'Send your preferred area, budget and timing, or a link to a property you like, via the form below or LINE.' },
+        { title: 'Contact us', body: 'Send your preferred area, budget and timing, or a link to a property you like, via the form below.' },
         { title: 'Market prices and financing', body: 'We explain prices with transaction data and guide you on mortgage pre-approval.' },
         { title: 'Viewings and site checks', body: 'We show you the property on site and check road access, setbacks, boundaries and the building’s condition. We can arrange a building inspection if needed.' },
         { title: 'Offer and contract', body: 'We negotiate price and conditions, then handle the explanation of important matters and the sales contract.' },
@@ -1567,7 +1567,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
         },
       ],
       steps: [
-        { title: 'Contact us', body: 'Send your preferred area, budget and timing, or a link to a property you like, via the form below or LINE.' },
+        { title: 'Contact us', body: 'Send your preferred area, budget and timing, or a link to a property you like, via the form below.' },
         { title: 'Market prices and financing', body: 'We explain prices with transaction data and guide you on mortgage pre-approval.' },
         { title: 'Viewings and documents', body: 'We show you the property on site and check the building confirmation, warranty and land. For houses under construction we check the plans and specifications.' },
         { title: 'Offer, negotiation and contract', body: 'We do our best to negotiate price and conditions, then handle the explanation of important matters and the sales contract.' },
@@ -1684,7 +1684,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
         },
       ],
       steps: [
-        { title: 'Contact us', body: 'Send your preferred area, budget and timing, or a link to a property you like, via the form below or LINE.' },
+        { title: 'Contact us', body: 'Send your preferred area, budget and timing, or a link to a property you like, via the form below.' },
         { title: 'Market prices and financing', body: 'We explain prices with transaction data and guide you on mortgage pre-approval.' },
         { title: 'Viewings and documents', body: 'We show you the property on site and check the building confirmation, warranty and land. For houses under construction we check the plans and specifications.' },
         { title: 'Offer, negotiation and contract', body: 'We do our best to negotiate price and conditions, then handle the explanation of important matters and the sales contract.' },

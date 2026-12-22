@@ -27,7 +27,7 @@ const faqItems = [
   },
   {
     q: 'Are there conditions for the half-price fee?',
-    a: `Yes. It applies to new rental searches, purchases and sales requested through the form on this site, LINE or a personal referral. Inquiries about properties we list on behalf of a seller or landlord on portal sites or elsewhere are not eligible; for those, the fee stated in the listing and in the brokerage agreement applies (within the legal maximum). Properties priced at ¥8 million or less are also not eligible: a government notice allows a higher fee for this price band, so we explain and agree the fee with you before the brokerage agreement. Eligibility is fixed at your first inquiry and written into the brokerage agreement (for rentals, the explanation of important matters).`,
+    a: `Yes. It applies to new rental searches, purchases and sales requested through the form on this site or a personal referral. Inquiries about properties we list on behalf of a seller or landlord on portal sites or elsewhere are not eligible; for those, the fee stated in the listing and in the brokerage agreement applies (within the legal maximum). Properties priced at ¥8 million or less are also not eligible: a government notice allows a higher fee for this price band, so we explain and agree the fee with you before the brokerage agreement. Eligibility is fixed at your first inquiry and written into the brokerage agreement (for rentals, the explanation of important matters).`,
   },
   S.fees.rentOtherCostsFaq,
   {
@@ -60,7 +60,7 @@ const areas = [
 ];
 
 const steps = [
-  { title: 'Contact us', body: 'Send a message via the form or LINE. No office visit needed.' },
+  { title: 'Contact us', body: 'Send a message via the form. No office visit needed.' },
   { title: 'Tell us what you need', body: 'Area, budget, move-in timing and conditions, discussed online.' },
   { title: 'Property proposals', body: 'We shortlist several properties that match your conditions.' },
   { title: 'Viewings', body: 'We meet you on site and visit the properties together.' },
@@ -306,7 +306,7 @@ const steps = [
           <span class="section-label">Contact</span>
           <h2 class="section-title">Contact us</h2>
           <p class="section-body">
-            From finding a place to rent to selling your current home, ask us anything. No office visit needed. We reply in English or Japanese via the form or LINE.
+            From finding a place to rent to selling your current home, ask us anything. No office visit needed. Use the form and we will reply in English or Japanese.
           </p>
           {S.lineUrl && (
             <a class="line-btn" href={S.lineUrl} target="_blank" rel="noopener">Message us on LINE</a>
