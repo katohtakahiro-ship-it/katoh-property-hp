@@ -206,7 +206,7 @@ COVERS = {
     ),
     'kaigai-kara-baikyaku': dict(
         icon=icon_baikyaku,
-        ja=('海外在住の方へ', '海外在住のまま\n日本の不動産を売る', '源泉徴収・署名証明・確定申告'),
+        ja=('海外在住の方へ', '海外在住のまま\n日本の実家を売る', '相続登記・源泉徴収・空き家の控除'),
         en=('Living outside Japan', 'Selling property\nin Japan from abroad', 'Withholding tax, signatures, tax return'),
     ),
     'kokunai-renrakusaki': dict(

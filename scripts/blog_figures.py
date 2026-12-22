@@ -210,6 +210,57 @@ if cairo is None:
             return path
 
 
+# ======================= kaigai-kara-baikyaku =======================
+
+def baikyaku_seisan(lang):
+    """源泉徴収された額と実際の税額を、翌年の確定申告で精算する例（日英で例が違う）"""
+    f = Fig(lang)
+    T = {
+        'ja': dict(
+            title='源泉徴収された税金は、翌年の確定申告で精算する',
+            sub='相続した実家を4,000万円で不動産会社に売った場合の例です。',
+            top=[('売却の代金', '4,000万円'), ('買主が源泉徴収（10.21%）', '408.4万円'), ('決済で受け取る額', '3,591.6万円')],
+            head='翌年の確定申告での精算',
+            cards=[('空き家の特別控除を使わない', '税額 約559万円', '約151万円を納める'),
+                   ('空き家の特別控除を使える', '税額 約100万円', '約309万円が戻る')],
+            note='買った値段が分からず代金の5%とし、費用150万円、所有5年超、売主1人で計算。仲介手数料などは別に支払います。'),
+        'en': dict(
+            title='The withheld tax is settled in your tax return',
+            sub='Example: a flat sold to a company for ¥50 million, with a gain of ¥12 million.',
+            top=[('Sale price', '¥50,000,000'), ('Withheld by buyer (10.21%)', '¥5,105,000'), ('Paid to you at closing', '¥44,895,000')],
+            head='Settled in the following year',
+            cards=[('Owned more than five years', 'Tax ¥1,837,800', 'Refund ¥3,267,200'),
+                   ('Owned five years or less', 'Tax ¥3,675,600', 'Refund ¥1,429,400')],
+            note='One seller, no special deductions. Brokerage and other selling costs are paid separately.'),
+    }[lang]
+    f.header(T['title'], T['sub'])
+    cw, gap, y, h = 316, 66, 155, 130
+    for i, (a, b) in enumerate(T['top']):
+        x = 60 + i * (cw + gap)
+        f.card(x, y, cw, h, GOLD if i == 1 else BLUE)
+        f.text(x + cw / 2, y + 46, a, 18, GRAY, False, 'center')
+        f.text(x + cw / 2, y + 95, b, 32, GOLD if i == 1 else NAVY, True, 'center')
+        if i < 2:
+            cx, cy = x + cw + gap / 2, y + h / 2
+            f.line([(cx - 13, cy), (cx + 13, cy)], NAVY, 3.5)
+            if i == 1:
+                f.rect(cx - 16, cy - 4, 32, 8, BG)
+                f.line([(cx - 13, cy - 6), (cx + 13, cy - 6)], NAVY, 3.5)
+                f.line([(cx - 13, cy + 6), (cx + 13, cy + 6)], NAVY, 3.5)
+    f.text(60, 345, T['head'], 22, NAVY, True)
+    cw, gap, y, h = 527, 26, 368, 220
+    for i, (a, tax, res) in enumerate(T['cards']):
+        x = 60 + i * (cw + gap)
+        f.rect(x, y, cw, h, WHITE, LINE, r=6)
+        f.text(x + cw / 2, y + 46, a, 21, NAVY, True, 'center')
+        f.text(x + cw / 2, y + 88, tax, 19, GRAY, False, 'center')
+        hot = lang == 'en' or i == 1
+        f.rect(x + 40, y + 118, cw - 80, 74, BLUE if hot else NAVY, r=6)
+        f.text(x + cw / 2, y + 166, res, 29, WHITE, True, 'center')
+    f.footer(T['note'])
+    return f.save('kaigai-kara-baikyaku-seisan')
+
+
 # ======================= kokunai-renrakusaki =======================
 
 def renrakusaki_nagare(lang):
@@ -884,6 +935,9 @@ def kounyu_tesuryo(lang):
 
 if __name__ == '__main__':
     only = sys.argv[1:]
+    if not only or 'kaigai-kara-baikyaku' in only:
+        for lang in ('ja', 'en'):
+            print(baikyaku_seisan(lang))
     if not only or 'kokunai-renrakusaki' in only:
         for lang in ('ja', 'en'):
             print(renrakusaki_nagare(lang))
