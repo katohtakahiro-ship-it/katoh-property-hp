@@ -134,7 +134,7 @@ export const FIELDS: readonly FieldDef[] = [
       contact: { ja: '国内連絡先', en: 'contact person' },
       unsure: { ja: '未定', en: 'not sure' },
     },
-    hint: { ja: 'それぞれ別のサービスで、料金は年 US$200 ずつです。納税管理人か国内管理人をご依頼の方は、国内連絡先は追加料金なしです', en: 'These are separate services, each US$200 a year. The contact person service is at no extra charge if you also appoint us as your tax agent or domestic administrator.' },
+    hint: { ja: 'それぞれ別のサービスで、料金は年 US$200 ずつです。当社が納税管理人か国内管理人をお引き受けする物件は、国内連絡先は追加料金なしです', en: 'These are separate services, each US$200 a year. There is no extra charge for the contact person service on a property for which we are also your tax agent or domestic administrator.' },
   },
 
   // 借りたい

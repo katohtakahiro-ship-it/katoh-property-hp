@@ -210,6 +210,72 @@ if cairo is None:
             return path
 
 
+# ======================= kokunai-renrakusaki =======================
+
+def renrakusaki_nagare(lang):
+    """国内連絡先に届いた連絡が所有者に伝わる流れと、国内連絡先が行わないこと"""
+    f = Fig(lang)
+    T = {
+        'ja': dict(
+            title='国内連絡先は、連絡を受け取って所有者に伝える窓口',
+            sub='日本に住所がない方が所有者として登記されるときに、登記簿に載せる国内の連絡先です。',
+            top=[('行政・近隣の方など', '登記簿を見て連絡する'), ('国内連絡先', '日本国内の個人か法人'), ('所有者', '海外にお住まいの方')],
+            arrows=['連絡・郵便', '内容を伝える'],
+            head='国内連絡先が行わないこと',
+            low=[('税金の納付', '納税管理人の役割'), ('マンションの総会での議決', '国内管理人の役割'), ('契約や交渉', '所有者の代理人ではありません')],
+            note='登記できる国内連絡先は1人（1社）です。2026年12月時点の制度です。'),
+        'en': dict(
+            title='A contact person receives messages and passes them on',
+            sub='Recorded in the property register when the owner has no address in Japan.',
+            top=[('Authorities, neighbours', 'Find the contact in the register'), ('Contact person', 'A person or company in Japan'), ('Owner', 'Living outside Japan')],
+            arrows=['Contact, mail', 'Passes it on'],
+            head='What a contact person does not do',
+            low=[('Pay taxes', "The tax agent's role"), ("Vote at owners' meetings", "The domestic administrator's role"), ('Sign or negotiate', "Not the owner's representative")],
+            note='Only one contact person can be registered. Based on the rules as of December 2026.'),
+    }[lang]
+    f.header(T['title'], T['sub'])
+    cw, gap, y, h = 270, 135, 160, 190
+    for i, (a, b) in enumerate(T['top']):
+        x = 60 + i * (cw + gap)
+        cx = x + cw / 2
+        if i == 1:
+            f.rect(x, y, cw, h, NAVY, r=6)
+            f.rect(x, y, cw, 6, GOLD)
+        else:
+            f.card(x, y, cw, h, BLUE)
+        col = GOLD if i == 1 else BLUE
+        iy = y + 62
+        if i == 0:    # 封筒
+            f.rect(cx - 32, iy - 22, 64, 44, None, col, r=3, lw=3)
+            f.line([(cx - 31, iy - 20), (cx, iy + 4), (cx + 31, iy - 20)], col, 3)
+        elif i == 1:  # 地図のピン
+            for d in range(-18, 19, 3):
+                f.line([(cx + d, iy), (cx, iy + 29)], col, 4)
+            f.circle(cx, iy - 8, 21, col)
+            f.circle(cx, iy - 8, 8, NAVY)
+        else:         # 家
+            f.line([(cx - 34, iy - 1), (cx, iy - 29), (cx + 34, iy - 1)], col, 3)
+            f.line([(cx - 25, iy - 8), (cx - 25, iy + 24), (cx + 25, iy + 24), (cx + 25, iy - 8)], col, 3)
+            f.line([(cx - 7, iy + 24), (cx - 7, iy + 6), (cx + 7, iy + 6), (cx + 7, iy + 24)], col, 3)
+        f.text(cx, y + 132, a, 22 if lang == 'ja' else 20, WHITE if i == 1 else NAVY, True, 'center')
+        f.text(cx, y + 163, b, 16, '#d8d6d0' if i == 1 else GRAY, False, 'center')
+        if i < 2:
+            ax0, ax1, ay = x + cw + 16, x + cw + gap - 16, y + h / 2
+            f.line([(ax0, ay), (ax1, ay)], GOLD, 3)
+            f.line([(ax1 - 14, ay - 12), (ax1, ay), (ax1 - 14, ay + 12)], GOLD, 3)
+            f.text((ax0 + ax1) / 2, ay - 20, T['arrows'][i], 16, NAVY, True, 'center')
+    f.text(60, 412, T['head'], 22, NAVY, True)
+    cw, gap, y, h = 346, 21, 436, 140
+    for i, (a, b) in enumerate(T['low']):
+        x = 60 + i * (cw + gap)
+        f.rect(x, y, cw, h, WHITE, LINE, r=6)
+        f.cross(x + 34, y + 57)
+        f.text(x + 60, y + 64, a, 20, NAVY, True)
+        f.text(x + 60, y + 98, b, 16, GRAY)
+    f.footer(T['note'])
+    return f.save('kokunai-renrakusaki-nagare')
+
+
 # ======================= tenkin-kaigai-funin-baikyaku =======================
 
 def tenkin_kigen(lang):
@@ -818,6 +884,9 @@ def kounyu_tesuryo(lang):
 
 if __name__ == '__main__':
     only = sys.argv[1:]
+    if not only or 'kokunai-renrakusaki' in only:
+        for lang in ('ja', 'en'):
+            print(renrakusaki_nagare(lang))
     if not only or 'tenkin-kaigai-funin-baikyaku' in only:
         for lang in ('ja', 'en'):
             print(tenkin_kigen(lang))
