@@ -17,6 +17,8 @@ export interface TypeSection {
   list?: string[];
   /** 表（任意）。横に長い場合はスクロール */
   table?: { caption: string; head: string[]; rows: string[][]; note?: string };
+  /** 質問見出しの上に置く中扉絵（任意）。話題が変わるところだけに使う。scripts/section_covers.py で描く */
+  divider?: { src: string; alt: string };
   /** 結論の下に置く図解（任意）。public/ からのパス。width/height は画像の実寸 */
   figure?: { src: string; alt: string; width: number; height: number };
   /** 本文の下に置くリンク（任意） */
@@ -478,6 +480,13 @@ const API_NOTICE_EN =
   'Unit prices were compiled and processed by us from the transaction-price data (API) of the Real Estate Information Library of Japan’s Ministry of Land, Infrastructure, Transport and Tourism. This service uses the Library’s API, but the timeliness, accuracy and completeness of the information are not guaranteed.';
 const API_NOTICE_JA_HOUSE = API_NOTICE_JA.replace('成約単価', '成約価格');
 const API_NOTICE_EN_HOUSE = API_NOTICE_EN.replace('Unit prices', 'Prices');
+
+/** エリアページ（area-pages.ts）で使う、川崎・横浜の区別の表と出典の注記 */
+export const API_NOTICE_HOUSE: Record<Locale, string> = { ja: API_NOTICE_JA_HOUSE, en: API_NOTICE_EN_HOUSE };
+export const WARD_PRICES: Record<Locale, { condo: string[][]; house: string[][]; newHouse: string[][] }> = {
+  ja: { condo: WARD_ROWS_JA, house: HOUSE_ROWS_JA, newHouse: NEW_HOUSE_ROWS_JA },
+  en: { condo: WARD_ROWS_EN, house: HOUSE_ROWS_EN, newHouse: NEW_HOUSE_ROWS_EN },
+};
 
 export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeContent> {
   const S = siteFor(locale);

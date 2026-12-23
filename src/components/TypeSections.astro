@@ -14,6 +14,7 @@ const { sections, notes } = Astro.props;
 
 {sections.map((s) => (
   <article class="qa">
+    {s.divider && <img class="type-divider" src={s.divider.src} alt={s.divider.alt} width="1200" height="400" loading="lazy" decoding="async" />}
     <h2>{s.q}</h2>
     <p class="qa-answer"><strong>{s.a}</strong></p>
     {s.figure && (
@@ -57,6 +58,13 @@ const { sections, notes } = Astro.props;
 {notes.map((n) => <p class="type-source-note">{n}</p>)}
 
 <style>
+  .type-divider {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin-bottom: 2.2rem;
+  }
   .type-figure {
     margin: 1.5rem 0;
   }
