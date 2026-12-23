@@ -183,7 +183,27 @@ def icon_towers(d):
     L(d, [(50, 500), (430, 500)])
 
 
+def icon_souzoku(d, lang):
+    """賃貸住宅とカレンダー"""
+    R(d, (65, 150, 265, 490), r=4)
+    for y in (185, 260, 335):
+        for x in (95, 185):
+            R(d, (x, y, x + 50, y + 42), w=4)
+    R(d, (143, 415, 187, 490), w=5)
+    L(d, [(45, 490), (290, 490)])
+    R(d, (235, 330, 415, 500), r=10, fill=NAVY)
+    L(d, [(235, 380), (415, 380)], w=5)
+    for x in (280, 370):
+        L(d, [(x, 312), (x, 346)])
+    d.text((325 * S, 440 * S), '5' if lang == 'en' else '5年', font=font('Bold', 50), fill=GOLD, anchor='mm')
+
+
 COVERS = {
+    'souzokuzei-fudosan-5nen': dict(
+        icon=icon_souzoku,
+        ja=('2027年1月から評価が変わる', '相続税対策の\n不動産は\n「5年以上前」に', '80%評価の条件・5年後との差・注意点'),
+        en=('New valuation from January 2027', 'Inheritance tax\nand the\nfive-year rule', 'Rental property in Japan: what changes'),
+    ),
     'musashikosugi-tower-souba': dict(
         icon=icon_towers,
         ja=('成約価格データで見る', '武蔵小杉のタワマン\nいくらで売れている？', '建物別の㎡単価・70㎡換算・1年の変化'),
@@ -234,6 +254,8 @@ def draw(slug: str, spec: dict, lang: str) -> Path:
     d.rectangle((0, 0, PANEL * S, H * S), fill=NAVY)
     if spec['icon'] == 'keiyakusho':
         icon_keiyakusho(d, font('Bold', 44))
+    elif spec['icon'] is icon_souzoku:
+        icon_souzoku(d, lang)
     else:
         spec['icon'](d)
 

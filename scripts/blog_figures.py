@@ -210,6 +210,109 @@ if cairo is None:
             return path
 
 
+# ======================= souzokuzei-fudosan-5nen =======================
+
+def souzoku_hikaku(lang):
+    """1億円を現金・取得5年以内・5年超の賃貸住宅で持つ場合の相続税評価額"""
+    land, bldg = 6000, 4000  # 万円
+    within = (land + bldg - bldg * 0.022 * 3) * 0.8
+    after = land * 0.8 * (1 - 0.6 * 0.3) + bldg * 0.6 * 0.7
+    f = Fig(lang)
+    if lang == 'ja':
+        f.header('賃貸住宅の相続税評価額は、取得から5年で変わる', '1億円を現金で持つ場合と、賃貸住宅（土地6,000万円・建物4,000万円）にした場合の試算です。')
+        rows = [('現金のまま', '金額どおりに評価', land + bldg, '1億円', LIGHT),
+                ('取得から5年以内', '取得価額をもとに80%', within, f'約{within:,.0f}万円', BLUE),
+                ('取得から5年超', '路線価などをもとに計算', after, f'約{after:,.0f}万円', GOLD)]
+        note = '2027年1月以後の相続。5年以内は取得3年後で計算。地価は一定、満室、借地権割合60%、建物の固定資産税評価額は価格の60%と仮定。'
+    else:
+        f.header('The taxable value of rental property changes after five years', 'Example: ¥100 million held as cash, or as a rental building (land ¥60 million, building ¥40 million).')
+        rows = [('Cash', 'Valued at face value', land + bldg, '¥100 million', LIGHT),
+                ('Within five years', '80%, from purchase cost', within, f'About ¥{within / 100:.2f} million', BLUE),
+                ('After five years', 'From road land prices, etc.', after, f'About ¥{after / 100:.2f} million', GOLD)]
+        note = 'From January 2027. "Within five years" is at year 3. Assumes flat land prices, full occupancy and a 60% leasehold ratio.'
+    for i, (a, b, v, lab, col) in enumerate(rows):
+        y = 155 + i * 150
+        f.rect(60, y, W - 120, 134, WHITE, LINE, r=6)
+        f.rect(60, y, 6, 134, col)
+        f.text(92, y + 62, a, 23, NAVY, True)
+        f.text(92, y + 94, b, 16, GRAY)
+        bw = 560 * v / (land + bldg)
+        f.rect(350, y + 40, bw, 54, col, r=4)
+        f.text(350 + bw + 18, y + 77, lab, 27, NAVY, True)
+    f.footer(note)
+    return f.save('souzokuzei-fudosan-5nen-hikaku')
+
+
+def souzoku_kazoekata(lang):
+    """5年は引き渡しの日から数える（時間軸）"""
+    f = Fig(lang)
+    T = {
+        'ja': dict(
+            title='5年は、契約の日ではなく引き渡しの日から数える', sub='賃貸不動産を2027年6月に引き渡しで買った場合の例です。',
+            pts=[('売買契約', '2027年4月'), ('引き渡し', '2027年6月'), ('5年', '2032年6月')], skip='数えない',
+            within=('5年以内', '原則は時価。条件を満たせば80%'), after=('5年を過ぎた後', '路線価などで評価'),
+            box='物件探し・契約・融資の期間も見込んで、早めに始める',
+            note='2027年1月以後の相続・贈与。5年を過ぎた後も、個別の事情により別の評価になることがあります。'),
+        'en': dict(
+            title='The five years run from the handover, not the contract', sub='Example: a rental property handed over in June 2027.',
+            pts=[('Contract', 'April 2027'), ('Handover', 'June 2027'), ('Five years', 'June 2032')], skip='Not counted',
+            within=('Within five years', 'Market value, or 80% if the conditions are met'), after=('After five years', 'From road land prices, etc.'),
+            box='Allow time for the search, the contract and the loan',
+            note='Inheritances and gifts from January 2027. Even after five years, individual cases can be valued differently.'),
+    }[lang]
+    f.header(T['title'], T['sub'])
+    f.rect(60, 155, W - 120, 300, WHITE, LINE, r=6)
+    y, xk, xh, x5, xe = 300, 130, 290, 830, 1090
+    f.line([(xk, y), (xh, y)], LIGHT, 5)
+    f.line([(xh, y), (x5, y)], BLUE, 14)
+    f.line([(x5, y), (xe, y)], GOLD, 14)
+    for x, (a, b), col in zip((xk, xh, x5), T['pts'], (LIGHT, BLUE, GOLD)):
+        f.circle(x, y, 15, col)
+        f.circle(x, y, 6, WHITE)
+        f.text(x, y - 66, a, 21, NAVY, True, 'center')
+        f.text(x, y - 38, b, 17, GRAY, False, 'center')
+    f.text(xk, y + 48, T['skip'], 17, GRAY, False, 'center')
+    f.text((xh + x5) / 2, y + 60, T['within'][0], 24, BLUE, True, 'center')
+    f.text((xh + x5) / 2, y + 94, T['within'][1], 18, NAVY, False, 'center')
+    f.text((x5 + xe) / 2, y + 60, T['after'][0], 24, GOLD, True, 'center')
+    f.text((x5 + xe) / 2, y + 94, T['after'][1], 18, NAVY, False, 'center')
+    f.rect(60, 485, W - 120, 100, NAVY, r=6)
+    f.text(W / 2, 545, T['box'], 26, WHITE, True, 'center')
+    f.footer(T['note'])
+    return f.save('souzokuzei-fudosan-5nen-kazoekata')
+
+
+def souzoku_mochikata(lang):
+    """不動産の持ち方ごとの、新しい評価方法の扱い"""
+    f = Fig(lang)
+    if lang == 'ja':
+        f.header('持ち方で変わる、相続税の評価のしかた', '2027年1月1日以後の相続・贈与での、原則的な扱いです。')
+        rows = [('自宅', '人に貸していない家', '対象外', '路線価などで評価', LIGHT),
+                ('賃貸不動産（個人）', '貸家・賃貸マンションなど', '5年以内が対象', '5年を過ぎれば路線価などで評価', BLUE),
+                ('不動産小口化商品', '任意組合型・信託受益権など', 'いつ買っても対象', '5年を過ぎても原則は時価', GOLD),
+                ('法人で持つ不動産', '相続するのは株式や出資持分', '直接は対象外', '株価の計算に別の「3年以内」のルール', LIGHT)]
+        note = '例外や条件は本文をご覧ください。2026年12月時点の国税庁の通達にもとづきます。'
+    else:
+        f.header('How you hold the property changes how it is valued', 'General treatment for inheritances and gifts on or after January 1, 2027.')
+        rows = [('Your own home', 'Not rented out', 'Not covered', 'From road land prices, etc.', LIGHT),
+                ('Rental property', 'Owned by an individual', 'Within five years', 'Then from road land prices, etc.', BLUE),
+                ('Fractional products', 'Partnership type, trust interests', 'Whenever bought', 'Market value, even after five years', GOLD),
+                ('Held by a company', 'Your family inherits the shares', 'Not directly', 'A separate three-year rule for shares', LIGHT)]
+        note = 'See the article for exceptions and conditions. Based on the National Tax Agency circular of December 2026.'
+    for i, (a, b, c, d, col) in enumerate(rows):
+        y = 148 + i * 117
+        f.rect(60, y, W - 120, 103, WHITE, LINE, r=6)
+        f.rect(60, y, 6, 103, col)
+        f.text(92, y + 47, a, 23, NAVY, True)
+        f.text(92, y + 77, b, 16, GRAY)
+        hot = col != LIGHT
+        f.rect(440, y + 25, 230, 53, col if hot else BG, None if hot else LINE, r=6)
+        f.text(555, y + 59, c, 21, WHITE if hot else NAVY, True, 'center')
+        f.text(705, y + 59, d, 20, NAVY)
+    f.footer(note)
+    return f.save('souzokuzei-fudosan-5nen-mochikata')
+
+
 # ======================= kaigai-kara-baikyaku =======================
 
 def baikyaku_seisan(lang):
@@ -935,6 +1038,11 @@ def kounyu_tesuryo(lang):
 
 if __name__ == '__main__':
     only = sys.argv[1:]
+    if not only or 'souzokuzei-fudosan-5nen' in only:
+        for lang in ('ja', 'en'):
+            print(souzoku_hikaku(lang))
+            print(souzoku_kazoekata(lang))
+            print(souzoku_mochikata(lang))
     if not only or 'kaigai-kara-baikyaku' in only:
         for lang in ('ja', 'en'):
             print(baikyaku_seisan(lang))
