@@ -3,6 +3,7 @@ page_slug: japan-inheritance-tax-rental-property-five-year-rule
 ja_slug: souzokuzei-fudosan-5nen
 title: Japan's inheritance tax and rental property - the new five-year rule from January 2027
 date: 2026-12-23
+updated: 2026-12-24
 description: For inheritances and gifts in Japan from January 1, 2027, rental property acquired within the previous five years is valued from its market price, not the lower road land price. This Q&A covers the 80% valuation, what changes after five years, how homes, company-held property and fractional products are treated, and the points to weigh before starting early.
 tags: [inheritance tax, rental property, buying, estate planning, property investment]
 cover: /images/blog/covers/souzokuzei-fudosan-5nen-en.png
@@ -21,6 +22,10 @@ faq:
     a: No. Products such as the voluntary partnership type under the Real Estate Specified Joint Enterprise Act are valued at market value as a rule, whenever they were acquired.
   - q: Do the five years run from the contract date?
     a: As a rule, they run from the date of handover. The National Tax Agency has said that its wording does not allow the contract date to be used as an exception.
+  - q: Does the five-year rule apply to property held by a family asset management company?
+    a: Not directly, because your family inherits the shares or membership interest in the company. However, when the shares are valued from the company's net assets, property that the company acquired within the previous three years is valued at market value.
+  - q: Can you introduce property suited to inheritance planning in Kawasaki or Yokohama?
+    a: Yes. Katoh Property Management introduces property that we consider suited to inheritance planning in Tokyo, Kanagawa, Chiba and Saitama, mainly in Kawasaki and Yokohama. We check whether the price is in line with the market, how easily it will find tenants, how easy it will be to sell later, and how easily a family can divide it.
 ---
 
 "Turn cash into real estate and your family will pay less inheritance tax." This is a well-known approach in Japan, but the rules for rental property change in January 2027.
@@ -28,6 +33,8 @@ faq:
 On December 21, 2026, the National Tax Agency published a [circular on the valuation of rental property](https://www.nta.go.jp/law/tsutatsu/kobetsu/hyoka/261200/index.htm) (in Japanese). From now on, **when you bought the property** makes a large difference to its taxable value. If you are considering rental property as part of your inheritance planning, there is now more reason to start early.
 
 This article explains what changes, and what to be careful about when you start early.
+
+**This is general information. Please confirm how the tax rules apply to you with a licensed tax accountant or the tax office.**
 
 ## What changes in January 2027?
 
@@ -98,6 +105,8 @@ We recommend not buying for the tax effect alone. Ask yourself **whether you wou
 
 **We do not recommend converting everything, because inheritance tax is paid in cash as a rule.**
 
+That said, rental property held for more than five years tends to have a lower taxable value than cash. Many people do put part of their assets into real estate as one effective way to prepare for inheritance. What matters is deciding how much, with the following points in mind.
+
 | Point to consider | Why it matters |
 |---|---|
 | Keep cash for tax and living costs | Tax is due within 10 months of the day after learning of the death. Care and medical costs also need cash |
@@ -128,9 +137,25 @@ The exception is a building completed by December 21, 2026 on land that the owne
 
 Property that you simply inherited is not covered, because you did not buy it. However, if your late parent had bought the property less than five years earlier, it stays covered after you inherit it.
 
-## Does the rule cover property held by a company?
+## What about property held by a family asset management company?
 
-**The new five-year rule does not apply directly to property owned by a company.** What your family inherits is not the property but the shares or membership interest in the company. However, when shares are valued from the company's net assets, property that the company acquired within the previous three years is valued at market value. The National Tax Agency says it will also review this method. Whether holding property through a company is better depends on the company and the costs involved, so please check with a licensed tax accountant.
+**The new five-year rule does not apply directly to property held by an asset management company. However, a separate three-year rule applies to companies.**
+
+What your family inherits is not the property but the shares or membership interest in the company. For an asset management company that mainly holds real estate, the shares are often valued from its net assets, meaning its assets minus its debts and certain other amounts. The property is then valued as follows.
+
+| When the company acquired the property | How the property is valued |
+|---|---|
+| Within three years | Market value. The 80% valuation for individual owners is not available |
+| More than three years ago | From road land prices and the fixed asset tax value |
+
+If you have an asset management company, please also check the following.
+
+- **Property held for a long time**: property the company bought more than three years ago is generally not affected by the new rule
+- **Property the company buys from now on**: it is valued at market value for three years. The National Tax Agency says it will also review this three-year rule
+- **Moving property from yourself to the company**: the three years run from the company's acquisition. Tax on any gain and registration costs also apply
+- **Loans to the company**: money you have lent to the company is, as a rule, part of your estate at face value
+
+How the shares are valued depends on the size of the company and the mix of its assets. Please talk to a licensed tax accountant, with the financial statements, a list of properties, the shareholder register and the loan balances at hand.
 
 ## What about fractional real estate products?
 
@@ -141,6 +166,19 @@ Where there is reliable price information, the value can be based on 95% of the 
 The chart below summarizes the treatment by type of ownership.
 
 ![Treatment by type of ownership. Your own home: not covered. Rental property owned by an individual: covered within five years. Fractional real estate products: covered whenever bought. Property held by a company: not directly covered, but a separate three-year rule applies when valuing the shares.](/images/blog/souzokuzei-fudosan-5nen-mochikata-en.png)
+
+## Can you introduce property suited to inheritance planning?
+
+**Yes. Katoh Property Management introduces property that we consider suited to inheritance planning in Tokyo, Kanagawa, Chiba and Saitama, mainly in Kawasaki and Yokohama.**
+
+For inheritance planning, how far the taxable value falls is not the only point. The property should also be one you can keep for more than five years and your family can take over easily. We look at condominiums, houses and other property, and check the following before we suggest one.
+
+- **Is the price in line with the market?** We compare it with prices of nearby sales. Buying at a fair market price is also a condition for the 80% valuation
+- **Will it find tenants easily?** We check the distance from the station, the layout and nearby rents
+- **Will it be easy to sell later?** Your family may need to sell after the inheritance to pay tax or divide the estate
+- **Will it be easy to divide?** We consider whether one large property or several smaller ones would suit your family
+
+The tax effect depends on your family's situation and when the inheritance happens, so we cannot promise a saving. Please check the likely tax with a licensed tax accountant before you choose a property.
 
 ## Where should I start?
 
@@ -159,4 +197,4 @@ These rates apply to new inquiries received through this website or a personal r
 
 To get in touch, use the form on our [Buying page](/en/buy/) and tell us your preferred area and budget.
 
-> **Sources and notes** (in Japanese): National Tax Agency, [circular on the valuation of rental property](https://www.nta.go.jp/law/tsutatsu/kobetsu/hyoka/261200/index.htm) (December 21, 2026) and [results of the public consultation](https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000326065); [No. 4124, small residential land](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm); [No. 4152, calculating inheritance tax](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm); [No. 4614, land under rental buildings](https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4614.htm); Supreme Court judgment of April 19, 2022. This article is general information as of December 2026 and does not promise any tax saving. The National Tax Agency plans to publish further explanations and Q&As. Please confirm values, tax amounts and special rules with a licensed tax accountant or the tax office. English terms are our own reference translations. This English article is a translation for reference; the Japanese version is the original.
+> **Sources and notes** (in Japanese): National Tax Agency, [circular on the valuation of rental property](https://www.nta.go.jp/law/tsutatsu/kobetsu/hyoka/261200/index.htm) (December 21, 2026) and [results of the public consultation](https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000326065); [No. 4124, small residential land](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm); [No. 4152, calculating inheritance tax](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm); [No. 4614, land under rental buildings](https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4614.htm); [No. 4638, valuing unlisted shares](https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4638.htm); [general valuation circular, paragraph 185](https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/08/04.htm); Supreme Court judgment of April 19, 2022. This article is general information as of December 2026 and does not promise any tax saving. The National Tax Agency plans to publish further explanations and Q&As. Please confirm values, tax amounts and special rules with a licensed tax accountant or the tax office. English terms are our own reference translations. This English article is a translation for reference; the Japanese version is the original.
