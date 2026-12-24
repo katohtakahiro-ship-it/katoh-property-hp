@@ -198,7 +198,20 @@ def icon_souzoku(d, lang):
     d.text((325 * S, 440 * S), '5' if lang == 'en' else '5年', font=font('Bold', 50), fill=GOLD, anchor='mm')
 
 
+def icon_jikka(d):
+    """実家と、登記の書類"""
+    house(d, 65, 490, 1.35)
+    doc(d, 265, 150, 420, 350, lines=3, fill=NAVY)
+    E(d, (360, 290, 440, 370), fill=NAVY)
+    L(d, [(382, 330), (396, 345), (420, 315)], w=5)
+
+
 COVERS = {
+    'souzoku-jikka-baikyaku': dict(
+        icon=icon_jikka,
+        ja=('相続登記は法改正で義務に', '相続した実家を\n売るには？', '2027年3月末の期限・売却の流れ・税金の特例'),
+        en=('Registration is now mandatory', 'Selling an\ninherited house\nin Japan', 'The March 2027 deadline and tax reliefs'),
+    ),
     'souzokuzei-fudosan-5nen': dict(
         icon=icon_souzoku,
         ja=('2027年1月から評価が変わる', '相続税対策の\n不動産は\n「5年以上前」に', '80%評価の条件・5年後との差・注意点'),

@@ -101,6 +101,8 @@ Giving the property to a child after buying it does not restart the five years o
 
 We recommend not buying for the tax effect alone. Ask yourself **whether you would want to keep the property even without the tax benefit**.
 
+![Section image: balancing cash and property](/images/blog/souzokuzei-fudosan-5nen-section-haibun-en.png)
+
 ## Should I turn as much as possible into real estate?
 
 **We do not recommend converting everything, because inheritance tax is paid in cash as a rule.**
@@ -136,6 +138,8 @@ Land used for rental property also has a special rule that reduces its value by 
 The exception is a building completed by December 21, 2026 on land that the owner had already held for more than five years on that date. A building under construction on that date also qualifies if conditions such as a signed contract and payment of some of the cost are met. If construction starts later, allow five years from the completion and handover of the building.
 
 Property that you simply inherited is not covered, because you did not buy it. However, if your late parent had bought the property less than five years earlier, it stays covered after you inherit it.
+
+![Section image: family asset management companies, share values and the three-year rule](/images/blog/souzokuzei-fudosan-5nen-section-hojin-en.png)
 
 ## What about property held by a family asset management company?
 

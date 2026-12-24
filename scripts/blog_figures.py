@@ -210,6 +210,81 @@ if cairo is None:
             return path
 
 
+# ======================= souzoku-jikka-baikyaku =======================
+
+def jikka_kigen(lang='ja'):
+    """相続登記の期限"""
+    f = Fig(lang)
+    ja = lang == 'ja'
+    f.header('相続登記の期限は、相続を知った時期で決まる' if ja else 'Your deadline depends on when you learned of the inheritance',
+             '法改正により、相続登記は2024年4月1日から義務になりました。' if ja else 'Registering inherited property has been mandatory in Japan since April 1, 2024.')
+    x0, x1 = 330, 1090
+    X = lambda t: x0 + (x1 - x0) * (t - 2023.2) / (2029 - 2023.2)
+    rows = [('2024年4月1日より前に', '知った場合', 2024.25, 2027.25, '2024年4月1日（施行）', '2027年3月31日', GOLD),
+            ('2024年4月1日以後に', '知った場合', 2025.69, 2028.69, '2025年9月10日に知った', '2028年9月10日', BLUE)] if ja else [
+            ('Learned before', 'April 1, 2024', 2024.25, 2027.25, 'April 1, 2024 (law starts)', 'March 31, 2027', GOLD),
+            ('Learned on or after', 'April 1, 2024', 2025.69, 2028.69, 'Learned Sept 10, 2025', 'Sept 10, 2028', BLUE)]
+    for i, (a, b, s0, e, sl, el, col) in enumerate(rows):
+        y0 = 150 + i * 178
+        y = y0 + 88
+        f.rect(60, y0, W - 120, 162, WHITE, LINE, r=6)
+        f.rect(60, y0, 6, 162, col)
+        f.text(88, y0 + 78, a, 20, NAVY, True)
+        f.text(88, y0 + 108, b, 20, NAVY, True)
+        f.line([(X(2023.4), y), (X(2028.95), y)], LINE, 4)
+        f.line([(X(s0), y), (X(e), y)], col, 12)
+        for t in (s0, e):
+            f.circle(X(t), y, 13, col)
+            f.circle(X(t), y, 5, WHITE)
+        f.text(X(s0), y - 30, sl, 17, NAVY, False, 'center')
+        f.text(X(e), y - 30, el, 21, col, True, 'center')
+        f.text((X(s0) + X(e)) / 2, y + 42, '3年' if ja else '3 years', 22, col, True, 'center')
+    f.rect(60, 510, W - 120, 82, NAVY, r=6)
+    f.text(W / 2, 560, '正当な理由なく期限を過ぎると、10万円以下の過料の対象' if ja else
+           'Missing it without a valid reason: a civil fine of up to ¥100,000', 25, WHITE, True, 'center')
+    f.footer('「知った」は、不動産を相続で取得したことを知った日。法務省「相続登記の申請義務化に関するQ&A」をもとに作成。' if ja else
+             '"Learned" means the day you learned you had inherited the property. Based on the Ministry of Justice Q&A.')
+    return f.save('souzoku-jikka-baikyaku-kigen')
+
+
+def jikka_souba(lang='ja'):
+    """一都3県の主要都市の、戸建ての成約価格（data/jikka_souba.csv）"""
+    f = Fig(lang)
+    ja = lang == 'ja'
+    f.header('一都3県の主要都市で、戸建てはいくらで売れているか' if ja else 'What houses sell for in Greater Tokyo',
+             '成約価格の中央値です。建てた時期で分けています。' if ja else 'Median closed prices, by when the house was built.')
+    with open(OUT.parents[2] / 'data' / 'jikka_souba.csv', encoding='utf-8') as fh:
+        d = {(r['都市'], r['種類']): int(r['価格中央値_万円']) for r in csv.DictReader(fh)}
+    kinds = [('戸建て（2000年以前）', '2000年以前に建てた家' if ja else 'Built in 2000 or earlier', GOLD),
+             ('戸建て（2001〜2015年）', '2001〜2015年に建てた家' if ja else 'Built 2001–2015', BLUE)]
+    lx = 60
+    for _, lab, col in kinds:
+        f.rect(lx, 145, 18, 18, col)
+        f.text(lx + 27, 161, lab, 17, NAVY)
+        lx += 60 + f.width(lab, 17)
+    # データの都市名: 図での表記（行ごと）
+    cities = {'東京23区': ("Tokyo's 23", 'wards'), '川崎市': ('Kawasaki',), '横浜市': ('Yokohama',), 'さいたま市': ('Saitama City',),
+              '千葉市・市川市・船橋市・習志野市・浦安市': ('Chiba, Ichikawa,', 'Funabashi,', 'Narashino, Urayasu')}
+    if ja:
+        cities = {k: (k,) for k in cities}
+        cities['千葉市・市川市・船橋市・習志野市・浦安市'] = ('千葉市・市川市', '船橋市・習志野市', '浦安市')
+    vmax = max(d[p, kinds[1][0]] for p in cities)
+    for i, (p, names) in enumerate(cities.items()):
+        y = 180 + i * 85
+        f.rect(60, y, W - 120, 76, WHITE, LINE, r=6)
+        size, step = {1: (22, 0), 2: (20, 25), 3: (15, 21)}[len(names)]
+        for j, t in enumerate(names):
+            f.text(88, y + 38 + size * 0.36 + (j - (len(names) - 1) / 2) * step, t, size, NAVY, True)
+        for j, (kind, _, col) in enumerate(kinds):
+            v = d[p, kind]
+            by, bw = y + 10 + j * 30, 620 * v / vmax
+            f.rect(245, by, bw, 25, col, r=3)
+            f.text(245 + bw + 14, by + 20, f'{v:,}万円' if ja else f'¥{v / 100:g} million', 19, NAVY, True)
+    f.footer('敷地50〜300㎡・前面道路4m以上、2024年7月〜2026年6月の取引。国土交通省「不動産情報ライブラリ」の成約価格情報を当社で集計。' if ja else
+             'Plots of 50–300 m², front road 4 m or wider, July 2024 to June 2026. Our calculation from MLIT closed price data.')
+    return f.save('souzoku-jikka-baikyaku-souba')
+
+
 # ======================= souzokuzei-fudosan-5nen =======================
 
 def souzoku_hikaku(lang):
@@ -1038,6 +1113,10 @@ def kounyu_tesuryo(lang):
 
 if __name__ == '__main__':
     only = sys.argv[1:]
+    if not only or 'souzoku-jikka-baikyaku' in only:
+        for lang in ('ja', 'en'):
+            print(jikka_kigen(lang))
+            print(jikka_souba(lang))
     if not only or 'souzokuzei-fudosan-5nen' in only:
         for lang in ('ja', 'en'):
             print(souzoku_hikaku(lang))
