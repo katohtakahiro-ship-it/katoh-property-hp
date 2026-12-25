@@ -210,6 +210,73 @@ if cairo is None:
             return path
 
 
+# ======================= kaitori-chukai-chigai =======================
+
+def kaitori_uchiwake(lang='ja'):
+    """買取価格の決まり方（計算例）"""
+    ja = lang == 'ja'
+    f = Fig(lang)
+    f.header('買取価格は、再販売する価格から引き算で決まる' if ja else 'A buyout price is the resale price minus costs and profit',
+             '仕組みを示すための計算例です。実際の金額は物件によって変わります。' if ja
+             else 'An example to show how it works. Actual amounts depend on the property.')
+    x0, scale = 330, 700 / 5200
+    names = (('再販売する価格', 'リフォーム費用', '税金・登記・販売の費用', '会社の利益', '買取価格') if ja
+             else ('Resale price', 'Renovation', 'Taxes, fees, selling costs', "Company's profit", 'Buyout price'))
+    labels = (('5,200万円', '−500万円', '−250万円', '−450万円', '4,000万円') if ja
+              else ('¥52,000,000', '−¥5,000,000', '−¥2,500,000', '−¥4,500,000', '¥40,000,000'))
+    bars = ((0, 5200, NAVY), (4700, 500, LIGHT), (4450, 250, LIGHT), (4000, 450, BLUE), (0, 4000, GOLD))
+    f.rect(60, 150, W - 120, 450, WHITE, LINE, r=6)
+    for i, (name, label, (start, v, col)) in enumerate(zip(names, labels, bars)):
+        y = 172 + i * 84
+        ends = i in (0, 4)
+        f.text(88, y + 43, name, 21 if ja else 18, NAVY, ends)
+        f.rect(x0 + start * scale, y + 12, v * scale, 46, col, r=3)
+        if ends:
+            f.text(x0 + 20, y + 44, label, 25, WHITE, True)
+        else:
+            f.text(x0 + start * scale - 16, y + 44, label, 22, NAVY, True, 'right')
+        if i < 4:
+            xe = x0 + (5200 if i == 0 else start) * scale
+            f.line([(xe, y + 58), (xe, y + 96)], LIGHT, 1.5)
+    f.footer('税金・登記・販売の費用には、持っている間の管理費や借入れの利息なども含みます。' if ja
+             else 'Taxes, fees and selling costs include management fees and loan interest while the company holds the property.')
+    return f.save('kaitori-chukai-chigai-uchiwake')
+
+
+def kaitori_tedori(lang='ja'):
+    """買取と仲介の手取り（計算例）"""
+    ja = lang == 'ja'
+    f = Fig(lang)
+    if ja:
+        f.header('売却価格から手数料を引いた、手取りで比べる', '買取4,000万円、仲介での成約4,600万円とした計算例です。')
+        lp, ln = '売却価格', '手取り'
+        cards = [('買取', BLUE, '4,000万円', '仲介手数料', 'なし', '4,000万円', 4000),
+                 ('仲介（当社に依頼）', GOLD, '4,600万円', '仲介手数料（税込）', '79.2万円', '4,520.8万円', 4520.8)]
+    else:
+        f.header('Compare what you keep after the fee', 'An example with a buyout at ¥40 million and a brokered sale at ¥46 million.')
+        lp, ln = 'Sale price', 'You keep'
+        cards = [('Direct buyout', BLUE, '¥40,000,000', 'Brokerage fee', 'None', '¥40,000,000', 4000),
+                 ('Through a broker (us)', GOLD, '¥46,000,000', 'Brokerage fee (incl. tax)', '¥792,000', '¥45,208,000', 4520.8)]
+    for k, (title, col, price, fl, fee, net, v) in enumerate(cards):
+        x, w = 60 + k * 550, 530
+        f.card(x, 150, w, 345, col)
+        f.text(x + 28, 200, title, 25, NAVY, True)
+        for j, (a, b) in enumerate(((lp, price), (fl, fee))):
+            y = 246 + j * 44
+            f.text(x + 28, y, a, 19, GRAY)
+            f.text(x + w - 28, y, b, 21, NAVY, True, 'right')
+        f.line([(x + 28, 312), (x + w - 28, 312)])
+        f.text(x + 28, 366, ln, 21, NAVY, True)
+        f.text(x + w - 28, 374, net, 40, col, True, 'right')
+        f.rect(x + 28, 412, (w - 56) * v / 4600, 46, col, r=3)
+    f.rect(60, 515, W - 120, 80, NAVY, r=6)
+    f.text(W / 2, 565, 'この例では、仲介のほうが手取りが約520万円多い' if ja
+           else 'In this example, you keep about ¥5.2 million more with a broker', 26, WHITE, True, 'center')
+    f.footer('当社の手数料は成約価格の1.5%＋3万円（税別）。当社サイト・ご紹介からの新規のご相談が対象。800万円以下は対象外。売却価格は仮の数字。' if ja
+             else 'Our fee: 1.5% + ¥30,000, plus tax, for new inquiries via our website or a referral. Not for prices of ¥8 million or less.')
+    return f.save('kaitori-chukai-chigai-tedori')
+
+
 # ======================= souzoku-jikka-baikyaku =======================
 
 def jikka_kigen(lang='ja'):
@@ -1113,6 +1180,10 @@ def kounyu_tesuryo(lang):
 
 if __name__ == '__main__':
     only = sys.argv[1:]
+    if not only or 'kaitori-chukai-chigai' in only:
+        for lang in ('ja', 'en'):
+            print(kaitori_uchiwake(lang))
+            print(kaitori_tedori(lang))
     if not only or 'souzoku-jikka-baikyaku' in only:
         for lang in ('ja', 'en'):
             print(jikka_kigen(lang))

@@ -206,7 +206,20 @@ def icon_jikka(d):
     L(d, [(382, 330), (396, 345), (420, 315)], w=5)
 
 
+def icon_kaitori(d):
+    """家と、高さの違う2本の棒（買取と仲介）"""
+    house(d, 155, 300, 1.0)
+    L(d, [(50, 510), (430, 510)])
+    R(d, (110, 420, 200, 510), r=4)
+    R(d, (280, 350, 370, 510), r=4, fill=GOLD)
+
+
 COVERS = {
+    'kaitori-chukai-chigai': dict(
+        icon=icon_kaitori,
+        ja=('買取の話が来ている方へ', '不動産会社の\n買取価格は妥当？', '急がないなら仲介が高く売れやすい理由'),
+        en=('Received a buyout offer?', 'Is a direct\nbuyout price fair\nin Japan?', 'Why listing with a broker often pays more'),
+    ),
     'souzoku-jikka-baikyaku': dict(
         icon=icon_jikka,
         ja=('相続登記は法改正で義務に', '相続した実家を\n売るには？', '2027年3月末の期限・売却の流れ・税金の特例'),
