@@ -109,7 +109,7 @@ export function getAreaPages(locale: Locale): Record<AreaKey, AreaContent> {
               '多摩区（登戸・向ヶ丘遊園）：中古マンションは約3,220万円。新築戸建ては5,300万円で、市全体（5,100万円）を上回ります',
               '麻生区（新百合ヶ丘）：中古マンションは約2,760万円で市内で一番抑えめです。戸建ての土地は中古160㎡、新築125㎡で、市内で一番広くなっています',
             ],
-            links: [{ label: '川崎市のタワーマンション、区ごとの棟数と物件一覧（記事）', href: '/blog/kawasaki-tower-mansion-ku-betsu/' }],
+            links: [{ label: '川崎市のタワーマンション、区ごとの棟数と物件一覧（記事）', href: '/blog/kawasaki-tower-mansion-ku-betsu/' }, { label: '川崎市内最大のマンション、パークシティ新川崎の売却・購入（記事）', href: '/blog/park-city-shinkawasaki/' }],
           },
           {
             q: '神奈川県で一番地価の高い住宅地は、武蔵小杉ですか？',
@@ -230,7 +230,7 @@ export function getAreaPages(locale: Locale): Record<AreaKey, AreaContent> {
             'Tama (Noborito, Mukogaoka-Yuen): resale condos are about ¥32,200,000. New houses at ¥53,000,000 are above the city median (¥51,000,000)',
             'Asao (Shin-Yurigaoka): the lowest condo prices in the city at about ¥27,600,000, and the largest house plots, 160 m² for resale and 125 m² for new',
           ],
-          links: [{ label: 'Tower condominiums in Kawasaki: count and list by ward (article)', href: '/en/blog/kawasaki-tower-mansion-ku-betsu/' }],
+          links: [{ label: 'Tower condominiums in Kawasaki: count and list by ward (article)', href: '/en/blog/kawasaki-tower-mansion-ku-betsu/' }, { label: 'Park City Shin-Kawasaki, the largest condominium in Kawasaki: buying and selling (article)', href: '/en/blog/park-city-shin-kawasaki/' }],
         },
         {
           q: 'Is Musashi-Kosugi the most expensive residential land in Kanagawa?',

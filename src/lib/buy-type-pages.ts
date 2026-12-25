@@ -522,6 +522,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
             links: [
               { label: '武蔵小杉の中古マンションは東京23区を超えたのか？（記事）', href: '/blog/musashikosugi-mansion-2021-2025/' },
               { label: '川崎市のマンション価格の目安をその場で調べる（簡易査定）', href: '/sell/satei/' },
+              { label: '川崎市内最大のマンション、パークシティ新川崎の売却・購入（記事）', href: '/blog/park-city-shinkawasaki/' },
               { label: '東京23区の中古マンション相場と、川崎・横浜との比較', href: '/buy/chuko-mansion/tokyo-23ku/' },
             ],
           },
@@ -1134,6 +1135,7 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
           links: [
             { label: 'Have Musashikosugi resale condo prices overtaken central Tokyo? (article)', href: '/en/blog/musashikosugi-mansion-2021-2025/' },
             { label: 'Estimate a Kawasaki condo’s price instantly (valuation tool)', href: '/en/sell/valuation/' },
+            { label: 'Park City Shin-Kawasaki, the largest condominium in Kawasaki: buying and selling (article)', href: '/en/blog/park-city-shin-kawasaki/' },
             { label: 'Resale condo prices in Tokyo’s 23 wards, compared with Kawasaki and Yokohama', href: '/en/buy/resale-condo/tokyo/' },
           ],
         },
