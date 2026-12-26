@@ -307,7 +307,81 @@ def art_wariai(d):
 
 
 # 記事の中扉絵（出力は public/images/blog/）
+
+
+# 記事の中扉絵（出力は public/images/blog/）。英語の文字が None のものは日本語だけ描く（英訳時に足す）
 BLOG = tm.ROOT / 'public' / 'images' / 'blog'
+def plane(d, cx, cy, k=1.0, deg=-30):
+    """上から見た飛行機。deg は進む向き（0 が右、マイナスで上向き）"""
+    a = math.radians(deg)
+    pts = [(48, 0), (38, -7), (14, -7), (-10, -44), (-22, -44), (-10, -7), (-32, -7), (-42, -20), (-50, -20), (-44, 0)]
+    pts += [(x, -y) for x, y in pts[-2:0:-1]]
+    q = [(cx + k * (x * math.cos(a) - y * math.sin(a)), cy + k * (x * math.sin(a) + y * math.cos(a))) for x, y in pts]
+    d.polygon([(x * S, y * S) for x, y in q], fill=NAVY)
+    L(d, q + q[:2], w=4)
+
+
+def globe(d, cx, cy, r):
+    E(d, (cx - r, cy - r, cx + r, cy + r), w=5)
+    E(d, (cx - r * 0.45, cy - r, cx + r * 0.45, cy + r), w=4)
+    L(d, [(cx, cy - r), (cx, cy + r)], w=4)
+    L(d, [(cx - r, cy), (cx + r, cy)], w=4)
+    for dy in (-0.5, 0.5):
+        L(d, [(cx - r * 0.866, cy + r * dy), (cx + r * 0.866, cy + r * dy)], w=4)
+
+
+def art_umikoe(d):
+    """地球から日本の家へ、海を越える"""
+    globe(d, 140, 235, 95)
+    house(d, 370, 330, 0.95)
+    for a in range(208, 334, 9):
+        d.arc([v * S for v in (130, 70, 440, 330)], a, a + 4, fill=GOLD, width=4 * S)
+    plane(d, 285, 70, 0.95, 0)
+    L(d, [(345, 330), (530, 330)], w=5)
+
+
+def art_kinin(d):
+    """帰国の飛行機、カレンダー、家"""
+    R(d, (50, 150, 240, 325), w=5, r=10)
+    L(d, [(50, 202), (240, 202)], w=5)
+    for x in (98, 192):
+        L(d, [(x, 130), (x, 168)], w=5)
+    for y in (222, 270):
+        for x in (74, 130, 186):
+            R(d, (x, y, x + 28, y + 26), w=3, r=2)
+    L(d, [(188, 282), (198, 294), (220, 264)], w=6)
+    house(d, 340, 325, 1.05)
+    plane(d, 265, 80, 0.95, 20)
+    for x, y in ((195, 54), (170, 45), (145, 36)):
+        L(d, [(x, y), (x - 12, y - 4)], w=4)
+
+
+def art_kashi(d):
+    """家と鍵、借りる人"""
+    house(d, 55, 330, 1.2)
+    E(d, (285, 100, 355, 170), w=5)
+    E(d, (308, 123, 332, 147), w=4)
+    L(d, [(355, 135), (475, 135)])
+    for x in (430, 465):
+        L(d, [(x, 135), (x, 162)])
+    for x in (345, 455):
+        E(d, (x - 24, 208, x + 24, 256), w=5)
+        d.arc([v * S for v in (x - 46, 268, x + 46, 392)], 180, 360, fill=GOLD, width=5 * S)
+        L(d, [(x - 46, 330), (x + 46, 330)], w=5)
+
+
+def art_ginkou(d):
+    """銀行の建物と硬貨"""
+    L(d, [(60, 155), (210, 65), (360, 155), (60, 155)], w=5)
+    E(d, (196, 104, 224, 132), w=4)
+    L(d, [(75, 178), (345, 178)], w=5)
+    for x in (100, 166, 232, 298):
+        R(d, (x, 194, x + 24, 290), w=4, r=2)
+    L(d, [(75, 306), (345, 306)], w=5)
+    L(d, [(55, 330), (365, 330)], w=5)
+    yen(d, 445, 270, 62)
+
+
 BLOG_SPECS = {
     'souzoku-jikka-baikyaku-section-nagare': (art_nagare, ('売却の進め方', '登記の前から、準備を始める'), ('Steps to a sale', 'Start before registration')),
     'souzoku-jikka-baikyaku-section-kyodai': (art_kyodai, ('兄弟での分け方', '共有の家と、古い家の扱い'), ('Sharing a house', 'Siblings and old buildings')),
@@ -331,6 +405,21 @@ BLOG_SPECS |= {
     YOKO + 'zeikin': (art_zeikin, ('売却と税金', '利益が出たときに確かめる'), ('Tax on the sale', 'What to check if you gain')),
     YOKO + 'soudan': (art_trade, ('横浜の売却相談', '査定と手数料のご案内'), ('Selling with us', 'Our valuation and our fee')),
 }
+KA = 'kaigai-annai-section-'
+# 海外のお客様向けの案内ページ（日英で読者が違うので、片方だけの絵は None にする）
+BLOG_SPECS |= {
+    KA + 'umikoe': (art_umikoe, ('海外から売買する', '契約も登記も、帰国せずに'), ('Open to foreigners', 'No nationality or visa limit')),
+    KA + 'zeikin': (art_zeikin, ('自宅を売る', '控除の期限と、源泉徴収'), None),
+    KA + 'souzoku': (art_kyodai, ('相続した実家', '売る前に、相続登記を済ませる'), None),
+    KA + 'kinin': (art_kinin, ('帰任と住まい', '支払い方法を先に決める'), None),
+    KA + 'kashi': (art_kashi, ('留守中に貸す', '借主の募集と、入居後の管理'), None),
+    KA + 'madoguchi': (art_renraku, ('日本の窓口', '税金・総会・登記の連絡を受ける'), ('After you buy', 'Someone in Japan to receive mail')),
+    KA + 'chigai': (art_zairyu, None, ('Where you live', 'Abroad or in Japan')),
+    KA + 'loan': (art_ginkou, None, ('Mortgages', 'Your residence status matters')),
+    KA + 'hiyou': (art_nagare, None, ('What it costs', 'Fee, registration and taxes')),
+    KA + 'keiyaku': (art_honyaku, None, ('The contract', 'The Japanese original prevails')),
+    KA + 'area': (art_minato, None, ('Where we work', 'Greater Tokyo and beyond')),
+}
 SPECS = {
     'section-souba': (art_city, ('川崎市の相場', '7つの区を、成約価格でくらべる'), ('Prices in Kawasaki', 'Seven wards, by closed price')),
     'section-kosugi': (art_kosugi, ('武蔵小杉', '住宅地の地価と、マンションの価格'), ('Musashi-Kosugi', 'Land prices and condo prices')),
@@ -351,6 +440,8 @@ def main():
         if only and name not in only:
             continue
         for lang, texts in (('ja', ja), ('en', en)):
+            if not texts:
+                continue
             title, sub = texts
             img = Image.new('RGB', (W * S, H * S), NAVY)
             d = ImageDraw.Draw(img)

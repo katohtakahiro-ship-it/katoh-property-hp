@@ -5,6 +5,7 @@ import { getPurposePages, PURPOSE_KEYS } from '../lib/purpose-pages';
 import { localePath, type Locale } from '../i18n';
 import { TAX_AGENT_PATH } from '../lib/tax-agent';
 import { LANDLORD_PATH } from '../lib/landlord';
+import { getOverseasPage, OVERSEAS_PATH } from '../lib/overseas';
 import { getAreaPages } from '../lib/area-pages';
 
 interface Props {
@@ -16,47 +17,89 @@ const site = siteFor(locale);
 const year = new Date().getFullYear();
 const purposes = getPurposePages(locale);
 const areas = Object.values(getAreaPages(locale));
+const ja = locale === 'ja';
+
+/**
+ * リンクは4つに分類して並べる（2026-12-27）。増やすときは該当する分類に足す。
+ * エリアは川崎市だけに見えないよう、川崎・横浜と東京23区の物件種別ページを並べる。横浜市・東京のエリアページができたら areas に入り自動で増える。
+ */
+const groups = [
+  {
+    title: ja ? '売買・賃貸' : 'Buy, sell, rent',
+    links: [
+      ...PURPOSE_KEYS.map((k) => ({ href: purposes[k].path, label: purposes[k].label })),
+      { href: LANDLORD_PATH[locale], label: ja ? '貸したい方へ' : 'Rent out your home' },
+    ],
+  },
+  {
+    title: ja ? 'エリアから探す' : 'Areas',
+    links: [
+      ...areas.map((a) => ({ href: a.path, label: a.label })),
+      { href: ja ? '/buy/chuko-mansion/' : '/en/buy/resale-condo/', label: ja ? '川崎・横浜の中古マンション' : 'Kawasaki & Yokohama condos' },
+      { href: ja ? '/buy/chuko-kodate/' : '/en/buy/resale-house/', label: ja ? '川崎・横浜の中古戸建て' : 'Kawasaki & Yokohama houses' },
+      { href: ja ? '/buy/shinchiku-kodate/' : '/en/buy/new-house/', label: ja ? '川崎・横浜の新築戸建て' : 'Kawasaki & Yokohama new houses' },
+      { href: ja ? '/buy/chuko-mansion/tokyo-23ku/' : '/en/buy/resale-condo/tokyo/', label: ja ? '東京23区の中古マンション' : 'Tokyo condos' },
+      { href: ja ? '/buy/chuko-kodate/tokyo-23ku/' : '/en/buy/resale-house/tokyo/', label: ja ? '東京23区の中古戸建て' : 'Tokyo houses' },
+      { href: ja ? '/buy/shinchiku-kodate/tokyo-23ku/' : '/en/buy/new-house/tokyo/', label: ja ? '東京23区の新築戸建て' : 'Tokyo new houses' },
+    ],
+  },
+  {
+    title: ja ? '海外にお住まいの方' : 'International clients',
+    links: [
+      { href: OVERSEAS_PATH[locale], label: getOverseasPage(locale).label },
+      { href: TAX_AGENT_PATH[locale], label: ja ? '納税管理人' : 'Tax agent' },
+      { href: localePath(locale, '/blog/kokunai-kanrinin/'), label: ja ? '国内管理人（マンション）' : 'Domestic administrator' },
+      { href: ja ? '/blog/kokunai-renrakusaki/' : '/en/blog/contact-person-in-japan-property-register/', label: ja ? '国内連絡先（登記）' : 'Contact person in Japan' },
+    ],
+  },
+  {
+    title: ja ? '会社情報' : 'Company',
+    links: [
+      { href: localePath(locale, '/#company'), label: ja ? '会社概要' : 'About us' },
+      { href: site.representative.profilePath, label: ja ? '代表プロフィール' : 'Our representative' },
+      { href: localePath(locale, '/blog/'), label: ja ? 'ブログ' : 'Blog' },
+      { href: localePath(locale, '/privacy/'), label: ja ? 'プライバシーポリシー' : 'Privacy policy' },
+      { href: localePath(locale, '/tokushoho/'), label: ja ? '特定商取引法に基づく表記' : 'Legal notice' },
+    ],
+  },
+];
 ---
 
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-inner">
-      <div>
+    <div class="footer-top">
+      <div class="footer-brand">
         <div class="footer-logo"><Logo locale={locale} /></div>
         <p class="footer-license">{site.license}</p>
-        <p class="footer-links">
-          {PURPOSE_KEYS.map((k) => <a href={purposes[k].path}>{purposes[k].label}</a>)}
-          <a href={LANDLORD_PATH[locale]}>{locale === "ja" ? "貸したい方へ" : "Renting out your home"}</a>
-          {areas.map((a) => <a href={a.path}>{a.label}</a>)}
-          <a href={TAX_AGENT_PATH[locale]}>{locale === "ja" ? "納税管理人" : "Tax agent"}</a>
-          <a href={localePath(locale, "/blog/")}>{locale === "ja" ? "ブログ" : "Blog"}</a>
-          <a href={site.representative.profilePath}>{locale === "ja" ? "代表プロフィール" : "About Takahiro Katoh"}</a>
-          <a href={localePath(locale, "/privacy/")}>{locale === "ja" ? "プライバシーポリシー" : "Privacy Policy"}</a>
-          <a href={localePath(locale, "/tokushoho/")}>{locale === "ja" ? "特定商取引法に基づく表記" : "Legal Notice"}</a>
-        </p>
+        <address class="footer-meta">{site.address.full}</address>
       </div>
-      <address class="footer-meta">
-        {site.address.full}<br />
-        {site.name}<br />
-        © {year} {site.name}
-      </address>
+      <nav class="footer-nav" aria-label={ja ? 'フッター' : 'Footer'}>
+        {groups.map((g) => (
+          <div>
+            <p class="footer-heading">{g.title}</p>
+            <ul>
+              {g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </nav>
     </div>
+    <p class="footer-copy">© {year} {site.name}</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
     background: #111120;
-    padding: 3rem 0;
+    padding: 3rem 0 2rem;
     border-top: 1px solid rgba(201, 168, 76, 0.15);
   }
 
-  .footer-inner {
+  .footer-top {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
+    flex-direction: column;
+    gap: 2.5rem;
   }
 
   .footer-logo {
@@ -64,38 +107,63 @@ const areas = Object.values(getAreaPages(locale));
     line-height: 0;
   }
 
+  .footer-license,
+  .footer-meta,
+  .footer-copy {
+    font-style: normal;
+    font-size: 0.75rem;
+    line-height: 1.8;
+    color: rgba(250, 248, 243, 0.55);
+  }
+
   .footer-license {
-    font-size: 0.75rem;
-    color: rgba(250, 248, 243, 0.35);
-    margin-top: 0.5rem;
+    margin-top: 0.8rem;
   }
 
-  .footer-links {
-    margin-top: 0.6rem;
-    font-size: 0.75rem;
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 2rem;
   }
 
-  .footer-links a {
-    color: rgba(250, 248, 243, 0.5);
+  .footer-heading {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .footer-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-nav a {
+    display: inline-block;
+    padding: 0.25rem 0;
+    font-size: 0.8rem;
+    color: rgba(250, 248, 243, 0.75);
     text-decoration: none;
-    margin-right: 1.2rem;
   }
 
-  .footer-links a:hover {
+  .footer-nav a:hover {
     color: var(--gold);
   }
 
-  .footer-meta {
-    font-style: normal;
-    font-size: 0.75rem;
-    color: rgba(250, 248, 243, 0.35);
-    line-height: 1.8;
-    text-align: right;
+  .footer-copy {
+    margin-top: 2.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(250, 248, 243, 0.1);
   }
 
-  @media (max-width: 600px) {
-    .footer-meta {
-      text-align: left;
+  @media (max-width: 760px) {
+    .footer-nav {
+      grid-template-columns: 1fr 1fr;
+      justify-content: normal;
+      gap: 2rem 1.5rem;
+      width: 100%;
     }
   }
 </style>
