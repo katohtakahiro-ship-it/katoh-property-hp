@@ -1501,8 +1501,117 @@ def kounyu_tesuryo(lang):
     return f.save('kaigai-kara-kounyu-tesuryo')
 
 
+# ======================= yokohama-mansion-baikyaku-tesuryo =======================
+YOKO = 'yokohama-mansion-baikyaku-tesuryo'
+YOKO_EN = {'西区': 'Nishi', '中区': 'Naka', '神奈川区': 'Kanagawa', '都筑区': 'Tsuzuki', '港北区': 'Kohoku', '青葉区': 'Aoba',
+           '鶴見区': 'Tsurumi', '戸塚区': 'Totsuka', '南区': 'Minami', '泉区': 'Izumi', '緑区': 'Midori', '瀬谷区': 'Seya',
+           '磯子区': 'Isogo', '保土ケ谷区': 'Hodogaya', '栄区': 'Sakae', '金沢区': 'Kanazawa', '港南区': 'Konan', '旭区': 'Asahi'}
+
+
+def yoko_hikaku(lang):
+    """横浜市の3つの価格での、仲介手数料の上限と当社"""
+    ja = lang == 'ja'
+    f = Fig(lang)
+    prices = (2500, 4100, 6000)
+    cap = [round((p * 3 + 600) * 110) for p in prices]
+    ours = [c // 2 for c in cap]
+    if ja:
+        f.header('横浜市のマンションを売るときの仲介手数料', '横浜市の成約価格の、下から4分の1・真ん中・上から4分の1で計算（税込）')
+        leg = ['法定上限（3%＋6万円＋税）', '当社（1.5%＋3万円＋税）']
+        tags = ('下から4分の1', '真ん中（中央値）', '上から4分の1')
+        price = lambda p: f'{p:,}万円'
+        fmt = lambda v: f'{v / 10000:g}万円'
+        note = '当社の手数料は、当社サイト・ご紹介から新規にご相談いただいた売却が対象。800万円以下の物件は対象外。'
+    else:
+        f.header('Brokerage fee for selling a condo in Yokohama', 'At the lower quarter, middle and upper quarter of closed prices (incl. tax)')
+        leg = ['Legal maximum (3% + ¥60,000 + tax)', 'Our fee (1.5% + ¥30,000 + tax)']
+        tags = ('Lower quarter', 'Median', 'Upper quarter')
+        price = lambda p: f'¥{p / 100:g} million'
+        fmt = lambda v: f'¥{v:,}'
+        note = 'Our fee is for new sale inquiries via our website or a referral. Not for properties at ¥8 million or less.'
+    f.rect(60, 146, 20, 20, BLUE)
+    f.text(90, 163, leg[0], 18, NAVY)
+    lx = 90 + f.width(leg[0], 18) + 60
+    f.rect(lx - 30, 146, 20, 20, GOLD)
+    f.text(lx, 163, leg[1], 18, NAVY)
+    for i, p in enumerate(prices):
+        y = 190 + i * 138
+        f.rect(60, y, W - 120, 124, WHITE, LINE, r=6)
+        f.text(88, y + 56, price(p), 27, NAVY, True)
+        f.text(88, y + 90, tags[i], 17, GRAY)
+        for k, (v, col) in enumerate(((cap[i], BLUE), (ours[i], GOLD))):
+            by = y + 18 + k * 46
+            bw = 610 * v / cap[-1]
+            f.rect(300, by, bw, 38, col, r=3)
+            f.text(300 + bw + 16, by + 28, fmt(v), 23, NAVY, True)
+    f.footer(note)
+    return f.save(f'{YOKO}-hikaku')
+
+
+def yoko_ku(lang):
+    """横浜市18区の成約価格の中央値"""
+    import csv
+    ja = lang == 'ja'
+    f = Fig(lang)
+    with (OUT.parents[2] / 'data' / 'yokohama_mansion_ward.csv').open(encoding='utf-8') as fh:
+        rows = [(r['区'], int(r['中央値_万円'])) for r in csv.DictReader(fh)]
+    city = rows[0][1]
+    rows = rows[1:]
+    if ja:
+        f.header('横浜市18区の、中古マンションの成約価格', f'成約価格の中央値（専有面積55㎡以上）。横浜市全体は{city:,}万円。')
+    else:
+        f.header('Closed condo prices in the 18 wards of Yokohama', f'Median closed price, 55 m² or more. Citywide median: ¥{city / 100:g} million.')
+    vmax = rows[0][1]
+    for i, (k, v) in enumerate(rows):
+        x, y = 60 + (i // 9) * 550, 150 + (i % 9) * 51
+        f.rect(x, y, 530, 45, WHITE, LINE, r=4)
+        f.text(x + 16, y + 31, k if ja else YOKO_EN[k], 21, NAVY, True)
+        bw = 235 * v / vmax
+        f.rect(x + 145, y + 10, bw, 25, GOLD if v > city else BLUE, r=3)
+        f.text(x + 145 + bw + 12, y + 31, f'{v:,}万円' if ja else f'¥{v / 100:g}M', 21, NAVY, True)
+    f.footer('金色は市全体の中央値より高い区。国土交通省「不動産情報ライブラリ」2025年7月〜2026年6月の成約をもとに当社が集計。' if ja
+             else 'Gold: above the citywide median. Our calculation from MLIT closed-price data, July 2025 to June 2026.')
+    return f.save(f'{YOKO}-ku')
+
+
+def yoko_tedori(lang):
+    """4,100万円で売れたときの、手数料を引いた金額"""
+    ja = lang == 'ja'
+    f = Fig(lang)
+    if ja:
+        f.header('4,100万円で売れたとき、手数料を引くといくら残る？', '仲介手数料（税込）だけを引いた計算例です。')
+        rows = ('売れた価格', '仲介手数料（税込）')
+        cards = (('法定上限の場合', BLUE, '4,100万円', '−141.9万円', '3,958.1万円'), ('当社に依頼した場合', GOLD, '4,100万円', '−70.95万円', '4,029.05万円'))
+        left, diff = '残る金額', '差は 70.95万円'
+        note = 'ローンの残り・登記の費用・税金などは含みません。当社サイト・ご紹介からの新規のご相談が対象。800万円以下は対象外。'
+    else:
+        f.header('Selling at ¥41 million: what is left after the fee?', 'An example that subtracts only the brokerage fee, including tax.')
+        rows = ('Sale price', 'Brokerage fee (incl. tax)')
+        cards = (('At the legal maximum', BLUE, '¥41,000,000', '−¥1,419,000', '¥39,581,000'), ('With us', GOLD, '¥41,000,000', '−¥709,500', '¥40,290,500'))
+        left, diff = 'Left after the fee', 'Difference: ¥709,500'
+        note = 'Excludes mortgage, registration costs and tax. For new inquiries via our website or a referral; not at ¥8 million or less.'
+    for i, (title, col, price, fee, net) in enumerate(cards):
+        x, w = 60 + i * 550, 530
+        f.card(x, 150, w, 330, col)
+        f.text(x + 28, 206, title, 26, NAVY, True)
+        for j, (a, b) in enumerate(zip(rows, (price, fee))):
+            f.text(x + 28, 262 + j * 50, a, 21, GRAY)
+            f.text(x + w - 28, 262 + j * 50, b, 24, NAVY, True, 'right')
+        f.line([(x + 28, 340), (x + w - 28, 340)])
+        f.text(x + 28, 384, left, 21, NAVY, True)
+        f.text(x + w - 28, 446, net, 46, col, True, 'right')
+    f.rect(60, 505, W - 120, 88, NAVY, r=6)
+    f.text(W / 2, 561, diff, 34, WHITE, True, 'center')
+    f.footer(note)
+    return f.save(f'{YOKO}-tedori')
+
+
 if __name__ == '__main__':
     only = sys.argv[1:]
+    if not only or YOKO in only:
+        for lang in ('ja', 'en'):
+            for draw in (yoko_hikaku, yoko_ku, yoko_tedori):
+                print(draw(lang))
     if not only or 'kaitori-chukai-chigai' in only:
         for lang in ('ja', 'en'):
             print(kaitori_uchiwake(lang))

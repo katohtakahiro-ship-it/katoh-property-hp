@@ -3,6 +3,7 @@
 出力：public/images/area/<name>.png と <name>-en.png
 川崎市の輪郭は国土数値情報（行政区域データ N03）から描く。使い方：python scripts/section_covers.py
 """
+import math
 import sys
 
 from PIL import Image, ImageDraw
@@ -267,6 +268,44 @@ def art_junban(d):
     house(d, 385, 330, 0.75)
 
 
+def art_minato(d):
+    """港の街並み：高いビル、観覧車、海"""
+    R(d, (60, 60, 145, 300), w=5, r=4)
+    for y in range(90, 285, 28):
+        L(d, [(78, y), (127, y)], w=3)
+    for x0, top in ((165, 150), (225, 195)):
+        R(d, (x0, top, x0 + 48, 300), w=5, r=4)
+        for y in range(top + 26, 285, 26):
+            L(d, [(x0 + 12, y), (x0 + 36, y)], w=3)
+    cx, cy, r = 405, 175, 105
+    E(d, (cx - r, cy - r, cx + r, cy + r), w=5)
+    for i in range(6):
+        a = math.pi * i / 6
+        L(d, [(cx - r * math.cos(a), cy - r * math.sin(a)), (cx + r * math.cos(a), cy + r * math.sin(a))], w=3)
+    for i in range(12):
+        a = math.pi * i / 6
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+        E(d, (x - 9, y - 9, x + 9, y + 9), w=4, fill=NAVY)
+    L(d, [(355, 300), (cx, cy), (455, 300)], w=5)
+    L(d, [(35, 300), (530, 300)], w=5)
+    for y, x0 in ((325, 60), (350, 110)):
+        for k in range(5):
+            x = x0 + k * 88
+            d.arc([v * S for v in (x, y - 10, x + 44, y + 10)], 0, 180, fill=GOLD, width=4 * S)
+
+
+def art_wariai(d):
+    """手数料の書類と、小さくなる硬貨"""
+    R(d, (55, 70, 235, 330), w=5, r=8)
+    d.text((145 * S, 140 * S), '%', font=font('Bold', 84), fill=GOLD, anchor='mm')
+    for y, x in ((215, 205), (248, 205), (281, 155)):
+        L(d, [(85, y), (x, y)], w=4)
+    yen(d, 330, 200, 68)
+    L(d, [(412, 200), (446, 200)], w=5)
+    L(d, [(432, 186), (446, 200), (432, 214)], w=5)
+    yen(d, 495, 200, 38)
+
+
 # 記事の中扉絵（出力は public/images/blog/）
 BLOG = tm.ROOT / 'public' / 'images' / 'blog'
 BLOG_SPECS = {
@@ -284,6 +323,13 @@ BLOG_SPECS = {
     'keiyakusho-eigo-section-honyaku': (art_honyaku, ('英訳の付け方', '日本語が優先すると明記する'), ('The translation', 'What to check before signing')),
     'keiyakusho-eigo-section-junbi': (art_junban, ('契約前の準備', '通訳と英訳を先に決める'), ('Before you sign', 'Four steps to follow')),
     'keiyakusho-eigo-section-soudan': (art_trade, ('英語での仲介', '売却・購入の相談と手数料'), ('English support', 'Our service and our fee')),
+}
+YOKO = 'yokohama-mansion-baikyaku-tesuryo-section-'
+BLOG_SPECS |= {
+    YOKO + 'souba': (art_minato, ('横浜18区の相場', '成約価格と手数料をくらべる'), ('Yokohama prices', 'All 18 wards compared')),
+    YOKO + 'osaeru': (art_wariai, ('手数料の抑え方', '率と条件を、先に確かめる'), ('Lowering the fee', 'Check the rate and conditions')),
+    YOKO + 'zeikin': (art_zeikin, ('売却と税金', '利益が出たときに確かめる'), ('Tax on the sale', 'What to check if you gain')),
+    YOKO + 'soudan': (art_trade, ('横浜の売却相談', '査定と手数料のご案内'), ('Selling with us', 'Our valuation and our fee')),
 }
 SPECS = {
     'section-souba': (art_city, ('川崎市の相場', '7つの区を、成約価格でくらべる'), ('Prices in Kawasaki', 'Seven wards, by closed price')),

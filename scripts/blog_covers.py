@@ -214,7 +214,29 @@ def icon_kaitori(d):
     R(d, (280, 350, 370, 510), r=4, fill=GOLD)
 
 
+def icon_yokohama(d):
+    """マンションと、手数料の硬貨"""
+    R(d, (80, 150, 270, 500), r=6)
+    for y in range(190, 440, 50):
+        for x in (108, 160, 212):
+            R(d, (x, y, x + 30, y + 28), w=4, r=2)
+    R(d, (152, 450, 198, 500), w=5)
+    for cx, cy, r in ((365, 435, 62), (365, 280, 46)):
+        E(d, (cx - r, cy - r, cx + r, cy + r), fill=NAVY)
+        k = r / 55
+        L(d, [(cx - 22 * k, cy - 28 * k), (cx, cy), (cx + 22 * k, cy - 28 * k)], w=5)
+        L(d, [(cx, cy), (cx, cy + 32 * k)], w=5)
+        for dy in (4, 18):
+            L(d, [(cx - 18 * k, cy + dy * k), (cx + 18 * k, cy + dy * k)], w=4)
+    L(d, [(50, 500), (430, 500)])
+
+
 COVERS = {
+    'yokohama-mansion-baikyaku-tesuryo': dict(
+        icon=icon_yokohama,
+        ja=('横浜市18区の成約価格で計算', '横浜のマンション\n売却、手数料は\nいくら？', '区別の相場・手取り・手数料の抑え方'),
+        en=('Closed prices in all 18 wards', 'Selling a condo\nin Yokohama:\nwhat is the fee?', 'Prices by ward and what you keep'),
+    ),
     'kaitori-chukai-chigai': dict(
         icon=icon_kaitori,
         ja=('買取の話が来ている方へ', '不動産会社の\n買取価格は妥当？', '急がないなら仲介が高く売れやすい理由'),
