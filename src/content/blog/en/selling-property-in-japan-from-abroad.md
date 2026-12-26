@@ -98,7 +98,7 @@ Since April 2026, updating the registered address is mandatory. An owner who has
 - **Address**: the judicial scrivener will tell you which documents are accepted; this can include a government-issued document or a sworn statement certified by a notary
 - **Documents in English or other languages** need a Japanese translation, which the judicial scrivener arranges
 
-Arranging certificates abroad can take time, so it is worth starting as soon as you decide to sell.
+Arranging certificates abroad can take time, so it is worth starting as soon as you decide to sell. For details, see [Registering property in Japan while living abroad](/en/blog/property-registration-documents-from-abroad/).
 
 ## How much is your brokerage fee?
 

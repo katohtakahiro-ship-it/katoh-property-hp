@@ -131,6 +131,6 @@ We do not handle disputes with neighbours, arrange repairs or clearance, or nego
 
 **Yes. We are a licensed real estate broker and handle sales and rentals.**
 
-If you are thinking of selling, see [Selling your home before leaving Japan](/en/blog/selling-your-home-before-leaving-japan/). To get in touch, use the [contact form](/en/?type=tax_agent#contact) and tell us where you live, where the property is and what registration is planned (a purchase, an inheritance or an address update).
+If you are thinking of selling, see [Selling property in Japan while living abroad](/en/blog/selling-property-in-japan-from-abroad/), or [Selling your home before leaving Japan](/en/blog/selling-your-home-before-leaving-japan/) if you have not moved yet. To get in touch, use the [contact form](/en/?type=tax_agent#contact) and tell us where you live, where the property is and what registration is planned (a purchase, an inheritance or an address update).
 
 > **Note**: This article summarises the law (including Articles 73-2, 76-5 and 76-6 of the Real Property Registration Act and Articles 156-5 to 156-9 of its Rules), Ministry of Justice materials and our own practice as of December 2026. It is general information, not legal advice. The documents needed for registration depend on your circumstances and the registry office; please confirm with a judicial scrivener. The Japanese version of this article is the original; this English version is provided for reference.

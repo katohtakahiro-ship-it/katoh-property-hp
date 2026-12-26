@@ -506,6 +506,185 @@ def baikyaku_seisan(lang):
     return f.save('kaigai-kara-baikyaku-seisan')
 
 
+# ======================= kaigai-zaiju-touki-shorui =======================
+
+def touki_hayami(lang):
+    """買う・売る・相続するごとに、海外在住者が用意する書類の早見表"""
+    f = Fig(lang)
+    T = {
+        'ja': dict(
+            title='海外在住の日本人が、登記で用意する書類',
+            sub='手続きによって、必要な書類が違います。',
+            cols=['買う', '売る', '相続する'],
+            rows=[('署名証明', '印鑑証明書の代わり', [(0, '通常は不要', 'ローンを使うなら必要'), (2, '必要', ''), (1, '場合により必要', '遺産分割協議書を作るとき')]),
+                  ('在留証明', '住民票の代わり', [(2, '必要', ''), (1, '場合により必要', '登記の住所が古いとき'), (2, '必要', '不動産を取得する人')]),
+                  ('国内連絡先', '承諾書と印鑑証明書', [(2, '必要', ''), (1, '場合により必要', '登記の住所が古いとき'), (2, '必要', '不動産を取得する人')])],
+            note='このほかに司法書士への委任状などを使います。必要な書類は、登記を担当する司法書士にご確認ください。'),
+        'en': dict(
+            title='Registration documents for owners living abroad',
+            sub='For foreign nationals. What you need depends on the transaction.',
+            cols=['Buying', 'Selling', 'Inheriting'],
+            rows=[('Address proof', 'Certificate or statement', [(2, 'Needed', ''), (1, 'Sometimes', 'If your address changed'), (2, 'Needed', 'If you take the property')]),
+                  ('Certified signature', 'By a notary', [(0, 'Usually not needed', 'Needed with a mortgage'), (2, 'Needed', ''), (1, 'Sometimes', 'For a division agreement')]),
+                  ('Contact person', 'Letter of consent', [(2, 'Needed', ''), (1, 'Sometimes', 'If your address changed'), (2, 'Needed', 'If you take the property')])],
+            note='A power of attorney and other documents are also used. Please confirm with your judicial scrivener.'),
+    }[lang]
+    f.header(T['title'], T['sub'])
+    x0, w0, cw, gap = 60, 270, 258, 12
+    top, hh, rh = 150, 50, 122
+    xs = [x0 + w0 + gap + i * (cw + gap) for i in range(3)]
+    for x, c in zip(xs, T['cols']):
+        f.rect(x, top, cw, hh, NAVY, r=6)
+        f.text(x + cw / 2, top + 33, c, 21, WHITE, True, 'center')
+    for r, (name, what, cells) in enumerate(T['rows']):
+        y = top + hh + gap + r * (rh + gap)
+        f.rect(x0, y, w0, rh, WHITE, LINE, r=6)
+        f.text(x0 + 24, y + 56, name, 24 if lang == 'ja' else 21, NAVY, True)
+        f.text(x0 + 24, y + 88, what, 16, GRAY)
+        for x, (lv, a, b) in zip(xs, cells):
+            fill = {2: BLUE, 1: WHITE, 0: BG}[lv]
+            f.rect(x, y, cw, rh, fill, BLUE if lv else LINE, r=6)
+            f.text(x + cw / 2, y + (56 if b else 70), a, 22 if lang == 'ja' else 21,
+                   {2: WHITE, 1: BLUE, 0: GRAY}[lv], True, 'center')
+            if b:
+                f.text(x + cw / 2, y + 88, b, 16, WHITE if lv == 2 else GRAY, False, 'center')
+    f.footer(T['note'])
+    return f.save('kaigai-zaiju-touki-shorui-hayami')
+
+
+def _doc(f, x, y, w, h, col, sign=True, head=None):
+    """書類の絵。sign=True なら下に署名の線を入れる"""
+    f.rect(x, y, w, h, WHITE, col, r=5, lw=3)
+    top = y + 30
+    if head:
+        f.text(x + w / 2, y + 36, head, 17, col, True, 'center')
+        top = y + 58
+    for i in range(3):
+        f.line([(x + 20, top + i * 18), (x + w - 20 - (30 if i == 2 else 0), top + i * 18)], LINE, 4)
+    if sign:
+        b = y + h - 24
+        f.line([(x + 20, b), (x + w - 20, b)], GRAY, 1.5)
+        pts = [(0, -3), (10, -26), (19, -3), (30, -20), (39, -3), (50, -16), (60, -5), (78, -10)]
+        f.line([(x + 26 + a, b + c) for a, c in pts], NAVY, 2.5)
+
+
+def _passport(f, x, y, w, h):
+    f.rect(x, y, w, h, NAVY, r=6)
+    f.circle(x + w / 2, y + h * 0.42, 25, GOLD)
+    f.circle(x + w / 2, y + h * 0.42, 21, NAVY)
+    f.line([(x + w / 2 - 22, y + h * 0.42), (x + w / 2 + 22, y + h * 0.42)], GOLD, 2)
+    f.line([(x + w / 2, y + h * 0.42 - 22), (x + w / 2, y + h * 0.42 + 22)], GOLD, 2)
+    f.line([(x + 26, y + h - 28), (x + w - 26, y + h - 28)], GOLD, 3)
+
+
+def touki_keishiki(lang):
+    """日本語：署名証明の2つの形式。英語：住所を証明する2つの方法"""
+    f = Fig(lang)
+    T = {
+        'ja': dict(
+            title='署名証明には、2つの形式がある',
+            sub='どちらを使うかは、予約の前に司法書士へ確認します。',
+            heads=['貼付型', '単独型'],
+            lines=[('委任状などに領事の前で署名し、', '証明書とつづり合わせて割り印'), ('在外公館の用紙に署名し、', 'その署名を証明')],
+            tags=['登記で求められることが多い', '提出先が認める場合に使う'],
+            note='書類には先に署名せず、署名していない状態で窓口へ持って行きます。'),
+        'en': dict(
+            title='Two ways to prove your address',
+            sub='For foreign nationals living abroad who become registered owners. Use one of the two.',
+            heads=['Government certificate', 'Sworn statement'],
+            lines=[('An address certificate issued by', 'your home or resident country'), ('Your name and address, certified', 'by a notary, plus a passport copy')],
+            tags=['One document', 'Two documents together'],
+            note='A Japanese translation is needed for documents in a foreign language.'),
+    }[lang]
+    f.header(T['title'], T['sub'])
+    cw, gap, y, h = 527, 26, 150, 440
+    for i in range(2):
+        x = 60 + i * (cw + gap)
+        cx, col = x + cw / 2, (BLUE, GOLD)[i]
+        f.card(x, y, cw, h, col)
+        f.text(cx, y + 54, T['heads'][i], 27, NAVY, True, 'center')
+        dy = y + 84
+        if lang == 'ja' and i == 0:
+            _doc(f, cx - 172, dy, 165, 185, col, True, '委任状など')
+            _doc(f, cx + 7, dy, 165, 185, col, False, '証明書')
+            f.circle(cx, dy + 92, 28, '#b5473c')
+            f.circle(cx, dy + 92, 24, WHITE)
+            f.text(cx, dy + 99, '割印', 18, '#b5473c', True, 'center')
+        elif lang == 'ja':
+            _doc(f, cx - 82, dy, 165, 185, col, True, '証明書')
+        elif i == 0:
+            _doc(f, cx - 82, dy, 165, 185, col, False, 'Certificate')
+            f.circle(cx + 48, dy + 148, 22, col)
+            f.line([(cx + 38, dy + 148), (cx + 46, dy + 157), (cx + 59, dy + 140)], WHITE, 4)
+        else:
+            _doc(f, cx - 180, dy, 165, 185, col, True, 'Statement')
+            f.line([(cx - 12, dy + 92), (cx + 12, dy + 92)], NAVY, 4)
+            f.line([(cx, dy + 80), (cx, dy + 104)], NAVY, 4)
+            _passport(f, cx + 32, dy + 8, 125, 170)
+        f.text(cx, y + 309, T['lines'][i][0], 20, NAVY, False, 'center')
+        f.text(cx, y + 339, T['lines'][i][1], 20, NAVY, False, 'center')
+        f.rect(x + 60, y + 366, cw - 120, 48, col, r=6)
+        f.text(cx, y + 397, T['tags'][i], 19, WHITE, True, 'center')
+    f.footer(T['note'])
+    return f.save('kaigai-zaiju-touki-shorui-keishiki')
+
+
+def touki_junban(lang):
+    """準備の4つの手順"""
+    f = Fig(lang)
+    T = {
+        'ja': dict(
+            title='書類の準備は、この順番で進める',
+            sub='先に形式を確認しておくと、行き直しを防げます。',
+            steps=[('形式を確認', '必要な書類と形式を', '司法書士に聞く'), ('文面を受け取る', '委任状や', '遺産分割協議書など'),
+                   ('窓口で署名', '在外公館を予約し、', '署名せずに持って行く'), ('原本を送る', '証明を受けた書類を', '日本の司法書士へ')],
+            box='予約・郵送・訳文の作成で、数週間は見ておくと安心です',
+            note='必要な日数は、国や地域、手続きによって違います。'),
+        'en': dict(
+            title='Prepare your documents in this order',
+            sub='Check the format first, so that you only visit the notary once.',
+            steps=[('Check', 'Ask the scrivener', 'what is needed'), ('Get the wording', 'Receive the papers', 'to be signed'),
+                   ('Sign', 'Sign in front of', 'a notary'), ('Send', 'Post the originals', 'to Japan')],
+            box='Allow several weeks for the notary, the translation and the post',
+            note='The time needed depends on your country and the transaction.'),
+    }[lang]
+    f.header(T['title'], T['sub'])
+    cw, gap, y, h = 240, 40, 160, 305
+    for i, (a, b, c) in enumerate(T['steps']):
+        x = 60 + i * (cw + gap)
+        cx, col = x + cw / 2, GOLD if i == 2 else BLUE
+        f.card(x, y, cw, h, col)
+        f.circle(x + 34, y + 38, 18, col)
+        f.text(x + 34, y + 45, str(i + 1), 19, WHITE, True, 'center')
+        iy = y + 108
+        if i == 0:    # 吹き出し
+            f.rect(cx - 46, iy - 38, 92, 60, None, col, r=10, lw=3.5)
+            f.line([(cx - 14, iy + 22), (cx - 22, iy + 42), (cx + 6, iy + 22)], col, 3.5)
+            for dx in (-20, 0, 20):
+                f.circle(cx + dx, iy - 8, 4.5, col)
+        elif i == 1:  # 書類
+            f.rect(cx - 32, iy - 42, 64, 84, None, col, r=5, lw=3.5)
+            for dy in (-20, -2, 16):
+                f.line([(cx - 18, iy + dy), (cx + (18 if dy < 16 else 4), iy + dy)], col, 3.5)
+        elif i == 2:  # 署名とペン
+            f.line([(cx - 46, iy + 38), (cx + 46, iy + 38)], col, 3.5)
+            f.line([(cx - 38, iy + 28), (cx - 28, iy + 6), (cx - 18, iy + 28), (cx - 6, iy + 12), (cx + 4, iy + 26)], col, 3.5)
+            f.line([(cx + 6, iy + 24), (cx + 11, iy + 6), (cx + 45, iy - 40), (cx + 59, iy - 29), (cx + 25, iy + 16), (cx + 6, iy + 24)], col, 3.5)
+        else:         # 封筒
+            f.rect(cx - 42, iy - 30, 84, 60, None, col, r=5, lw=3.5)
+            f.line([(cx - 40, iy - 27), (cx, iy + 6), (cx + 40, iy - 27)], col, 3.5)
+        f.text(cx, y + 198, a, 23, NAVY, True, 'center')
+        f.text(cx, y + 238, b, 18, GRAY, False, 'center')
+        f.text(cx, y + 265, c, 18, GRAY, False, 'center')
+        if i < 3:
+            ax, ay = x + cw + gap / 2, y + h / 2
+            f.line([(ax - 6, ay - 12), (ax + 6, ay), (ax - 6, ay + 12)], NAVY, 4)
+    f.rect(60, 500, 1080, 76, NAVY, r=6)
+    f.text(600, 547, T['box'], 24, WHITE, True, 'center')
+    f.footer(T['note'])
+    return f.save('kaigai-zaiju-touki-shorui-junban')
+
+
 # ======================= kokunai-renrakusaki =======================
 
 def renrakusaki_nagare(lang):
@@ -1196,6 +1375,11 @@ if __name__ == '__main__':
     if not only or 'kaigai-kara-baikyaku' in only:
         for lang in ('ja', 'en'):
             print(baikyaku_seisan(lang))
+    if not only or 'kaigai-zaiju-touki-shorui' in only:
+        for lang in ('ja', 'en'):
+            print(touki_hayami(lang))
+            print(touki_keishiki(lang))
+            print(touki_junban(lang))
     if not only or 'kokunai-renrakusaki' in only:
         for lang in ('ja', 'en'):
             print(renrakusaki_nagare(lang))

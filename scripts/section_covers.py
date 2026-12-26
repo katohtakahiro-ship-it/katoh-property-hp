@@ -151,6 +151,76 @@ def art_hojin(d):
     yen(d, 475, 275, 42)
 
 
+def art_shomei(d):
+    """署名した書類とペン、割り印"""
+    R(d, (70, 55, 300, 345), w=5, r=8)
+    for y, x in ((100, 262), (134, 262), (168, 262), (202, 200)):
+        L(d, [(108, y), (x, y)], w=4)
+    L(d, [(108, 300), (262, 300)], w=3)
+    # 署名の筆跡
+    L(d, [(114, 288), (130, 256), (142, 288), (158, 262), (170, 288), (186, 268), (200, 286), (222, 276)], w=4)
+    # ペン
+    L(d, [(232, 270), (246, 232), (392, 86), (418, 112), (272, 258), (232, 270)], w=5)
+    L(d, [(246, 232), (272, 258)], w=4)
+    L(d, [(366, 112), (392, 138)], w=4)
+    # 証明の印
+    E(d, (375, 215, 495, 335), w=5, fill=NAVY)
+    E(d, (392, 232, 478, 318), w=3)
+    L(d, [(412, 276), (429, 294), (460, 258)], w=6)
+
+
+def art_zairyu(d):
+    """地球儀と、海外の住まい"""
+    E(d, (60, 60, 340, 340), w=5)
+    E(d, (140, 60, 260, 340), w=4)
+    L(d, [(200, 60), (200, 340)], w=4)
+    L(d, [(60, 200), (340, 200)], w=4)
+    for y, k in ((130, 121), (270, 121)):
+        L(d, [(200 - k, y), (200 + k, y)], w=4)
+    # 地図のピンの中に家
+    d.ellipse([v * S for v in (320, 70, 500, 250)], fill=NAVY)
+    d.polygon([(a * S, b * S) for a, b in ((331, 204), (489, 204), (410, 345))], fill=NAVY)
+    d.arc([v * S for v in (318, 68, 502, 252)], 150, 390, fill=GOLD, width=5 * S)
+    L(d, [(332, 204), (410, 345), (488, 204)], w=5)
+    house(d, 372, 200, 0.48)
+
+
+def art_renraku(d):
+    """手紙が、国内の連絡先を通って海外の所有者へ届く"""
+    R(d, (45, 150, 175, 240), w=5, r=6)
+    L(d, [(48, 154), (110, 204), (172, 154)], w=5)
+    E(d, (258, 92, 312, 146), w=5)
+    d.arc([v * S for v in (230, 158, 340, 298)], 180, 360, fill=GOLD, width=5 * S)
+    L(d, [(230, 228), (340, 228)], w=5)
+    E(d, (400, 130, 520, 250), w=5)
+    E(d, (434, 130, 486, 250), w=3)
+    L(d, [(400, 190), (520, 190)], w=3)
+    for x in (188, 354):
+        L(d, [(x, 195), (x + 32, 195)], w=5)
+        L(d, [(x + 19, 182), (x + 32, 195), (x + 19, 208)], w=5)
+    L(d, [(110, 320), (460, 320)], w=4)
+    for x in (110, 285, 460):
+        E(d, (x - 11, 309, x + 11, 331), w=5, fill=NAVY)
+
+
+def art_junbi(d):
+    """予定を入れるカレンダーと、海を越える封筒"""
+    R(d, (60, 90, 290, 320), w=5, r=10)
+    L(d, [(60, 150), (290, 150)], w=5)
+    for x in (120, 230):
+        L(d, [(x, 68), (x, 110)], w=5)
+    for y in (174, 220, 266):
+        for x in (86, 136, 186, 236):
+            R(d, (x, y, x + 28, y + 26), w=3, r=2)
+    L(d, [(238, 278), (248, 290), (268, 262)], w=6)
+    R(d, (350, 180, 510, 290), w=5, r=6)
+    L(d, [(354, 185), (430, 246), (506, 185)], w=5)
+    for y, x in ((205, 312), (235, 322), (265, 312)):
+        L(d, [(x, y), (338, y)], w=4)
+    d.arc([v * S for v in (330, 80, 520, 240)], 205, 325, fill=GOLD, width=4 * S)
+    L(d, [(490, 88), (504, 112), (477, 118)], w=4)
+
+
 # 記事の中扉絵（出力は public/images/blog/）
 BLOG = tm.ROOT / 'public' / 'images' / 'blog'
 BLOG_SPECS = {
@@ -160,6 +230,10 @@ BLOG_SPECS = {
     'souzokuzei-fudosan-5nen-section-hojin': (art_hojin, ('資産管理法人', '株式の評価と、3年のルール'), ('Family companies', 'Shares and the 3-year rule')),
     'souzoku-jikka-baikyaku-section-zeikin': (art_zeikin, ('税金の特例', '3,000万円控除と、取得費加算'), ('Tax reliefs', 'Two rules, two deadlines')),
     'souzoku-jikka-baikyaku-section-souba': (art_ienami, ('一都3県の相場', '古い戸建ての価格と、売却の相談'), ('Greater Tokyo', 'House prices and how to sell')),
+    'kaigai-zaiju-touki-shorui-section-shomei': (art_shomei, ('署名証明', '印鑑証明書の代わりに使う'), ('Your signature', 'Signed before a notary')),
+    'kaigai-zaiju-touki-shorui-section-zairyu': (art_zairyu, ('在留証明', '住民票の代わりに使う'), ('Your address', 'How to prove where you live')),
+    'kaigai-zaiju-touki-shorui-section-renraku': (art_renraku, ('国内連絡先', '日本で連絡を受ける人を決める'), ('A contact in Japan', 'Who receives messages for you')),
+    'kaigai-zaiju-touki-shorui-section-junbi': (art_junbi, ('準備の進め方', '予約・署名・郵送の順番'), ('Getting ready', 'Sign, translate and send')),
 }
 SPECS = {
     'section-souba': (art_city, ('川崎市の相場', '7つの区を、成約価格でくらべる'), ('Prices in Kawasaki', 'Seven wards, by closed price')),
