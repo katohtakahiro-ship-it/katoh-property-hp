@@ -119,7 +119,11 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
             q: '川崎市・横浜市のどのエリアに対応していますか？',
             a: '川崎市の全7区、横浜市の全18区に対応しています。特に詳しいのは、武蔵小杉のある川崎市中原区と、元住吉・新丸子など東急東横線の沿線です。',
             body: ['東京都・千葉県・埼玉県の物件のご購入にも対応しています。代表の加藤隆寛は横浜市生まれ、川崎市在住で、両親は横浜・川崎で40年以上不動産業を営んできました。'],
-            links: [{ label: '川崎市の区ごとの相場（マンション・戸建て）と武蔵小杉の地価', href: '/area/kawasaki/' }],
+            links: [
+              { label: '川崎市の区ごとの相場（マンション・戸建て）と武蔵小杉の地価', href: '/area/kawasaki/' },
+              { label: '横浜市の区ごとの相場（マンション・戸建て）と4年間の値上がり', href: '/area/yokohama/' },
+              { label: '東京23区の区ごとの相場（マンション・戸建て）と4年間の値上がり', href: '/area/tokyo-23ku/' },
+            ],
           },
           {
             q: '川崎・横浜の新築戸建ても仲介してもらえますか？',
@@ -213,7 +217,11 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
             q: '査定はどのように行いますか？',
             a: '国土交通省が公開している成約価格の公的データと、周辺の販売事例、物件の状態をもとに、売り出し価格の目安と想定される成約価格の幅をご説明します。',
             body: ['「高い査定額を出して媒介契約を取る」ことはしません。根拠となるデータをそのままお見せします。'],
-            links: [{ label: '川崎市の区ごとの相場（マンション・戸建て）と武蔵小杉の地価', href: '/area/kawasaki/' }],
+            links: [
+              { label: '川崎市の区ごとの相場（マンション・戸建て）と武蔵小杉の地価', href: '/area/kawasaki/' },
+              { label: '横浜市の区ごとの相場（マンション・戸建て）と4年間の値上がり', href: '/area/yokohama/' },
+              { label: '東京23区の区ごとの相場（マンション・戸建て）と4年間の値上がり', href: '/area/tokyo-23ku/' },
+            ],
           },
           {
             q: '媒介契約の種類はどれがよいですか？',
@@ -327,7 +335,11 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
           q: 'Which parts of Kawasaki and Yokohama do you cover?',
           a: 'All 7 wards of Kawasaki and all 18 wards of Yokohama. We know Nakahara Ward (Musashikosugi) and the Tokyu Toyoko line, including Motosumiyoshi and Shinmaruko, particularly well.',
           body: ['We also handle purchases in Tokyo, Chiba and Saitama. Takahiro Katoh was born in Yokohama and lives in Kawasaki, and his parents have run a real estate business in Yokohama and Kawasaki for over 40 years.'],
-          links: [{ label: 'Prices by ward in Kawasaki (condos and houses) and land prices in Musashi-Kosugi', href: '/en/area/kawasaki/' }],
+          links: [
+            { label: 'Prices by ward in Kawasaki (condos and houses) and land prices in Musashi-Kosugi', href: '/en/area/kawasaki/' },
+            { label: 'Prices by ward in Yokohama (condos and houses) and four years of change', href: '/en/area/yokohama/' },
+            { label: 'Prices by ward in Tokyo (condos and houses) and four years of change', href: '/en/area/tokyo/' },
+          ],
         },
         {
           q: 'Can you broker a new house in Kawasaki or Yokohama?',
@@ -422,7 +434,11 @@ export function getPurposePages(locale: Locale): Record<PurposeKey, PurposeConte
           q: 'How do you value my property?',
           a: 'We use the public transaction-price data published by the Ministry of Land, Infrastructure, Transport and Tourism, nearby listings and the condition of your property to explain a suggested asking price and the likely range of the final price.',
           body: ['We do not inflate valuations to win the listing. You see the underlying data.'],
-          links: [{ label: 'Prices by ward in Kawasaki (condos and houses) and land prices in Musashi-Kosugi', href: '/en/area/kawasaki/' }],
+          links: [
+            { label: 'Prices by ward in Kawasaki (condos and houses) and land prices in Musashi-Kosugi', href: '/en/area/kawasaki/' },
+            { label: 'Prices by ward in Yokohama (condos and houses) and four years of change', href: '/en/area/yokohama/' },
+            { label: 'Prices by ward in Tokyo (condos and houses) and four years of change', href: '/en/area/tokyo/' },
+          ],
         },
         {
           q: 'Which type of listing agreement should I choose?',

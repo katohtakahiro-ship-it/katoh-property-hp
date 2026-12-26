@@ -1,6 +1,6 @@
 ---
 /**
- * エリアページ（/area/ の下：川崎市など）の共通レイアウト。内容は src/lib/area-pages.ts。
+ * エリアページ（/area/ の下：川崎市・横浜市・東京23区）の共通レイアウト。内容は src/lib/area-pages.ts。
  * 見た目は物件種別ページ（BuyTypePage）と同じ。購入・売却の両方が対象なので、フォームの相談の種類は選択しない。
  */
 import '../styles/home.css';
@@ -22,13 +22,15 @@ interface Props {
 }
 const { locale, area } = Astro.props;
 const ja = locale === 'ja';
-const page = getAreaPages(locale)[area];
+const areas = getAreaPages(locale);
+const page = areas[area];
 const types = getBuyTypePages(locale);
 const purposes = getPurposePages(locale);
 const site = siteFor(locale);
 const posts = await getPosts(locale);
 const related = page.relatedSlugs.map((s) => posts.find((p) => postSlug(p) === s)).filter((p) => p !== undefined);
-const others = [...page.seeAlso.map((k) => types[k]), purposes.buy, purposes.sell];
+const otherAreas = Object.values(areas).filter((a) => a.key !== area);
+const others = [...page.seeAlso.map((k) => types[k]), purposes.buy, purposes.sell, ...otherAreas];
 const feeLabel = ja ? '仲介手数料' : 'Brokerage fee';
 
 const siteUrl = Astro.site ?? new URL(site.url);
@@ -52,7 +54,7 @@ const jsonLd = [
     description: page.description,
     url: pageUrl,
     provider: { '@id': new URL('/#organization', siteUrl).href },
-    areaServed: { '@type': 'City', name: page.city },
+    areaServed: { '@type': page.areaType ?? 'City', name: page.city },
     offers: {
       '@type': 'Offer',
       description: `${feeLabel}: ${site.fees.sale}（${site.fees.saleNote}） ${site.fees.condition}`,

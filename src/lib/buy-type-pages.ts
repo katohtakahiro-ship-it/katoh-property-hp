@@ -481,11 +481,15 @@ const API_NOTICE_EN =
 const API_NOTICE_JA_HOUSE = API_NOTICE_JA.replace('成約単価', '成約価格');
 const API_NOTICE_EN_HOUSE = API_NOTICE_EN.replace('Unit prices', 'Prices');
 
-/** エリアページ（area-pages.ts）で使う、川崎・横浜の区別の表と出典の注記 */
+/** エリアページ（area-pages.ts）で使う、川崎・横浜と東京23区の区別の表と出典の注記 */
 export const API_NOTICE_HOUSE: Record<Locale, string> = { ja: API_NOTICE_JA_HOUSE, en: API_NOTICE_EN_HOUSE };
 export const WARD_PRICES: Record<Locale, { condo: string[][]; house: string[][]; newHouse: string[][] }> = {
   ja: { condo: WARD_ROWS_JA, house: HOUSE_ROWS_JA, newHouse: NEW_HOUSE_ROWS_JA },
   en: { condo: WARD_ROWS_EN, house: HOUSE_ROWS_EN, newHouse: NEW_HOUSE_ROWS_EN },
+};
+export const TOKYO_PRICES: typeof WARD_PRICES = {
+  ja: { condo: TOKYO_ROWS_JA, house: TOKYO_HOUSE_ROWS_JA, newHouse: TOKYO_NEW_HOUSE_ROWS_JA },
+  en: { condo: TOKYO_ROWS_EN, house: TOKYO_HOUSE_ROWS_EN, newHouse: TOKYO_NEW_HOUSE_ROWS_EN },
 };
 
 export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeContent> {
@@ -524,6 +528,8 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
               { label: '川崎市のマンション価格の目安をその場で調べる（簡易査定）', href: '/sell/satei/' },
               { label: '川崎市内最大のマンション、パークシティ新川崎の売却・購入（記事）', href: '/blog/park-city-shinkawasaki/' },
               { label: '東京23区の中古マンション相場と、川崎・横浜との比較', href: '/buy/chuko-mansion/tokyo-23ku/' },
+              { label: '川崎市の区ごとの相場（マンション・戸建てを1つの表で）', href: '/area/kawasaki/' },
+              { label: '横浜市の区ごとの相場（マンション・戸建てを1つの表で）', href: '/area/yokohama/' },
             ],
           },
           {
@@ -626,7 +632,10 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
               note: '出典：国土交通省 不動産情報ライブラリ（成約価格情報）をもとに当社集計。2025年1〜12月、中古マンション等。築年数・広さの違いは調整していないため、区ごとの水準をつかむための目安です。',
             },
             body: ['同じ区でも、駅からの距離や築年数で価格は大きく変わります。気になる物件があれば、同じマンションと周辺の成約事例をお調べしてご説明します。'],
-            links: [{ label: '東京23区の中古マンションは値下がりしたのか？（記事）', href: '/blog/tokyo23ku-mansion-seiyaku-202609/' }],
+            links: [
+              { label: '東京23区の中古マンションは値下がりしたのか？（記事）', href: '/blog/tokyo23ku-mansion-seiyaku-202609/' },
+              { label: '東京23区の区ごとの相場と4年間の値上がり（マンション・戸建て）', href: '/area/tokyo-23ku/' },
+            ],
           },
           {
             q: '神奈川県と比べると、価格はどう違いますか？',
@@ -712,6 +721,8 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
             links: [
               { label: 'リーマンショック前と比べて、マンション・一戸建て・土地の価格はどれだけ上がった？（記事）', href: '/blog/lehman-corona-mansion-kodate-tochi/' },
               { label: '東京23区の中古戸建て相場と、川崎・横浜との比較', href: '/buy/chuko-kodate/tokyo-23ku/' },
+              { label: '川崎市の区ごとの相場（マンション・戸建てを1つの表で）', href: '/area/kawasaki/' },
+              { label: '横浜市の区ごとの相場（マンション・戸建てを1つの表で）', href: '/area/yokohama/' },
             ],
           },
           {
@@ -823,7 +834,10 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
               note: '出典：国土交通省 不動産情報ライブラリ（成約価格情報）をもとに当社集計。2025年1〜12月、宅地（土地と建物）のうち2023年以前に建築された建物。各列はそれぞれの中央値で、同じ1件の物件を表すものではありません。千代田区は該当する成約がなく、件数が少ない区（中央区・台東区・港区など）は振れ幅が大きくなります。',
             },
             body: ['都心の区は土地が60〜65㎡ほどでも1億円を超えます。世田谷区・杉並区・練馬区は土地が95〜100㎡と広め、足立区・葛飾区・江戸川区は4,000万円前後です。価格だけでなく、土地の広さと築年数をあわせて比べるのがポイントです。'],
-            links: [{ label: 'リーマンショック前と比べて、マンション・一戸建て・土地の価格はどれだけ上がった？（記事）', href: '/blog/lehman-corona-mansion-kodate-tochi/' }],
+            links: [
+              { label: 'リーマンショック前と比べて、マンション・一戸建て・土地の価格はどれだけ上がった？（記事）', href: '/blog/lehman-corona-mansion-kodate-tochi/' },
+              { label: '東京23区の区ごとの相場と4年間の値上がり（マンション・戸建て）', href: '/area/tokyo-23ku/' },
+            ],
           },
           {
             q: '神奈川県と比べると、価格はどう違いますか？',
@@ -917,7 +931,11 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
               note: '出典：国土交通省 不動産情報ライブラリ（成約価格情報）をもとに当社集計。2025年1〜12月、宅地（土地と建物）のうち2024年以降に建築された建物（未入居の新築のほか、築浅の物件を含みます）。各列はそれぞれの中央値で、同じ1件の物件を表すものではありません。件数が少ない区（横浜市西区・都筑区など）は振れ幅が大きくなります。',
             },
             body: ['川崎市は土地75㎡に延床105㎡と、狭い土地に3階建てを建てる物件が多いのが特徴です。横浜市は土地110㎡が中心で、2階建てが多くなります。'],
-            links: [{ label: '東京23区の新築戸建て相場と、川崎・横浜との比較', href: '/buy/shinchiku-kodate/tokyo-23ku/' }],
+            links: [
+              { label: '東京23区の新築戸建て相場と、川崎・横浜との比較', href: '/buy/shinchiku-kodate/tokyo-23ku/' },
+              { label: '川崎市の区ごとの相場（マンション・戸建てを1つの表で）', href: '/area/kawasaki/' },
+              { label: '横浜市の区ごとの相場（マンション・戸建てを1つの表で）', href: '/area/yokohama/' },
+            ],
           },
           {
             q: '新築戸建てと中古戸建ては、何が違いますか？',
@@ -1015,6 +1033,9 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
               note: '出典：国土交通省 不動産情報ライブラリ（成約価格情報）をもとに当社集計。2025年1〜12月、宅地（土地と建物）のうち2024年以降に建築された建物（未入居の新築のほか、築浅の物件を含みます）。各列はそれぞれの中央値で、同じ1件の物件を表すものではありません。千代田区・中央区・港区は該当する成約がなく、台東区は2件のため掲載していません。件数が少ない区（渋谷区・目黒区・文京区など）は振れ幅が大きくなります。',
             },
             body: ['都心に近い区では、土地60〜75㎡に延床100㎡前後の3階建てが中心です。世田谷区・杉並区・練馬区は土地90〜100㎡と広めで、足立区・葛飾区・江戸川区は5,000万円台です。'],
+            links: [
+              { label: '東京23区の区ごとの相場と4年間の値上がり（マンション・戸建て）', href: '/area/tokyo-23ku/' },
+            ],
           },
           {
             q: '23区では、新築と中古でどのくらい価格が違いますか？',
@@ -1137,6 +1158,8 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
             { label: 'Estimate a Kawasaki condo’s price instantly (valuation tool)', href: '/en/sell/valuation/' },
             { label: 'Park City Shin-Kawasaki, the largest condominium in Kawasaki: buying and selling (article)', href: '/en/blog/park-city-shin-kawasaki/' },
             { label: 'Resale condo prices in Tokyo’s 23 wards, compared with Kawasaki and Yokohama', href: '/en/buy/resale-condo/tokyo/' },
+            { label: 'Prices by ward in Kawasaki (condos and houses in one table)', href: '/en/area/kawasaki/' },
+            { label: 'Prices by ward in Yokohama (condos and houses in one table)', href: '/en/area/yokohama/' },
           ],
         },
         {
@@ -1239,7 +1262,10 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
             note: 'Source: our count based on the Real Estate Information Library (transaction prices) of the Ministry of Land, Infrastructure, Transport and Tourism. January to December 2025, resale condominiums. Not adjusted for building age or size; a rough guide to each ward’s level.',
           },
           body: ['Prices vary widely within a ward by distance from the station and building age. If you have a property in mind, we will look up closed prices in the same building and nearby and explain them.'],
-          links: [{ label: 'Have Tokyo 23-ward resale condo prices fallen? (article)', href: '/en/blog/tokyo23ku-mansion-seiyaku-202609/' }],
+          links: [
+            { label: 'Have Tokyo 23-ward resale condo prices fallen? (article)', href: '/en/blog/tokyo23ku-mansion-seiyaku-202609/' },
+            { label: 'Prices by ward in Tokyo and four years of change (condos and houses)', href: '/en/area/tokyo/' },
+          ],
         },
         {
           q: 'How do prices compare with Kanagawa?',
@@ -1325,6 +1351,8 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
           links: [
             { label: 'How much have condo, house and land prices risen since before the 2008 financial crisis? (article)', href: '/en/blog/lehman-corona-mansion-kodate-tochi/' },
             { label: 'Resale house prices in Tokyo’s 23 wards, compared with Kawasaki and Yokohama', href: '/en/buy/resale-house/tokyo/' },
+            { label: 'Prices by ward in Kawasaki (condos and houses in one table)', href: '/en/area/kawasaki/' },
+            { label: 'Prices by ward in Yokohama (condos and houses in one table)', href: '/en/area/yokohama/' },
           ],
         },
         {
@@ -1436,7 +1464,10 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
             note: 'Source: our analysis of the Real Estate Information Library (transaction prices), Ministry of Land, Infrastructure, Transport and Tourism. January–December 2025, land with a building built in 2023 or earlier. Each column is its own median and does not describe a single property. Chiyoda had no such deals; wards with few deals (such as Chuo, Taito and Minato) vary more.',
           },
           body: ['In central wards, houses on 60–65 m² of land exceed ¥100 million. Setagaya, Suginami and Nerima have larger plots (95–100 m²), while Adachi, Katsushika and Edogawa are around ¥40 million. Compare price together with land size and building age.'],
-          links: [{ label: 'How much have condo, house and land prices risen since before the 2008 financial crisis? (article)', href: '/en/blog/lehman-corona-mansion-kodate-tochi/' }],
+          links: [
+            { label: 'How much have condo, house and land prices risen since before the 2008 financial crisis? (article)', href: '/en/blog/lehman-corona-mansion-kodate-tochi/' },
+            { label: 'Prices by ward in Tokyo and four years of change (condos and houses)', href: '/en/area/tokyo/' },
+          ],
         },
         {
           q: 'How do prices compare with Kanagawa?',
@@ -1530,7 +1561,11 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
             note: 'Source: our analysis of the Real Estate Information Library (transaction prices), Ministry of Land, Infrastructure, Transport and Tourism. January–December 2025, land with a building built in 2024 or later (unoccupied new houses and some nearly new ones). Each column is its own median and does not describe a single property. Wards with few deals (such as Nishi and Tsuzuki in Yokohama) vary more.',
           },
           body: ['In Kawasaki, a typical new house has 105 m² of floor area on 75 m² of land, so three-storey houses on small plots are common. In Yokohama plots are around 110 m² and two-storey houses are more common.'],
-          links: [{ label: 'New house prices in Tokyo’s 23 wards, compared with Kawasaki and Yokohama', href: '/en/buy/new-house/tokyo/' }],
+          links: [
+            { label: 'New house prices in Tokyo’s 23 wards, compared with Kawasaki and Yokohama', href: '/en/buy/new-house/tokyo/' },
+            { label: 'Prices by ward in Kawasaki (condos and houses in one table)', href: '/en/area/kawasaki/' },
+            { label: 'Prices by ward in Yokohama (condos and houses in one table)', href: '/en/area/yokohama/' },
+          ],
         },
         {
           q: 'How is a new house different from a resale house?',
@@ -1628,6 +1663,9 @@ export function getBuyTypePages(locale: Locale): Record<BuyTypeKey, BuyTypeConte
             note: 'Source: our analysis of the Real Estate Information Library (transaction prices), Ministry of Land, Infrastructure, Transport and Tourism. January–December 2025, land with a building built in 2024 or later (unoccupied new houses and some nearly new ones). Each column is its own median and does not describe a single property. Chiyoda, Chuo and Minato had no such deals, and Taito (2 deals) is not shown. Wards with few deals (such as Shibuya, Meguro and Bunkyo) vary more.',
           },
           body: ['In wards close to the center, three-storey houses with about 100 m² of floor area on 60–75 m² of land are typical. Setagaya, Suginami and Nerima have larger plots (90–100 m²), and Adachi, Katsushika and Edogawa are in the ¥50 million range.'],
+          links: [
+            { label: 'Prices by ward in Tokyo and four years of change (condos and houses)', href: '/en/area/tokyo/' },
+          ],
         },
         {
           q: 'How much more do new houses cost than resale houses in the 23 wards?',
