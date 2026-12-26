@@ -221,6 +221,52 @@ def art_junbi(d):
     L(d, [(490, 88), (504, 112), (477, 118)], w=4)
 
 
+def art_setsumei(d):
+    """書類をはさんで話す2人"""
+    for x in (105, 455):
+        E(d, (x - 30, 150, x + 30, 210), w=5)
+        d.arc([v * S for v in (x - 62, 224, x + 62, 396)], 180, 360, fill=GOLD, width=5 * S)
+        L(d, [(x - 62, 310), (x + 62, 310)], w=5)
+    R(d, (222, 205, 338, 345), w=5, r=6, fill=NAVY)
+    for y, x in ((238, 314), (264, 314), (290, 314), (316, 282)):
+        L(d, [(246, y), (x, y)], w=4)
+    # 吹き出し
+    R(d, (150, 50, 262, 122), w=5, r=12)
+    L(d, [(172, 122), (160, 144), (196, 122)], w=4)
+    for x in (182, 206, 230):
+        E(d, (x - 5, 81, x + 5, 91), fill=GOLD)
+    R(d, (298, 50, 410, 122), w=5, r=12)
+    L(d, [(364, 122), (400, 144), (388, 122)], w=4)
+    for y, x in ((76, 386), (96, 360)):
+        L(d, [(322, y), (x, y)], w=4)
+
+
+def art_honyaku(d):
+    """日本語の書類から英訳へ"""
+    R(d, (50, 70, 225, 330), w=5, r=8)
+    R(d, (335, 70, 510, 330), w=5, r=8)
+    for x0 in (50, 335):
+        for y, x in ((205, 145), (235, 145), (265, 145), (295, 95)):
+            L(d, [(x0 + 30, y), (x0 + x, y)], w=4)
+    d.text((137 * S, 134 * S), '日', font=font('Bold', 72), fill=GOLD, anchor='mm')
+    d.text((422 * S, 134 * S), 'EN', font=font('Bold', 62), fill=GOLD, anchor='mm')
+    L(d, [(246, 200), (312, 200)])
+    L(d, [(290, 178), (312, 200), (290, 222)])
+
+
+def art_junban(d):
+    """確認の項目に順に印を付ける"""
+    R(d, (90, 60, 330, 345), w=5, r=10)
+    R(d, (160, 40, 260, 82), w=5, r=8, fill=NAVY)
+    for i in range(4):
+        y = 122 + i * 55
+        R(d, (120, y - 14, 148, y + 14), w=4, r=3)
+        L(d, [(170, y), (298 if i % 2 == 0 else 268, y)], w=4)
+        if i < 3:
+            L(d, [(126, y), (133, y + 8), (150, y - 14)], w=5)
+    house(d, 385, 330, 0.75)
+
+
 # 記事の中扉絵（出力は public/images/blog/）
 BLOG = tm.ROOT / 'public' / 'images' / 'blog'
 BLOG_SPECS = {
@@ -234,6 +280,10 @@ BLOG_SPECS = {
     'kaigai-zaiju-touki-shorui-section-zairyu': (art_zairyu, ('在留証明', '住民票の代わりに使う'), ('Your address', 'How to prove where you live')),
     'kaigai-zaiju-touki-shorui-section-renraku': (art_renraku, ('国内連絡先', '日本で連絡を受ける人を決める'), ('A contact in Japan', 'Who receives messages for you')),
     'kaigai-zaiju-touki-shorui-section-junbi': (art_junbi, ('準備の進め方', '予約・署名・郵送の順番'), ('Getting ready', 'Sign, translate and send')),
+    'keiyakusho-eigo-section-setsumei': (art_setsumei, ('説明と言葉', '外国語で説明する義務はあるか'), ('Your language', 'Who explains, and how')),
+    'keiyakusho-eigo-section-honyaku': (art_honyaku, ('英訳の付け方', '日本語が優先すると明記する'), ('The translation', 'What to check before signing')),
+    'keiyakusho-eigo-section-junbi': (art_junban, ('契約前の準備', '通訳と英訳を先に決める'), ('Before you sign', 'Four steps to follow')),
+    'keiyakusho-eigo-section-soudan': (art_trade, ('英語での仲介', '売却・購入の相談と手数料'), ('English support', 'Our service and our fee')),
 }
 SPECS = {
     'section-souba': (art_city, ('川崎市の相場', '7つの区を、成約価格でくらべる'), ('Prices in Kawasaki', 'Seven wards, by closed price')),

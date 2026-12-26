@@ -71,7 +71,7 @@ How payments from abroad work is explained in [How to pay a real estate agent in
 
 **The binding documents are in Japanese. We provide English translations for reference and handle all communication in English.**
 
-The explanation of important matters and the sales contract are documents required by Japanese law and are prepared in Japanese, which is also the language of Japanese courts. Our English translation states that the Japanese original prevails if the two differ. (How this is set out in each transaction should be confirmed case by case.)
+The explanation of important matters and the sales contract are documents required by Japanese law and are prepared in Japanese, which is also the language of Japanese courts. Our English translation states that the Japanese original prevails if the two differ. (How this is set out in each transaction should be confirmed case by case.) For what to check in the translation, see [Are Japanese property contracts available in English?](/en/blog/japanese-property-contracts-in-english/).
 
 ## Can you help with properties outside Tokyo?
 

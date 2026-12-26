@@ -685,6 +685,150 @@ def touki_junban(lang):
     return f.save('kaigai-zaiju-touki-shorui-junban')
 
 
+# ======================= keiyakusho-eigo =======================
+
+def keiyaku_yakuwari(lang):
+    """日本語の書類（正本）と英訳（参考訳）の役割の違い"""
+    f = Fig(lang)
+    T = {
+        'ja': dict(
+            title='日本語の書類と英訳は、役割が違う',
+            sub='重要事項説明書や売買契約書を、外国の方に渡すときの基本の形です。',
+            heads=['日本語の書類', '英訳'], tags=['正本', '参考訳'], marks=['日', 'EN'],
+            rows=[['署名・電子署名をする', '食い違いがあれば、こちらが優先', '裁判でも使う'],
+                  ['内容を理解するために渡す', '「参考用」と明記する', '契約の前に読んでもらう']],
+            note='国土交通省のマニュアルも、日本語を正本とすることをお客様と合意するようすすめています。'),
+        'en': dict(
+            title='Two versions, two different roles',
+            sub='How the contract and the explanation of important matters are usually prepared.',
+            heads=['Japanese version', 'English version'], tags=['Original', 'Reference'], marks=['日', 'EN'],
+            rows=[['The version you sign', 'Prevails if the two differ', 'Used in a Japanese court'],
+                  ['Helps you understand the terms', 'Marked “for reference only”', 'Read it before you sign']],
+            note='A Japanese government manual advises agreeing that the Japanese version is the original.'),
+    }[lang]
+    f.header(T['title'], T['sub'])
+    cw, gap, y, h = 527, 26, 150, 440
+    for i in range(2):
+        x = 60 + i * (cw + gap)
+        col = (BLUE, GOLD)[i]
+        f.card(x, y, cw, h, col)
+        f.rect(x + 36, y + 40, 118, 152, WHITE, col, r=6, lw=3.5)
+        f.text(x + 95, y + 108, T['marks'][i], 44, col, True, 'center')
+        for k in (0, 1):
+            f.line([(x + 58, y + 138 + k * 22), (x + 132 - k * 26, y + 138 + k * 22)], LINE, 4)
+        f.text(x + 184, y + 98, T['heads'][i], 29, NAVY, True)
+        f.rect(x + 184, y + 122, 140, 44, col, r=6)
+        f.text(x + 254, y + 151, T['tags'][i], 21, WHITE, True, 'center')
+        for k, t in enumerate(T['rows'][i]):
+            ry = y + 222 + k * 68
+            f.rect(x + 30, ry, cw - 60, 56, BG, r=5)
+            f.circle(x + 58, ry + 28, 6, col)
+            f.text(x + 80, ry + 36, t, 21, NAVY)
+    f.footer(T['note'])
+    return f.save('keiyakusho-eigo-yakuwari')
+
+
+def keiyaku_yougo(lang):
+    """英訳で特に確認したい5つの言葉"""
+    f = Fig(lang)
+    T = {
+        'ja': dict(
+            title='英訳で特に確認したい、5つの言葉',
+            sub='お金と契約の解除に関わる言葉は、訳語に短い説明を添えます。',
+            rows=[('手付金', 'deposit', '契約のときに支払うお金。解除の条件にも関わる'),
+                  ('契約の解除', 'cancellation', 'いつまで、どんな条件でやめられるか'),
+                  ('違約金', 'penalty', '約束を守らなかったときに支払うお金'),
+                  ('契約不適合責任', 'liability for non-conformity', '引き渡した家に不具合があったときの売主の責任'),
+                  ('引渡し', 'handover', '鍵を渡す日。代金の支払いと同じ日が一般的')],
+            note='訳語は一例です。契約書の内容に合わせて確認してください。'),
+        'en': dict(
+            title='Five contract terms to understand first',
+            sub='Check how each one is translated, and ask what it means for you.',
+            rows=[('Tetsukekin', 'Deposit', 'Paid at signing, and linked to cancellation'),
+                  ('Keiyaku kaijo', 'Cancellation', 'Until when you can cancel, and at what cost'),
+                  ('Iyakukin', 'Penalty', 'Paid by the party that breaks the contract'),
+                  ('Futekigo sekinin', 'Liability for defects', 'What the seller must do if there is a defect'),
+                  ('Hikiwatashi', 'Handover', 'When you pay the balance and get the keys')],
+            note='The terms of each contract differ. Read them together with your broker before you sign.'),
+    }[lang]
+    f.header(T['title'], T['sub'])
+    y, h, gap = 146, 82, 9
+    for i, (a, b, c) in enumerate(T['rows']):
+        ry = y + i * (h + gap)
+        f.rect(60, ry, 1080, h, WHITE, LINE, r=6)
+        f.rect(60, ry, 236, h, NAVY, r=6)
+        f.text(178, ry + 50, a, 24 if lang == 'ja' else 22, WHITE, True, 'center')
+        f.text(322, ry + 49, b, 21, BLUE, True)
+        f.text(668, ry + 49, c, 19, GRAY)
+    f.footer(T['note'])
+    return f.save('keiyakusho-eigo-yougo')
+
+
+def keiyaku_junbi(lang):
+    """契約までの4つの準備"""
+    f = Fig(lang)
+    T = {
+        'ja': dict(
+            title='契約までに、この4つを順番に進める',
+            sub='説明の当日ではなく、最初の問い合わせのときから準備します。',
+            steps=[('言葉を確認', '日本語がどこまで', '通じるかを聞く'), ('分担を決める', '通訳・英訳の', '用意と費用の負担'),
+                   ('先に読む', '英訳を事前に渡し、', '質問を受ける'), ('契約する', '日本語の書類に', '署名する')],
+            box='内容が伝わらないまま契約すると、売主・買主の両方にとってトラブルの原因になります',
+            note='重要事項説明は、契約の前に宅地建物取引士が行います。'),
+        'en': dict(
+            title='Four steps before you sign',
+            sub='Start with your first inquiry, not on the day of the explanation.',
+            steps=[('Agree', 'Settle the language', 'and the interpreter'), ('Read', 'Get the translation', 'in advance'),
+                   ('Listen', 'A licensed specialist', 'explains the terms'), ('Sign', 'You sign the', 'Japanese version')],
+            box='Get every question answered before you sign',
+            note='The explanation of important matters is given before the contract is signed.'),
+    }[lang]
+    f.header(T['title'], T['sub'])
+    cw, gap, y, h = 240, 40, 160, 305
+    kinds = ['talk', 'share', 'read', 'sign'] if lang == 'ja' else ['talk', 'read', 'listen', 'sign']
+    for i, (a, b, c) in enumerate(T['steps']):
+        x = 60 + i * (cw + gap)
+        cx, col, iy, k = x + cw / 2, GOLD if i == 3 else BLUE, y + 108, kinds[i]
+        f.card(x, y, cw, h, col)
+        f.circle(x + 34, y + 38, 18, col)
+        f.text(x + 34, y + 45, str(i + 1), 19, WHITE, True, 'center')
+        if k == 'talk':
+            f.rect(cx - 46, iy - 38, 92, 60, None, col, r=10, lw=3.5)
+            f.line([(cx - 14, iy + 22), (cx - 22, iy + 42), (cx + 6, iy + 22)], col, 3.5)
+            for dx in (-20, 0, 20):
+                f.circle(cx + dx, iy - 8, 4.5, col)
+        elif k == 'share':   # 2人
+            for dx in (-28, 28):
+                f.circle(cx + dx, iy - 22, 15, col)
+                f.circle(cx + dx, iy - 22, 11.5, WHITE)
+                f.line([(cx + dx - 22, iy + 34), (cx + dx - 19, iy + 12), (cx + dx - 8, iy + 2), (cx + dx + 8, iy + 2),
+                        (cx + dx + 19, iy + 12), (cx + dx + 22, iy + 34), (cx + dx - 22, iy + 34)], col, 3.5)
+        elif k == 'read':    # 書類
+            f.rect(cx - 32, iy - 42, 64, 84, None, col, r=5, lw=3.5)
+            f.text(cx, iy - 8, 'EN', 22, col, True, 'center')
+            for dy in (8, 24):
+                f.line([(cx - 18, iy + dy), (cx + (18 if dy < 20 else 4), iy + dy)], col, 3.5)
+        elif k == 'listen':  # 画面越しの説明
+            f.rect(cx - 50, iy - 40, 100, 66, None, col, r=6, lw=3.5)
+            f.circle(cx, iy - 16, 11, col)
+            f.line([(cx - 20, iy + 18), (cx - 15, iy + 4), (cx + 15, iy + 4), (cx + 20, iy + 18)], col, 3.5)
+            f.line([(cx - 26, iy + 40), (cx + 26, iy + 40)], col, 3.5)
+        else:                # 署名とペン
+            f.line([(cx - 46, iy + 38), (cx + 46, iy + 38)], col, 3.5)
+            f.line([(cx - 38, iy + 28), (cx - 28, iy + 6), (cx - 18, iy + 28), (cx - 6, iy + 12), (cx + 4, iy + 26)], col, 3.5)
+            f.line([(cx + 6, iy + 24), (cx + 11, iy + 6), (cx + 45, iy - 40), (cx + 59, iy - 29), (cx + 25, iy + 16), (cx + 6, iy + 24)], col, 3.5)
+        f.text(cx, y + 198, a, 23, NAVY, True, 'center')
+        f.text(cx, y + 238, b, 18, GRAY, False, 'center')
+        f.text(cx, y + 265, c, 18, GRAY, False, 'center')
+        if i < 3:
+            ax, ay = x + cw + gap / 2, y + h / 2
+            f.line([(ax - 6, ay - 12), (ax + 6, ay), (ax - 6, ay + 12)], NAVY, 4)
+    f.rect(60, 500, 1080, 76, NAVY, r=6)
+    f.text(600, 547, T['box'], 23, WHITE, True, 'center')
+    f.footer(T['note'])
+    return f.save('keiyakusho-eigo-junbi')
+
+
 # ======================= kokunai-renrakusaki =======================
 
 def renrakusaki_nagare(lang):
@@ -1380,6 +1524,11 @@ if __name__ == '__main__':
             print(touki_hayami(lang))
             print(touki_keishiki(lang))
             print(touki_junban(lang))
+    if not only or 'keiyakusho-eigo' in only:
+        for lang in ('ja', 'en'):
+            print(keiyaku_yakuwari(lang))
+            print(keiyaku_yougo(lang))
+            print(keiyaku_junbi(lang))
     if not only or 'kokunai-renrakusaki' in only:
         for lang in ('ja', 'en'):
             print(renrakusaki_nagare(lang))
