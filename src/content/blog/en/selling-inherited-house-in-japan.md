@@ -101,6 +101,8 @@ Two main reliefs can apply to an inherited house. **You cannot use both for the 
 
 For example, for a house inherited in May 2024, the deadline for the vacant home deduction is **December 31, 2027**. If three or more people inherited the house, the deduction is limited to ¥20 million each.
 
+**The conditions and amounts are planned to change for sales from January 1, 2028.** Houses built by December 31, 2001 will be covered, but the deduction will be smaller in the final year of your deadline. See [Why the year you sell matters - 2027 or 2028](/en/blog/selling-inherited-house-2027-or-2028/), written for heirs living abroad.
+
 If the house does not meet the earthquake resistance standards, it must be reinforced or demolished. Work done by the buyer after the sale, by February 15 of the following year, can also qualify. This has to be agreed in the contract, so please talk to us before you list the house.
 
 ![Section image: sharing a house. Siblings and old buildings](/images/blog/souzoku-jikka-baikyaku-section-kyodai-en.png)

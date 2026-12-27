@@ -1665,8 +1665,80 @@ def yoko_tedori(lang):
     return f.save(f'{YOKO}-tedori')
 
 
+# ======================= souzoku-akiya-kojo-2028 =======================
+
+def akiya_hayami(lang):
+    """亡くなった年 × 売る年の控除額（令和9年度税制改正の大綱）"""
+    f = Fig(lang)
+    ja = lang == 'ja'
+    lab = {3000: '3,000万円', 2000: '2,000万円', 1500: '1,500万円', None: '期限切れ', 0: '対象外'} if ja else {
+        3000: '¥30M', 2000: '¥20M', 1500: '¥15M', None: 'Too late', 0: 'None'}
+    f.header('相続空き家の控除額は、売る年で変わる' if ja else 'The year you sell changes the maximum deduction',
+             '相続した人が1人か2人の場合の、1人あたりの上限です。2028年以後は大綱の内容（法律の成立前）。' if ja else
+             'Per heir, when one or two people inherit. Figures from 2028 follow the reform outline, which is not law yet.')
+
+    def limit(old, death, sale):
+        last = death + 3
+        if sale > last:
+            return None
+        if sale < 2028:
+            return 3000 if old else 0
+        return {(True, False): 3000, (True, True): 2000, (False, False): 2000, (False, True): 1500}[old, sale == last]
+    style = {3000: (GOLD, WHITE), 2000: (BLUE, WHITE), 1500: ('#c9cfea', NAVY)}
+    titles = ('1981年5月31日以前の家', '1981年6月〜2001年の家') if ja else ('Built by May 31, 1981', 'Built June 1981 to 2001')
+    for i, (old, title) in enumerate(zip((True, False), titles)):
+        x, w = 60 + i * 550, 530
+        f.card(x, 145, w, 455, GOLD if old else BLUE)
+        f.text(x + 24, 195, title, 25, NAVY, True)
+        cx = lambda j: x + 104 + j * 104
+        f.text(x + 24, 246, '死亡の年' if ja else 'Death in', 15, GRAY, True)
+        for j, sale in enumerate((2027, 2028, 2029, 2030)):
+            f.text(cx(j) + 49, 246, f'{sale}年売却' if ja else f'Sold {sale}', 15, GRAY, True, 'center')
+        for r, death in enumerate((2024, 2025, 2026, 2027)):
+            y = 264 + r * 80
+            f.text(x + 24, y + 43, f'{death}年' if ja else str(death), 20, NAVY, True)
+            for j, sale in enumerate((2027, 2028, 2029, 2030)):
+                v = limit(old, death, sale)
+                bg, fg = style.get(v, ('#f1efe9', GRAY))
+                f.rect(cx(j), y, 98, 70, bg, r=5)
+                f.text(cx(j) + 49, y + 42, lab[v], (18 if ja else 21) if v else 16, fg, bool(v), 'center')
+    f.footer('財務省「令和9年度税制改正の大綱」をもとに作成。ほかの条件を満たす場合。相続した人が3人以上の場合は扱いが異なります。' if ja else
+             'M = million. If the other conditions are met. Different limits apply to three or more heirs. Source: Ministry of Finance.')
+    return f.save('souzoku-akiya-kojo-2028-hayami')
+
+
+def akiya_zeigaku(lang):
+    """利益3,000万円のときの控除額別の税額。日本語は国内居住（20.315%）、英語は海外在住（15.315%）"""
+    f = Fig(lang)
+    ja = lang == 'ja'
+    rate = 0.20315 if ja else 0.15315
+    f.header('控除額が変わると、税金はどのくらい違うか' if ja else 'What a smaller deduction costs a seller living abroad',
+             '売却の利益が3,000万円の場合。税率20.315%（所有期間5年超）で計算。' if ja else
+             'Income tax on a gain of ¥30 million, at 15.315% (property owned for more than five years).')
+    for i, (ded, col) in enumerate(((3000, GOLD), (2000, BLUE), (1500, BLUE), (0, LIGHT))):
+        y, tax = 150 + i * 116, (3000 - ded) * rate
+        if ja:
+            name, val = f'控除 {ded:,}万円' if ded else '控除なし', f'約{tax:,.0f}万円' if tax else '0円'
+        else:
+            name, val = f'¥{ded // 100} million off' if ded else 'No deduction', f'About ¥{tax / 100:.2f} million' if tax else '¥0'
+        f.rect(60, y, W - 120, 102, WHITE, LINE, r=6)
+        f.rect(60, y, 6, 102, col)
+        f.text(92, y + 60, name, 23, NAVY, True)
+        bw = (560 if ja else 480) * tax / (3000 * rate)
+        if bw:
+            f.rect(330, y + 28, bw, 46, col, r=4)
+        f.text(330 + bw + (18 if bw else 0), y + 62, val, 28, NAVY, True)
+    f.footer('所得税・復興特別所得税・住民税などの合計の目安。実際の税額は税理士または税務署にご確認ください。' if ja else
+             'Assumes no residence tax. Tax in your country of residence is not included. Please confirm with a licensed tax accountant.')
+    return f.save('souzoku-akiya-kojo-2028-zeigaku')
+
+
 if __name__ == '__main__':
     only = sys.argv[1:]
+    if not only or 'souzoku-akiya-kojo-2028' in only:
+        for lang in ('ja', 'en'):
+            print(akiya_hayami(lang))
+            print(akiya_zeigaku(lang))
     if not only or YOKO in only:
         for lang in ('ja', 'en'):
             for draw in (yoko_hikaku, yoko_ku, yoko_tedori):

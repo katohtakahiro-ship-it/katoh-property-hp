@@ -80,7 +80,7 @@ How the sale is taxed in your country of residence is a separate question for an
 
 **Yes. The property must be registered in your name before it can be sold.**
 
-Registering an inheritance has been mandatory since April 2024, within three years of learning that you inherited the property. Older inheritances are covered too, and for many of them the deadline is 31 March 2027. Tax reliefs for inherited homes also have deadlines, so ask a tax accountant about them before you set the timing of the sale.
+Registering an inheritance has been mandatory since April 2024, within three years of learning that you inherited the property. Older inheritances are covered too, and for many of them the deadline is 31 March 2027. Tax reliefs for inherited homes also have deadlines, so ask a tax accountant about them before you set the timing of the sale. The deduction for inherited vacant houses is planned to change in 2028: see [Why the year you sell matters - 2027 or 2028](/en/blog/selling-inherited-house-2027-or-2028/).
 
 ## Do I need to update the registered address before selling?
 

@@ -444,6 +444,8 @@ def art_ginkou(d):
 
 
 BLOG_SPECS = {
+    'souzoku-akiya-kojo-2028-section-jiki': (art_zeikin, ('売る年と控除額', '亡くなった年ごとに確かめる'), ('When you sell', 'The deduction depends on the year')),
+    'souzoku-akiya-kojo-2028-section-chikunen': (art_ienami, ('家の建築時期', '1981年と2001年が分かれ目'), ('When it was built', '1981 and 2001 are the key years')),
     'tochi-satei-section-katachi': (art_katachi, ('道路と土地の形', '同じ広さでも、価格が変わる'), ('Road and shape', 'Same area, different price')),
     'tochi-satei-section-rosenka': (art_rosenka, ('公的な価格', '路線価から、目安を計算する'), ('Official prices', 'Make a rough estimate')),
     'tochi-satei-section-hikaku': (art_hikaku, ('査定額の比べ方', '会社による違いと、古い家の扱い'), ('Valuations differ', 'Companies and old houses')),

@@ -206,6 +206,17 @@ def icon_jikka(d):
     L(d, [(382, 330), (396, 345), (420, 315)], w=5)
 
 
+def icon_akiya(d):
+    """空き家と、期限のカレンダー"""
+    house(d, 60, 490, 1.35)
+    R(d, (245, 130, 425, 300), r=10, fill=NAVY)
+    L(d, [(245, 180), (425, 180)], w=5)
+    for x in (290, 380):
+        L(d, [(x, 110), (x, 146)], w=6)
+    L(d, [(300, 240), (325, 265), (372, 212)], w=8)
+    L(d, [(40, 490), (440, 490)], w=5)
+
+
 def icon_tochi(d):
     """区画された土地と虫めがね"""
     L(d, [(130, 190), (400, 190), (430, 440), (50, 440), (130, 190)])
@@ -243,6 +254,11 @@ def icon_yokohama(d):
 
 
 COVERS = {
+    'souzoku-akiya-kojo-2028': dict(
+        icon=icon_akiya,
+        ja=('令和9年度 税制改正の大綱', '相続空き家の\n3,000万円控除は\nどう変わる？', '2001年築まで拡大・最後の年は減額'),
+        en=('For heirs living outside Japan', 'Inherited a house\nin Japan? Sell in\n2027 or 2028?', 'The year of sale can change your tax'),
+    ),
     'yokohama-mansion-baikyaku-tesuryo': dict(
         icon=icon_yokohama,
         ja=('横浜市18区の成約価格で計算', '横浜のマンション\n売却、手数料は\nいくら？', '区別の相場・手取り・手数料の抑え方'),
