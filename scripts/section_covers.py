@@ -309,6 +309,67 @@ def art_wariai(d):
 # 記事の中扉絵（出力は public/images/blog/）
 
 
+def art_katachi(d):
+    """道路に面した整形地・旗竿地・不整形地"""
+    L(d, [(50, 80), (190, 80), (190, 270), (50, 270), (50, 80)])
+    L(d, [(215, 80), (355, 80), (355, 200), (255, 200), (255, 270), (215, 270), (215, 80)])
+    L(d, [(385, 125), (455, 75), (515, 150), (490, 270), (405, 270), (385, 125)])
+    L(d, [(30, 290), (535, 290)], w=4)
+    L(d, [(30, 350), (535, 350)], w=4)
+    for x in range(50, 520, 70):
+        L(d, [(x, 320), (x + 36, 320)], w=4)
+
+
+def art_rosenka(d):
+    """道路に価格を書いた地図と、電卓"""
+    for box in ((45, 70, 165, 165), (215, 70, 335, 165), (45, 235, 165, 330), (215, 235, 335, 330)):
+        R(d, box, w=5, r=3)
+    d.text((190 * S, 200 * S), '300', font=font('Bold', 42), fill=CREAM, anchor='mm')
+    for x0, x1 in ((45, 135), (245, 335)):
+        L(d, [(x0, 200), (x1, 200)], w=4)
+    L(d, [(60, 190), (45, 200), (60, 210)], w=4)
+    L(d, [(320, 190), (335, 200), (320, 210)], w=4)
+    R(d, (385, 85, 515, 315), w=5, r=10)
+    R(d, (405, 107, 495, 147), w=4, r=3)
+    for y in (172, 217, 262):
+        for x in (405, 439, 473):
+            R(d, (x, y, x + 22, y + 24), w=4, r=2)
+
+
+def art_hikaku(d):
+    """金額の違う3通の査定書"""
+    for x, top in ((45, 215), (215, 165), (385, 190)):
+        R(d, (x, 70, x + 140, 330), w=5, r=8)
+        L(d, [(x + 25, 105), (x + 115, 105)], w=4)
+        L(d, [(x + 25, 132), (x + 85, 132)], w=4)
+        R(d, (x + 45, top, x + 95, 300), w=4, fill=GOLD)
+        L(d, [(x + 25, 300), (x + 115, 300)], w=4)
+
+
+def art_online(d):
+    """画面の中の土地と、査定書"""
+    R(d, (55, 80, 395, 285), r=10)
+    L(d, [(25, 320), (425, 320)], w=8)
+    L(d, [(150, 125), (300, 125), (330, 240), (120, 240), (150, 125)], w=5)
+    L(d, [(225, 125), (225, 240)], w=4)
+    L(d, [(135, 182), (315, 182)], w=4)
+    R(d, (365, 145, 505, 340), w=5, r=8, fill=NAVY)
+    for y, x in ((182, 478), (212, 478), (242, 440)):
+        L(d, [(392, y), (x, y)], w=4)
+    L(d, [(405, 290), (428, 312), (470, 268)])
+
+
+def art_tesuryo(d):
+    """区画された土地と、契約書と硬貨"""
+    L(d, [(100, 130), (270, 130), (305, 320), (40, 320), (100, 130)])
+    L(d, [(186, 130), (176, 320)], w=4)
+    L(d, [(73, 215), (286, 215)], w=4)
+    R(d, (340, 75, 480, 275), w=5, r=8)
+    for y, x in ((115, 452), (147, 452), (179, 415)):
+        L(d, [(368, y), (x, y)], w=4)
+    yen(d, 470, 280, 55)
+
+
 # 記事の中扉絵（出力は public/images/blog/）。英語の文字が None のものは日本語だけ描く（英訳時に足す）
 BLOG = tm.ROOT / 'public' / 'images' / 'blog'
 def plane(d, cx, cy, k=1.0, deg=-30):
@@ -383,6 +444,11 @@ def art_ginkou(d):
 
 
 BLOG_SPECS = {
+    'tochi-satei-section-katachi': (art_katachi, ('道路と土地の形', '同じ広さでも、価格が変わる'), ('Road and shape', 'Same area, different price')),
+    'tochi-satei-section-rosenka': (art_rosenka, ('公的な価格', '路線価から、目安を計算する'), ('Official prices', 'Make a rough estimate')),
+    'tochi-satei-section-hikaku': (art_hikaku, ('査定額の比べ方', '会社による違いと、古い家の扱い'), ('Valuations differ', 'Companies and old houses')),
+    'tochi-satei-section-online': (art_online, ('オンライン査定', '申し込みから、結果の説明まで'), ('Online valuation', 'From request to result')),
+    'tochi-satei-section-tesuryo': (art_tesuryo, ('売却の仲介手数料', '料金と、適用される条件'), ('Our fee for sales', 'The rate and conditions')),
     'souzoku-jikka-baikyaku-section-nagare': (art_nagare, ('売却の進め方', '登記の前から、準備を始める'), ('Steps to a sale', 'Start before registration')),
     'souzoku-jikka-baikyaku-section-kyodai': (art_kyodai, ('兄弟での分け方', '共有の家と、古い家の扱い'), ('Sharing a house', 'Siblings and old buildings')),
     'souzokuzei-fudosan-5nen-section-haibun': (art_haibun, ('資産の組み方', '現金と不動産の割合を考える'), ('Cash or property', 'How to balance the two')),

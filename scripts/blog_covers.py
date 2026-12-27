@@ -206,6 +206,17 @@ def icon_jikka(d):
     L(d, [(382, 330), (396, 345), (420, 315)], w=5)
 
 
+def icon_tochi(d):
+    """区画された土地と虫めがね"""
+    L(d, [(130, 190), (400, 190), (430, 440), (50, 440), (130, 190)])
+    L(d, [(265, 190), (240, 440)], w=5)
+    L(d, [(98, 295), (412, 295)], w=5)
+    L(d, [(40, 490), (440, 490)], w=5)
+    E(d, (255, 270, 375, 390), fill=NAVY)
+    L(d, [(358, 373), (415, 430)], w=12)
+    d.text((315 * S, 328 * S), '㎡', font=font('Bold', 48), fill=GOLD, anchor='mm')
+
+
 def icon_kaitori(d):
     """家と、高さの違う2本の棒（買取と仲介）"""
     house(d, 155, 300, 1.0)
@@ -241,6 +252,11 @@ COVERS = {
         icon=icon_kaitori,
         ja=('買取の話が来ている方へ', '不動産会社の\n買取価格は妥当？', '急がないなら仲介が高く売れやすい理由'),
         en=('Received a buyout offer?', 'Is a direct\nbuyout price fair\nin Japan?', 'Why listing with a broker often pays more'),
+    ),
+    'tochi-satei': dict(
+        icon=icon_tochi,
+        ja=('一都3県の土地を売る方へ', '土地の査定額は\nどう決まる？', '㎡単価の目安・道路と形・オンライン査定'),
+        en=('Selling land in Greater Tokyo', 'How is land\nvalued in Japan?', 'Prices per square meter and online valuation'),
     ),
     'souzoku-jikka-baikyaku': dict(
         icon=icon_jikka,

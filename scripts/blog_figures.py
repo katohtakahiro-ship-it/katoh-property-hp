@@ -277,6 +277,65 @@ def kaitori_tedori(lang='ja'):
     return f.save('kaitori-chukai-chigai-tedori')
 
 
+# ======================= tochi-satei =======================
+
+def tochi_rows(kind):
+    with open(OUT.parents[2] / 'data' / 'tochi_satei.csv', encoding='utf-8') as fh:
+        return [(r['項目'], float(r['中央値'])) for r in csv.DictReader(fh) if r['区分'] == kind]
+
+
+def tochi_souba(lang='ja'):
+    """一都3県の主要都市の、住宅地の㎡単価（data/tochi_satei.csv）"""
+    f = Fig(lang)
+    ja = lang == 'ja'
+    f.header('一都3県の主要都市で、土地は1㎡いくらか' if ja else 'What land sells for per m² in Greater Tokyo',
+             '住宅地の㎡単価の中央値です。' if ja else 'Median price per square meter of residential land.')
+    en = {'東京23区': ["Tokyo's 23", 'wards'], '川崎市': ['Kawasaki'], '横浜市': ['Yokohama'], 'さいたま市': ['Saitama City']}
+    rows = tochi_rows('都市別_万円/m2')
+    vmax = max(v for _, v in rows)
+    for i, (name, v) in enumerate(rows):
+        y = 155 + i * 91
+        f.rect(60, y, W - 120, 80, WHITE, LINE, r=6)
+        names = ['千葉市・市川市', '船橋市・習志野市', '浦安市'] if name.startswith('千葉市') else [name]
+        if not ja:
+            names = en.get(name, ['Chiba, Ichikawa,', 'Funabashi,', 'Narashino, Urayasu'])
+        size, step = {1: (22, 0), 2: (20, 25), 3: (15, 21)}[len(names)]
+        for j, t in enumerate(names):
+            f.text(88, y + 40 + size * 0.36 + (j - (len(names) - 1) / 2) * step, t, size, NAVY, True)
+        bw = 660 * v / vmax
+        f.rect(245, y + 22, bw, 36, BLUE if i else GOLD, r=3)
+        f.text(245 + bw + 16, y + 49, f'{v:.1f}万円' if ja else f'¥{round(v * 10) * 1000:,}', 24, NAVY, True)
+    f.footer('住居系の用途地域、50〜300㎡、前面道路4m以上、2024年7月〜2026年6月の取引。国土交通省「不動産情報ライブラリ」の取引価格情報を当社で集計。' if ja else
+             'Residential zones, plots of 50–300 m², front road 4 m or wider, July 2024 to June 2026. Our calculation from MLIT transaction data.')
+    return f.save('tochi-satei-souba')
+
+
+def tochi_jouken(lang='ja'):
+    """土地の形と前面道路の幅による㎡単価の違い（同じ市区町村の整形地＝100）"""
+    f = Fig(lang)
+    ja = lang == 'ja'
+    f.header('土地の形と道路の幅で、㎡単価はどう変わるか' if ja else 'How shape and road width affect the price per m²',
+             '同じ市区町村の、整った形で道路4m以上の土地を100としたときの中央値です。' if ja else
+             'Medians, with regular plots on a road 4 m or wider in the same municipality set at 100.')
+    label = {'整形': '整った形', '袋地等': '奥まった土地（袋地など）'} if ja else {
+        '整形': 'Regular', '台形': 'Trapezoid', '不整形': 'Irregular', '袋地等': 'Set back from the road (landlocked, etc.)',
+        '4m未満': 'Under 4 m', '4m以上6m未満': '4 m to under 6 m', '6m以上': '6 m or wider'}
+    for k, (kind, title, col) in enumerate((('土地の形（道路4m以上）', '土地の形' if ja else 'Shape of the plot', BLUE),
+                                           ('道路の幅（整形地）', '前面道路の幅' if ja else 'Width of the front road', GOLD))):
+        x, w = 60 + k * 550, 530
+        f.card(x, 155, w, 445, col)
+        f.text(x + 28, 203, title, 24, NAVY, True)
+        for i, (name, v) in enumerate(tochi_rows(kind)):
+            y = 240 + i * 88
+            f.text(x + 28, y + 18, label.get(name, name), 18, NAVY)
+            bw = 380 * v / 1.05
+            f.rect(x + 28, y + 30, bw, 32, col, r=3)
+            f.text(x + 28 + bw + 14, y + 55, f'{v * 100:.0f}', 25, NAVY, True)
+    f.footer('一都3県の住居系の用途地域、50〜300㎡、2024年7月〜2026年6月。駅距離などの違いは残る。国土交通省「不動産情報ライブラリ」を当社で集計。' if ja else
+             'Tokyo, Kanagawa, Chiba, Saitama; residential zones, 50–300 m², July 2024 to June 2026. Station distance not adjusted. MLIT data.')
+    return f.save('tochi-satei-jouken')
+
+
 # ======================= souzoku-jikka-baikyaku =======================
 
 def jikka_kigen(lang='ja'):
@@ -1616,6 +1675,10 @@ if __name__ == '__main__':
         for lang in ('ja', 'en'):
             print(kaitori_uchiwake(lang))
             print(kaitori_tedori(lang))
+    if not only or 'tochi-satei' in only:
+        for lang in ('ja', 'en'):
+            print(tochi_souba(lang))
+            print(tochi_jouken(lang))
     if not only or 'souzoku-jikka-baikyaku' in only:
         for lang in ('ja', 'en'):
             print(jikka_kigen(lang))
