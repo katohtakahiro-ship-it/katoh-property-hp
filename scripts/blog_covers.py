@@ -255,8 +255,8 @@ COVERS = {
     ),
     'tochi-satei': dict(
         icon=icon_tochi,
-        ja=('一都3県の土地を売る方へ', '土地の査定額は\nどう決まる？', '㎡単価の目安・道路と形・オンライン査定'),
-        en=('Selling land in Greater Tokyo', 'How is land\nvalued in Japan?', 'Prices per square meter and online valuation'),
+        ja=('一都3県の土地を売る方へ', '土地の査定額は\nどう決まる？', '㎡単価の目安・道路と形・査定の進め方'),
+        en=('Selling land in Greater Tokyo', 'How is land\nvalued in Japan?', 'Prices per square meter and how valuation works'),
     ),
     'souzoku-jikka-baikyaku': dict(
         icon=icon_jikka,

@@ -1,18 +1,18 @@
 ---
 page_slug: land-valuation-in-japan
 ja_slug: tochi-satei
-title: How is land valued in Japan? Prices per square meter in Greater Tokyo and how to get a valuation online
+title: How is land valued in Japan? Prices per square meter in Greater Tokyo and online estimates vs. full valuations
 date: 2026-12-27
-description: Land in Japan is valued from nearby sales, adjusted for the road, the shape of the plot and the zoning. This Q&A covers prices per square meter in Tokyo, Kawasaki, Yokohama, Saitama and Chiba, how to make a rough estimate from roadside land values, which documents help, and how our valuation works entirely online. Our brokerage fee for sales is half the legal maximum (conditions are in the article).
+description: Land in Japan is valued from nearby sales, adjusted for the road, the shape of the plot and the zoning. This Q&A covers prices per square meter in Tokyo, Kawasaki, Yokohama, Saitama and Chiba, how to make a rough estimate from roadside land values, which documents help, and the difference between an online estimate and a full valuation with a site visit. Our brokerage fee for sales is half the legal maximum (conditions are in the article).
 tags: [land, valuation, selling, roadside land value, Greater Tokyo]
 cover: /images/blog/covers/tochi-satei-en.png
 coverAlt: "How is land valued in Japan?: divided plots of land and a magnifying glass"
 draft: false
 faq:
   - q: Can I get a land valuation entirely online?
-    a: Yes. At Katoh Property Management, everything from your request to our explanation of the result takes place online, with no office visit. If you decide to sell, we check the site and its boundaries before listing and revise the price if necessary.
+    a: A quick estimate, which gives you an idea of the market price, is done entirely online. For a full valuation, used to decide the asking price, we visit the land to check the road, any slopes and the boundaries before we explain the result. Neither requires an office visit.
   - q: Does a land valuation cost anything?
-    a: No. You pay a brokerage fee only when a sale contract is concluded. Getting a valuation does not oblige you to sell.
+    a: There is no charge for the valuation. If the land is far from our area, we may ask you to cover travel and other actual costs of the site visit, but only after giving you an estimate and getting your agreement. Getting a valuation does not oblige you to sell.
   - q: Will I get a higher price if I choose the company with the highest valuation?
     a: Not necessarily. Some companies quote well above the market price to win the listing. If the price is too high, no buyer appears and you end up lowering it. Compare the sales each valuation is based on and the price at which the company expects the land to sell, not just the figure.
   - q: Can I work out the sale price of my land from the roadside land value?
@@ -29,7 +29,7 @@ faq:
 
 This article explains how land prices are decided in Tokyo, Kanagawa, Chiba and Saitama, typical prices per square meter, and how a valuation works.
 
-Our land valuations are **done entirely online, from your request to our explanation of the result**. **Our brokerage fee for sales is half the legal maximum**: 1.5% of the sale price plus ¥30,000, plus tax.
+A **quick estimate**, to give you an idea of the market price, is **done entirely online**. For a full valuation, used to decide the asking price, we visit the land. Neither requires an office visit. **Our brokerage fee for sales is half the legal maximum**: 1.5% of the sale price plus ¥30,000, plus tax.
 
 These rates apply to new inquiries received through this website or a personal referral. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
 
@@ -148,16 +148,29 @@ Demolition makes the plot easier to sell to buyers looking for land, but you pay
 
 If you inherited the house and land, see also [Selling an inherited house in Japan](/en/blog/selling-inherited-house-in-japan/), which covers the registration deadline and the tax reliefs.
 
-![Section image: online valuation. From your request to the result](/images/blog/tochi-satei-section-online-en.png)
+![Section image: how a valuation works. An online estimate, then a site visit](/images/blog/tochi-satei-section-online-en.png)
 
 ## Can the whole valuation be done online?
 
-**Yes. From your request to our explanation of the result, you do not need to visit an office.**
+**A quick estimate of the market price can be done entirely online. To decide the actual asking price, you need a full valuation with a site visit.**
 
-1. **Send a request by form**: tell us where the land is and when you would like to sell. We reply by email within three business days
+| | Quick estimate | Full valuation |
+|---|---|---|
+| Suits you if | You want an idea of the market price, or have not decided whether to sell | You are planning to sell and want to set an asking price |
+| What we check | Comparable sales, official prices, zoning, and the road and shape as shown on maps | All of that, plus land now for sale, research on the road and the condition of the site |
+| Site visit | No | Yes |
+| What you receive | An approximate price range | A valuation report (PDF) with the sales it is based on |
+| How it works | Entirely online | We visit the land and explain the result online |
+
+**Please do not set an asking price from a quick estimate alone.** Differences in height from the road, the condition of retaining walls, buildings or trees crossing the boundary, and sunlight may only become clear on site, and they affect the price.
+
+A valuation goes as follows.
+
+1. **Send a request by form**: tell us where the land is and when you would like to sell. If you only want a quick estimate, please say so. We reply by email within three business days
 2. **Send your documents**: photos or PDFs of whatever you have
-3. **We do the research**: comparable sales, land now for sale, official prices, zoning and the road
-4. **We explain the result**: you receive a valuation report (PDF) with the sales it is based on, and we go through it with you online, in English or Japanese
+3. **Receive the quick estimate**: we give you an idea of the market price online. You are welcome to stop here
+4. **We visit the land (full valuation)**: we check the width of the road and how the plot meets it, slopes, boundaries and the surroundings
+5. **We explain the full valuation**: you receive the report, and we go through it with you online, in English or Japanese
 
 These documents help. **You can send a request even if you do not have them all.**
 
@@ -166,9 +179,9 @@ These documents help. **You can send a request even if you do not have them all.
 - The cadastral map, survey map or boundary confirmation document
 - The purchase contract and explanation of important matters from when you bought the land
 
-An online valuation is based on your documents and publicly available information. **If you decide to sell, we check the site and the boundaries before listing the land.** We may revise the price as a result.
+There is no charge for either valuation and no obligation to sell, and we do not make sales calls.
 
-You can use this service if you live far away, including outside Japan, or if you inherited land in another part of the country. There is no charge for a valuation and no obligation to sell, and we do not make sales calls. If you live overseas, see also [Selling property in Japan while living abroad](/en/blog/selling-property-in-japan-from-abroad/).
+You can use this service if you live far away, including outside Japan, or if you inherited land in another part of the country. If the land is far from our area, we may ask you to cover travel and other actual costs of the site visit. We always give you an estimate first and go only with your request and agreement. If you live overseas, see also [Selling property in Japan while living abroad](/en/blog/selling-property-in-japan-from-abroad/).
 
 ![Section image: brokerage fee for sales. Our rate and conditions](/images/blog/tochi-satei-section-tesuryo-en.png)
 

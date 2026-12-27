@@ -447,7 +447,7 @@ BLOG_SPECS = {
     'tochi-satei-section-katachi': (art_katachi, ('道路と土地の形', '同じ広さでも、価格が変わる'), ('Road and shape', 'Same area, different price')),
     'tochi-satei-section-rosenka': (art_rosenka, ('公的な価格', '路線価から、目安を計算する'), ('Official prices', 'Make a rough estimate')),
     'tochi-satei-section-hikaku': (art_hikaku, ('査定額の比べ方', '会社による違いと、古い家の扱い'), ('Valuations differ', 'Companies and old houses')),
-    'tochi-satei-section-online': (art_online, ('オンライン査定', '申し込みから、結果の説明まで'), ('Online valuation', 'From request to result')),
+    'tochi-satei-section-online': (art_online, ('査定の進め方', '簡易査定と、現地を見る本格査定'), ('How it works', 'Online, then a site visit')),
     'tochi-satei-section-tesuryo': (art_tesuryo, ('売却の仲介手数料', '料金と、適用される条件'), ('Our fee for sales', 'The rate and conditions')),
     'souzoku-jikka-baikyaku-section-nagare': (art_nagare, ('売却の進め方', '登記の前から、準備を始める'), ('Steps to a sale', 'Start before registration')),
     'souzoku-jikka-baikyaku-section-kyodai': (art_kyodai, ('兄弟での分け方', '共有の家と、古い家の扱い'), ('Sharing a house', 'Siblings and old buildings')),
