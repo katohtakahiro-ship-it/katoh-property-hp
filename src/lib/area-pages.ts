@@ -271,7 +271,7 @@ export function getAreaPages(locale: Locale): Record<AreaKey, AreaContent> {
         title: '横浜市で不動産を買う・売る方へ｜区ごとの成約価格と仲介手数料半額',
         description: `横浜市18区の中古マンション・中古戸建て・新築戸建ての成約価格（2025年、国の成約データ）を1つの表にまとめました。2021年からの区ごとの値上がりと、2026年の地価公示で市内の住宅地が高い地点も紹介。売買の仲介手数料は${S.fees.sale}です。`,
         eyebrow: 'Yokohama',
-        lead: `横浜市の全18区で、マンションと戸建ての購入・売却を仲介手数料${S.fees.sale}で仲介します。代表の加藤隆寛は横浜市生まれの宅地建物取引士です。`,
+        lead: `横浜市の全18区で、マンションと戸建ての購入・売却を仲介手数料${S.fees.sale}で仲介します。代表の加藤隆寛は、横浜生まれ横浜育ちの宅地建物取引士です。`,
         city: '横浜市',
         serviceType: '横浜市の不動産売買仲介',
         sections: [
@@ -629,7 +629,7 @@ export function getAreaPages(locale: Locale): Record<AreaKey, AreaContent> {
       title: 'Buying or selling a home in Yokohama | Prices by ward, brokerage fee at half the legal maximum',
       description: `2025 closed prices for resale condos, resale houses and new houses in all 18 wards of Yokohama in one table (government data), how much condo prices rose in each ward since 2021, and the city’s highest residential land prices in 2026. Sales brokerage fee: ${S.fees.sale}.`,
       eyebrow: 'Yokohama',
-      lead: `We broker purchases and sales of condos and houses in all 18 wards of Yokohama for ${S.fees.sale}. Takahiro Katoh, one of our two representatives, is a licensed real estate agent born in Yokohama.`,
+      lead: `We broker purchases and sales of condos and houses in all 18 wards of Yokohama for ${S.fees.sale}. Takahiro Katoh, one of our two representatives, is a licensed real estate agent born and raised in Yokohama.`,
       city: 'Yokohama',
       serviceType: 'Real estate sales brokerage in Yokohama',
       sections: [
