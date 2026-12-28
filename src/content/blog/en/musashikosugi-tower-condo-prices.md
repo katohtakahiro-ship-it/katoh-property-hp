@@ -138,6 +138,8 @@ For a quick estimate, use our [instant valuation](/en/sell/valuation/), where yo
 
 These rates apply to new inquiries received through this website or a personal referral. For properties we list ourselves on behalf of a seller or landlord (including on portal sites), the fee stated in that listing applies. Properties priced at ¥8 million or less are not eligible (a government notice allows a higher fee for this price band, so we explain the fee before the brokerage agreement).
 
+For the fee by building, what you keep, and how tax changes after 10 years of ownership, see [selling a condo in Kawasaki](/en/blog/selling-a-condo-in-kawasaki/).
+
 ## Data and method
 
 - **Data**: contract price data for resale condominiums in Nakahara Ward, Kawasaki, from the Real Estate Information Library (不動産情報ライブラリ) of the Ministry of Land, Infrastructure, Transport and Tourism (MLIT). The latest year is July 2025 to June 2026 and the earlier year is July 2024 to June 2025. This was the latest data available on December 19, 2026

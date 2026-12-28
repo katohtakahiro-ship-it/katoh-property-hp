@@ -1733,8 +1733,195 @@ def akiya_zeigaku(lang):
     return f.save('souzoku-akiya-kojo-2028-zeigaku')
 
 
+# ======================= kawasaki-mansion-baikyaku-tesuryo =======================
+KAWA = 'kawasaki-mansion-baikyaku-tesuryo'
+KAWA_NOTE = {'ja': '当社の手数料は、当社サイト・ご紹介から新規にご相談いただいた売却が対象。800万円以下の物件は対象外。',
+             'en': 'Our fee is for new sale inquiries via our website or a referral. Not for properties at ¥8 million or less.'}
+KAWA_EN = {'中原区': 'Nakahara', '幸区': 'Saiwai', '高津区': 'Takatsu', '川崎区': 'Kawasaki', '宮前区': 'Miyamae', '多摩区': 'Tama', '麻生区': 'Asao'}
+
+
+def fee_yen(man):
+    """成約価格（万円）→ 仲介手数料の法定上限（円、税込）。当社はこの半分"""
+    return round((man * 3 + 600) * 110)
+
+
+def oku(man):
+    """12000 → 1億2,000万円"""
+    a, b = divmod(man, 10000)
+    return (f'{int(a)}億' if a else '') + (f'{b:,g}万円' if b else '円')
+
+
+def fee_legend(f):
+    x = 60
+    labels = ('法定上限（3%＋6万円＋税）', '当社（1.5%＋3万円＋税）') if f.lang == 'ja' else ('Legal maximum (3% + ¥60,000 + tax)', 'Our fee (1.5% + ¥30,000 + tax)')
+    for label, col in zip(labels, (BLUE, GOLD)):
+        f.rect(x, 146, 20, 20, col)
+        f.text(x + 30, 163, label, 18, NAVY)
+        x += f.width(label, 18) + 90
+
+
+def kawa_rows():
+    with (OUT.parents[2] / 'data' / 'kawasaki_mansion_ward.csv').open(encoding='utf-8') as fh:
+        return [(r['区分'], int(r['中央値_万円']), int(r['下位25%_万円']), int(r['上位25%_万円'])) for r in csv.DictReader(fh)]
+
+
+def kawa_hikaku(lang):
+    """川崎市の3つの価格での、仲介手数料の上限と当社"""
+    ja = lang == 'ja'
+    f = Fig(lang)
+    _, mid, low, high = kawa_rows()[0]
+    if ja:
+        f.header('川崎市のマンションを売るときの仲介手数料', '川崎市の成約価格の、下から4分の1・真ん中・上から4分の1で計算（税込）')
+        tags = ('下から4分の1', '真ん中（中央値）', '上から4分の1')
+    else:
+        f.header('Brokerage fee for selling a condo in Kawasaki', 'At the lower quarter, middle and upper quarter of closed prices (incl. tax)')
+        tags = ('Lower quarter', 'Median', 'Upper quarter')
+    fee_legend(f)
+    for i, (p, tag) in enumerate(zip((low, mid, high), tags)):
+        y = 190 + i * 138
+        f.rect(60, y, W - 120, 124, WHITE, LINE, r=6)
+        f.text(88, y + 56, oku(p) if ja else f'¥{p / 100:g} million', 27, NAVY, True)
+        f.text(88, y + 90, tag, 17, GRAY)
+        for k, (v, col) in enumerate(((fee_yen(p), BLUE), (fee_yen(p) / 2, GOLD))):
+            by, bw = y + 18 + k * 46, 610 * v / fee_yen(high)
+            f.rect(300, by, bw, 38, col, r=3)
+            f.text(300 + bw + 16, by + 28, f'{v / 10000:g}万円' if ja else f'¥{v:,.0f}', 23, NAVY, True)
+    f.footer(KAWA_NOTE[lang])
+    return f.save(f'{KAWA}-hikaku')
+
+
+def kawa_ku(lang):
+    """7区の成約価格：真ん中の半分の幅と中央値"""
+    ja = lang == 'ja'
+    f = Fig(lang)
+    rows = kawa_rows()
+    city = rows[0][1]
+    if ja:
+        f.header('川崎市7区の、中古マンションの成約価格', f'帯は真ん中の半分の成約が入る幅、丸は中央値（専有面積55㎡以上）。市全体の中央値は{city:,}万円。')
+    else:
+        f.header('Closed condo prices in the seven wards of Kawasaki', f'Bar: middle half of sales. Dot: median (55 m² or more). Citywide median: ¥{city / 100:g} million.')
+    x0, k = 190, 700 / 12000
+    f.rect(60, 146, W - 120, 464, WHITE, LINE, r=6)
+    for v in range(0, 12001, 2000):
+        x = x0 + v * k
+        f.line([(x, 160), (x, 570)], LINE, 1.2)
+        f.text(x, 596, '0' if not v else oku(v) if ja else f'¥{v / 100:g}M', 14, GRAY, align='center')
+    for i, (name, m, lo, hi) in enumerate(rows[1:8]):
+        y = 188 + i * 57
+        col = GOLD if m > city else BLUE
+        f.text(88 if ja else 80, y + 8, name if ja else KAWA_EN[name], 22 if ja else 20, NAVY, True)
+        f.rect(x0 + lo * k, y - 13, (hi - lo) * k, 26, '#e3d6b4' if m > city else '#ccd1ea', r=4)
+        f.circle(x0 + m * k, y, 12, col)
+        f.text(W - 88, y + 9, f'{m:,}万円' if ja else f'¥{m / 100:g} million', 25 if ja else 23, col, True, 'right')
+    f.footer('金色は市全体の中央値より高い区。国土交通省「不動産情報ライブラリ」2025年7月〜2026年6月の成約をもとに当社が集計。' if ja
+             else 'Gold: above the citywide median. Our calculation from MLIT closed-price data, July 2025 to June 2026.')
+    return f.save(f'{KAWA}-ku')
+
+
+def kawa_tower(lang):
+    """武蔵小杉のタワーマンション別の手数料（成約10件以上）"""
+    ja = lang == 'ja'
+    f = Fig(lang)
+    names = {'citytower': 'シティタワー武蔵小杉', 'gte': 'ガーデンタワーズイースト', 'gtw': 'ガーデンタワーズウエスト',
+             'sft_midsky': 'ステーションフォレスト\n＋ミッドスカイ', 'kosugi_rieto': 'ザ・コスギタワー\n＋リエトコート2棟'}
+    if not ja:
+        names = {'citytower': 'City Tower', 'gte': 'Garden Towers East', 'gtw': 'Garden Towers West',
+                 'sft_midsky': 'Station Forest Tower\n+ Mid Sky Tower', 'kosugi_rieto': 'The Kosugi Tower\n+ 2 Lieto Court towers'}
+    with (OUT.parents[2] / 'data' / 'musashikosugi_tower_prices.csv').open(encoding='utf-8') as fh:
+        got = {r['key']: r for r in csv.DictReader(fh)}
+    rows = sorted(((n, round(float(got[k]['price_man']) / 10) * 10) for k, n in names.items()), key=lambda r: -r[1])
+    if ja:
+        f.header('武蔵小杉のタワーマンションを売るときの仲介手数料', '建物ごとの成約価格の平均で計算（税込）。成約が10件以上あった建物だけを載せています。')
+    else:
+        f.header('Brokerage fee for selling a tower condo in Musashi-Kosugi', 'At the average closed price of each building (incl. tax). Buildings with 10 or more sales.')
+    fee_legend(f)
+    for i, (name, p) in enumerate(rows):
+        y = 184 + i * 86
+        f.rect(60, y, W - 120, 78, WHITE, LINE, r=6)
+        lines = name.split('\n')
+        for j, ln in enumerate(lines):
+            f.text(84, y + (47 if len(lines) == 1 else 34 + j * 26), ln, 20, NAVY, True)
+        f.text(500, y + 47, '約' + oku(p) if ja else f'¥{p / 100:.1f} million', 20, GRAY, align='right')
+        for n, (v, col) in enumerate(((fee_yen(p), BLUE), (fee_yen(p) / 2, GOLD))):
+            by, bw = y + 9 + n * 32, 470 * v / fee_yen(rows[0][1])
+            f.rect(525, by, bw, 27, col, r=3)
+            f.text(525 + bw + 12, by + 22, f'約{v / 10000:.0f}万円' if ja else f'¥{v / 1e6:.2f}M', 20, NAVY, True)
+    f.footer(KAWA_NOTE[lang])
+    return f.save(f'{KAWA}-tower')
+
+
+def kawa_tedori(lang):
+    """5,000万円と1億2,000万円で、手数料を引いた残り"""
+    ja = lang == 'ja'
+    f = Fig(lang)
+    if ja:
+        f.header('手数料を引くと、いくら残る？', '仲介手数料（税込）だけを引いた計算例です。')
+        tags, labels = ('川崎市の中央値', '武蔵小杉のタワーマンションの例'), ('法定上限の場合', '当社に依頼した場合')
+    else:
+        f.header('What is left after the fee?', 'Examples that subtract only the brokerage fee, including tax.')
+        tags, labels = ('Citywide median in Kawasaki', 'Example: a tower condo in Musashi-Kosugi'), ('At the legal maximum', 'With us')
+    for i, (p, tag) in enumerate(zip((5000, 12000), tags)):
+        x, w = 60 + i * 550, 530
+        f.card(x, 150, w, 345, NAVY)
+        f.text(x + 28, 205, oku(p) + 'で売れたとき' if ja else f'Sold at ¥{p / 100:g} million', 27, NAVY, True)
+        f.text(x + 28, 236, tag, 17, GRAY)
+        for j, (label, col, fee) in enumerate(zip(labels, (BLUE, GOLD), (fee_yen(p), fee_yen(p) / 2))):
+            y = 262 + j * 116
+            f.line([(x + 28, y), (x + w - 28, y)])
+            f.text(x + 28, y + 36, label, 20, NAVY, True)
+            f.text(x + w - 28, y + 36, f'手数料 −{fee / 10000:g}万円' if ja else f'Fee −¥{fee:,.0f}', 18, GRAY, align='right')
+            f.text(x + w - 28, y + 90, oku(round(p - fee / 10000, 2)) if ja else f'¥{p * 10000 - fee:,.0f}', 40, col, True, 'right')
+        f.rect(x, 512, w, 84, NAVY, r=6)
+        f.text(x + w / 2, 566, f'差は {fee_yen(p) / 20000:g}万円' if ja else f'Difference: ¥{fee_yen(p) / 2:,.0f}', 32, WHITE, True, 'center')
+    f.footer('ローンの残り・登記の費用・税金などは含みません。当社サイト・ご紹介からの新規のご相談が対象。800万円以下は対象外。' if ja
+             else 'Excludes mortgage, registration costs and tax. For new inquiries via our website or a referral; not at ¥8 million or less.')
+    return f.save(f'{KAWA}-tedori')
+
+
+def kawa_zeikin(lang):
+    """自宅を1億2,000万円で売ったときの税金：所有10年以下と10年超"""
+    ja = lang == 'ja'
+    f = Fig(lang)
+    price, cost, fee = 12000, 6500, fee_yen(12000) / 20000
+    gain = round(price - cost - fee, 2)
+    rest = round(gain - 3000, 2)
+    if ja:
+        f.header('自宅を1億2,000万円で売ったときの、税金の計算例', '所有期間は、売った年の1月1日時点で数えます。')
+    else:
+        f.header('Tax on a home sold for ¥120 million: an example', 'The time owned is counted as of 1 January of the year of sale.')
+    f.rect(60, 146, W - 120, 176, WHITE, LINE, r=6)
+    cells = (('売れた価格', oku(price)), ('買ったときの費用', f'−{cost:,}万円'), ('仲介手数料', f'−{fee:g}万円'), ('自宅の特例', '−3,000万円'), ('税金がかかる利益', f'{rest:,}万円'))
+    if not ja:
+        cells = (('Sale price', '¥120,000,000'), ('Purchase cost', f'−¥{cost * 10000:,}'), ('Brokerage fee', f'−¥{fee * 10000:,.0f}'),
+                 ('Home deduction', '−¥30,000,000'), ('Taxable gain', f'¥{rest * 10000:,.0f}'))
+    for i, (a, b) in enumerate(cells):
+        x = 60 + 216 * i + 108
+        last = i == 4
+        f.text(x, 212, a, 18, NAVY if last else GRAY, last, 'center')
+        f.text(x, 262, b, (26 if last else 24) if ja else 23, GOLD if last else NAVY, True, 'center')
+        if i:
+            f.line([(x - 108, 180), (x - 108, 288)])
+    tax = [round(rest * r) for r in (0.20315, 0.1421)]
+    for i, (t, rate, v, col) in enumerate((('所有10年以下（5年超）' if ja else 'Owned over 5, up to 10 years', '税率 20.315%' if ja else 'Rate: 20.315%', tax[0], BLUE),
+                                             ('所有10年超' if ja else 'Owned over 10 years', '税率 14.21%' if ja else 'Rate: 14.21%', tax[1], GOLD))):
+        x, w = 60 + i * 550, 530
+        f.card(x, 342, w, 160, col)
+        f.text(x + 28, 396, t, 25, NAVY, True)
+        f.text(x + 28, 432, rate, 19, GRAY)
+        f.text(x + w - 28, 470, f'約{v}万円' if ja else f'about ¥{v / 100:.2f} million', 46 if ja else 34, col, True, 'right')
+    f.rect(60, 518, W - 120, 80, NAVY, r=6)
+    f.text(W / 2, 569, f'差は 約{tax[0] - tax[1]}万円' if ja else f'Difference: about ¥{(tax[0] - tax[1]) / 100:.1f} million', 32, WHITE, True, 'center')
+    f.footer('買ったときの費用は、建物の価値の減少を引いた後の額と仮定。手数料は当社の料金。税額は税理士または税務署にご確認ください。' if ja
+             else 'Purchase cost is assumed, after depreciation of the building. The fee is ours. Ask a tax accountant or the tax office.')
+    return f.save(f'{KAWA}-zeikin')
+
+
 if __name__ == '__main__':
     only = sys.argv[1:]
+    if not only or KAWA in only:
+        for lang in ('ja', 'en'):
+            for draw in (kawa_hikaku, kawa_ku, kawa_tower, kawa_tedori, kawa_zeikin):
+                print(draw(lang))
     if not only or 'souzoku-akiya-kojo-2028' in only:
         for lang in ('ja', 'en'):
             print(akiya_hayami(lang))

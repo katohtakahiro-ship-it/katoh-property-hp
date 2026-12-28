@@ -253,7 +253,29 @@ def icon_yokohama(d):
     L(d, [(50, 500), (430, 500)])
 
 
+def icon_kawasaki(d):
+    """高さの違うタワーマンションと、手数料の硬貨"""
+    for x0, top, x1 in ((62, 250, 142), (160, 130, 262)):
+        R(d, (x0, top, x1, 500), r=6)
+        for y in range(top + 36, 470, 36):
+            L(d, [(x0 + 20, y), (x1 - 20, y)], w=4)
+    L(d, [(211, 130), (211, 92)], w=5)
+    for cx, cy, r in ((358, 432, 66), (358, 268, 48)):
+        E(d, (cx - r, cy - r, cx + r, cy + r), fill=NAVY)
+        k = r / 55
+        L(d, [(cx - 22 * k, cy - 28 * k), (cx, cy), (cx + 22 * k, cy - 28 * k)], w=5)
+        L(d, [(cx, cy), (cx, cy + 32 * k)], w=5)
+        for dy in (4, 18):
+            L(d, [(cx - 18 * k, cy + dy * k), (cx + 18 * k, cy + dy * k)], w=4)
+    L(d, [(45, 500), (430, 500)])
+
+
 COVERS = {
+    'kawasaki-mansion-baikyaku-tesuryo': dict(
+        icon=icon_kawasaki,
+        ja=('川崎市7区と武蔵小杉の成約価格で計算', '川崎のマンション\n売却、手数料は\nいくら？', '区別の相場・手取り・所有10年の税金'),
+        en=('Closed prices in all seven wards', 'Selling a condo\nin Kawasaki:\nwhat is the fee?', 'Prices, what you keep, and tax'),
+    ),
     'souzoku-akiya-kojo-2028': dict(
         icon=icon_akiya,
         ja=('令和9年度 税制改正の大綱', '相続空き家の\n3,000万円控除は\nどう変わる？', '2001年築まで拡大・最後の年は減額'),

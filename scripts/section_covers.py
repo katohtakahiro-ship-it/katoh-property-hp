@@ -306,6 +306,21 @@ def art_wariai(d):
     yen(d, 495, 200, 38)
 
 
+def art_junen(d):
+    """タワーマンションと、10年を数えるカレンダー"""
+    R(d, (70, 60, 175, 330), w=5, r=4)
+    for y in range(92, 312, 28):
+        L(d, [(92, y), (153, y)], w=3)
+    L(d, [(122, 60), (122, 34)], w=4)
+    R(d, (235, 95, 435, 290), w=5, r=10)
+    L(d, [(235, 145), (435, 145)], w=5)
+    for x in (285, 385):
+        L(d, [(x, 76), (x, 112)], w=5)
+    d.text((335 * S, 216 * S), '10年' if d.lang == 'ja' else '10 yrs', font=font('Bold', 62 if d.lang == 'ja' else 54), fill=GOLD, anchor='mm')
+    yen(d, 465, 285, 50)
+    L(d, [(40, 330), (400, 330)], w=5)
+
+
 # 記事の中扉絵（出力は public/images/blog/）
 
 
@@ -488,6 +503,13 @@ BLOG_SPECS |= {
     KA + 'keiyaku': (art_honyaku, None, ('The contract', 'The Japanese original prevails')),
     KA + 'area': (art_minato, None, ('Where we work', 'Greater Tokyo and beyond')),
 }
+KAWA = 'kawasaki-mansion-baikyaku-tesuryo-section-'
+BLOG_SPECS |= {
+    KAWA + 'souba': (art_city, ('川崎7区の相場', '成約価格と手数料をくらべる'), ('Kawasaki prices', 'All seven wards compared')),
+    KAWA + 'kosugi': (art_kosugi, ('小杉のタワマン', '1億円を超える部屋の手数料'), ('Kosugi towers', 'Fees above ¥100 million')),
+    KAWA + 'zeikin': (art_junen, ('売却益と税金', '所有10年を、1月1日で数える'), ('Tax on your gain', 'Ten years, counted on 1 January')),
+    KAWA + 'soudan': (art_trade, ('川崎の売却相談', '査定と手数料のご案内'), ('Selling with us', 'Our valuation and our fee')),
+}
 SPECS = {
     'section-souba': (art_city, ('川崎市の相場', '7つの区を、成約価格でくらべる'), ('Prices in Kawasaki', 'Seven wards, by closed price')),
     'section-kosugi': (art_kosugi, ('武蔵小杉', '住宅地の地価と、マンションの価格'), ('Musashi-Kosugi', 'Land prices and condo prices')),
@@ -513,6 +535,7 @@ def main():
             title, sub = texts
             img = Image.new('RGB', (W * S, H * S), NAVY)
             d = ImageDraw.Draw(img)
+            d.lang = lang  # 絵の中の文字を日英で変えるため
             art(d)
             x, width = ART + 40, W - ART - 90
             d.text((x * S, 170 * S), title, font=fit(d, title, 'Bold', 74, width), fill=CREAM, anchor='lm')

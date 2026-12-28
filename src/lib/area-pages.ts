@@ -229,9 +229,10 @@ export function getAreaPages(locale: Locale): Record<AreaKey, AreaContent> {
           {
             q: '川崎市のマンションや家を売るときは、何から始めればよいですか？',
             a: '川崎市7区の中古マンションは、当社サイトの簡易査定で価格の目安をその場で確かめられます。お名前やご連絡先の入力はいりません。',
-            body: ['戸建てと土地は、フォームで所在地をお送りください。国の成約データと周辺の事例をもとに、根拠を示して価格の目安をご説明します。'],
+            body: ['戸建てと土地は、フォームで所在地をお送りください。国の成約データと周辺の事例をもとに、根拠を示して価格の目安をご説明します。', 'マンションの売却は、7区ごとの手数料と、武蔵小杉のタワーマンションの手取りや税金の計算例を記事にまとめています。記事の成約価格は、専有面積55㎡以上の部屋を2025年7月〜2026年6月で集計したものなので、このページの表とは金額が異なります。'],
             links: [
               { label: '川崎市のマンション簡易査定', href: '/sell/satei/' },
+              { label: '川崎市のマンション売却、仲介手数料と手取りの目安（記事）', href: '/blog/kawasaki-mansion-baikyaku-tesuryo/' },
               { label: '川崎・横浜で住まいを売りたい方へ', href: '/sell/' },
             ],
           },
@@ -259,7 +260,7 @@ export function getAreaPages(locale: Locale): Record<AreaKey, AreaContent> {
           { q: '売却の仲介手数料が半額になる条件はありますか？', a: S.fees.conditionFaq.sell },
           { q: '来店は必要ですか？', a: '不要です。ご相談と契約手続きはフォーム・LINE・オンラインで進め、内見は現地でご案内します。' },
         ],
-        relatedSlugs: ['musashikosugi-mansion-2021-2025', 'kawasaki-tower-mansion-ku-betsu', 'kawasaki-mansion-seiyaku-202608'],
+        relatedSlugs: ['kawasaki-mansion-baikyaku-tesuryo', 'musashikosugi-mansion-2021-2025', 'kawasaki-tower-mansion-ku-betsu'],
         notes: [API_NOTICE_HOUSE.ja],
         seeAlso: ['shinchiku-kodate', 'chuko-mansion', 'chuko-kodate'],
         ctaTitle: '川崎市の売買のご相談',
@@ -587,9 +588,10 @@ export function getAreaPages(locale: Locale): Record<AreaKey, AreaContent> {
         {
           q: 'Where do I start if I want to sell a home in Kawasaki?',
           a: 'For resale condos in all 7 wards, our online valuation gives you an estimated price on the spot. No name or contact details needed.',
-          body: ['For houses and land, send us the location via the form. We explain an estimated price with the government transaction data and nearby sales behind it.'],
+          body: ['For houses and land, send us the location via the form. We explain an estimated price with the government transaction data and nearby sales behind it.', 'Our article on selling a condo shows the fee in all seven wards, with examples of what you keep and the tax for a Musashi-Kosugi tower condo. Its prices cover units of 55 m² or more sold from July 2025 to June 2026, so they differ from the tables on this page.'],
           links: [
             { label: 'Instant condo valuation for Kawasaki', href: '/en/sell/valuation/' },
+            { label: 'Selling a condo in Kawasaki: fees and what you keep (article)', href: '/en/blog/selling-a-condo-in-kawasaki/' },
             { label: 'Selling a home in Kawasaki or Yokohama', href: '/en/sell/' },
           ],
         },
@@ -617,7 +619,7 @@ export function getAreaPages(locale: Locale): Record<AreaKey, AreaContent> {
         { q: 'Are there conditions for the half-price fee when selling?', a: S.fees.conditionFaq.sell },
         { q: 'Do I need to visit an office?', a: 'No. Consultations and paperwork are handled via form, LINE and online meetings. Viewings take place on site.' },
       ],
-      relatedSlugs: ['musashikosugi-mansion-2021-2025', 'kawasaki-tower-mansion-ku-betsu', 'kawasaki-mansion-seiyaku-202608'],
+      relatedSlugs: ['selling-a-condo-in-kawasaki', 'musashikosugi-mansion-2021-2025', 'kawasaki-tower-mansion-ku-betsu'],
       notes: [API_NOTICE_HOUSE.en],
       seeAlso: ['shinchiku-kodate', 'chuko-mansion', 'chuko-kodate'],
       ctaTitle: 'Ask about buying or selling in Kawasaki',
