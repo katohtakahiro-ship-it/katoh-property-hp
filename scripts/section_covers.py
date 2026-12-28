@@ -510,6 +510,34 @@ BLOG_SPECS |= {
     KAWA + 'zeikin': (art_junen, ('売却益と税金', '所有10年を、1月1日で数える'), ('Tax on your gain', 'Ten years, counted on 1 January')),
     KAWA + 'soudan': (art_trade, ('川崎の売却相談', '査定と手数料のご案内'), ('Selling with us', 'Our valuation and our fee')),
 }
+
+
+def art_shinsa(d):
+    """在留カードと、確認の印が付いた書類"""
+    R(d, (50, 110, 290, 270), w=5, r=12)
+    R(d, (72, 138, 134, 218), w=4, r=4)
+    for y, x1 in ((148, 266), (178, 266), (208, 226)):
+        L(d, [(156, y), (x1, y)], w=4)
+    L(d, [(72, 244), (266, 244)], w=4)
+    R(d, (330, 60, 510, 340), w=5, r=8)
+    for y in (110, 165, 220, 275):
+        L(d, [(354, y), (364, y + 11), (384, y - 12)], w=5)
+        L(d, [(406, y), (486, y)], w=4)
+
+
+def art_kikan(d):
+    """家と、年数が短くなるほど低くなる棒"""
+    house(d, 60, 330, 1.25)
+    for i, h in enumerate((230, 185, 158, 127)):
+        R(d, (310 + i * 52, 330 - h, 346 + i * 52, 330), w=5, r=2)
+    L(d, [(35, 330), (525, 330)], w=5)
+
+
+LOAN = 'eijuken-nashi-jutaku-loan-section-'
+BLOG_SPECS |= {
+    LOAN + 'shinsa': (art_shinsa, ('審査で見ること', '在留資格と、収入の安定'), ('What banks check', 'Residence status and stable income')),
+    LOAN + 'kikan': (art_kikan, ('借入期間と年齢', '完済時の年齢から逆算する'), ('Age and loan term', 'Count back from the final payment')),
+}
 SPECS = {
     'section-souba': (art_city, ('川崎市の相場', '7つの区を、成約価格でくらべる'), ('Prices in Kawasaki', 'Seven wards, by closed price')),
     'section-kosugi': (art_kosugi, ('武蔵小杉', '住宅地の地価と、マンションの価格'), ('Musashi-Kosugi', 'Land prices and condo prices')),

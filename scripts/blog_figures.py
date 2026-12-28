@@ -1916,8 +1916,42 @@ def kawa_zeikin(lang):
     return f.save(f'{KAWA}-zeikin')
 
 
+# ======================= eijuken-nashi-jutaku-loan =======================
+
+LOAN = 'eijuken-nashi-jutaku-loan'
+
+
+def loan_kikan(lang):
+    """年収500万円・返済負担率35％・金利3％で、借入期間ごとに借りられる額"""
+    ja = lang == 'ja'
+    f = Fig(lang)
+    if ja:
+        f.header('借入期間が短いと、借りられる額は小さくなる', '年収500万円、年間の返済を年収の35％（175万円）までとした計算例。金利3％。')
+    else:
+        f.header('A shorter loan term means a smaller loan', 'Example: income ¥5 million, repayments up to 35% of income (¥1.75 million a year), 3% interest.')
+    rate, month = 0.03 / 12, 5_000_000 * 0.35 / 12
+    top = None
+    for i, years in enumerate((35, 25, 20, 15)):
+        amount = month * (1 - (1 + rate) ** (-12 * years)) / rate
+        top = top or amount
+        man = round(amount / 100000) * 10
+        y, col = 146 + i * 116, GOLD if i == 0 else BLUE
+        f.rect(60, y, W - 120, 104, WHITE, LINE, r=6)
+        f.text(92, y + 65, f'{years}年' if ja else f'{years} years', 32 if ja else 28, NAVY, True)
+        f.rect(240, y + 28, 500 * amount / top, 48, col, r=4)
+        f.text(1112, y + 50, f'約{man:,}万円' if ja else f'about ¥{man / 100:.1f} million', 32 if ja else 27, col, True, 'right')
+        times = amount / 5_000_000
+        f.text(1112, y + 82, f'年収の約{times:.1f}倍' if ja else f'about {times:.1f} times income', 18, GRAY, align='right')
+    f.footer('元利均等返済、ほかの借り入れなしと仮定した当社の試算。審査で使う金利と割合は、金融機関によって違います。' if ja
+             else 'Our estimate: level payments, no other debts. Each lender uses its own rate and ratio.')
+    return f.save(f'{LOAN}-kikan')
+
+
 if __name__ == '__main__':
     only = sys.argv[1:]
+    if not only or LOAN in only:
+        for lang in ('ja', 'en'):
+            print(loan_kikan(lang))
     if not only or KAWA in only:
         for lang in ('ja', 'en'):
             for draw in (kawa_hikaku, kawa_ku, kawa_tower, kawa_tedori, kawa_zeikin):

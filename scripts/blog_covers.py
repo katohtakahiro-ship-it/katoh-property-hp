@@ -270,7 +270,28 @@ def icon_kawasaki(d):
     L(d, [(45, 500), (430, 500)])
 
 
+
+def icon_loan(d):
+    """在留カードと家、返済の年数を表す目盛り"""
+    R(d, (60, 130, 330, 300), r=14)
+    R(d, (84, 160, 154, 250), w=5, r=4)
+    E(d, (106, 174, 132, 200), w=4)
+    d.arc([v * S for v in (94, 208, 144, 280)], 180, 360, fill=GOLD, width=4 * S)
+    for y, x1 in ((172, 304), (204, 304), (236, 260)):
+        L(d, [(178, y), (x1, y)], w=4)
+    L(d, [(84, 276), (304, 276)], w=4)
+    house(d, 235, 500, 1.0)
+    L(d, [(45, 500), (430, 500)])
+    for i, h in enumerate((110, 80, 50)):
+        R(d, (70 + i * 45, 500 - h, 98 + i * 45, 500), w=5)
+
+
 COVERS = {
+    'eijuken-nashi-jutaku-loan': dict(
+        icon=icon_loan,
+        ja=('日本に住む外国籍の方へ', '永住権がなくても\n住宅ローンは\n借りられる？', '年収・年齢・頭金の条件と準備'),
+        en=('For foreign residents of Japan', 'A mortgage\nwithout permanent\nresidency?', 'Income, age and down payment'),
+    ),
     'kawasaki-mansion-baikyaku-tesuryo': dict(
         icon=icon_kawasaki,
         ja=('川崎市7区と武蔵小杉の成約価格で計算', '川崎のマンション\n売却、手数料は\nいくら？', '区別の相場・手取り・所有10年の税金'),
