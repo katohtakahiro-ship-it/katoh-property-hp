@@ -533,9 +533,33 @@ def art_kikan(d):
     L(d, [(35, 330), (525, 330)], w=5)
 
 
+def art_atamakin(d):
+    """家と、積み上げた硬貨"""
+    house(d, 60, 330, 1.25)
+    for i, n in enumerate((3, 5, 7)):
+        x = 312 + i * 72
+        for j in range(n):
+            R(d, (x, 330 - (j + 1) * 26, x + 60, 330 - j * 26), w=4, r=8, fill=NAVY)
+    L(d, [(35, 330), (535, 330)], w=5)
+
+
+def art_junbi(d):
+    """かばんと、そろえた書類"""
+    for x, y in ((120, 60), (185, 80), (250, 60)):
+        R(d, (x, y, x + 120, y + 190), w=5, r=6, fill=NAVY)
+        for i in range(3):
+            L(d, [(x + 22, y + 34 + i * 26), (x + 98, y + 34 + i * 26)], w=4)
+    R(d, (75, 180, 420, 345), w=5, r=14, fill=NAVY)
+    L(d, [(75, 246), (420, 246)], w=5)
+    R(d, (228, 230, 268, 264), w=5, r=4, fill=NAVY)
+
+
 LOAN = 'eijuken-nashi-jutaku-loan-section-'
 BLOG_SPECS |= {
     LOAN + 'shinsa': (art_shinsa, ('審査で見ること', '在留資格と、収入の安定'), ('What banks check', 'Residence status and stable income')),
+    LOAN + 'atamakin': (art_atamakin, ('頭金の目安', '価格の2割から3割'), ('Down payment', '20 to 30% of the price')),
+    LOAN + 'junbi': (art_junbi, ('申し込みの準備', '書類と、金融機関への質問'), ('Getting ready', 'Documents and questions to ask')),
+    LOAN + 'soudan': (art_trade, ('家探しの相談', '仲介手数料と、進め方'), ('Buying with us', 'Our fee and how to start')),
     LOAN + 'kikan': (art_kikan, ('借入期間と年齢', '完済時の年齢から逆算する'), ('Age and loan term', 'Count back from the final payment')),
 }
 SPECS = {
