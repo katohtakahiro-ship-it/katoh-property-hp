@@ -7,7 +7,7 @@ description: Foreign residents of Japan without permanent residency can get a ho
 tags: [mortgage, buying, foreign residents, permanent residency]
 cover: /images/blog/covers/eijuken-nashi-jutaku-loan-en.png
 coverAlt: "A mortgage without permanent residency: a residence card and a house"
-draft: true
+draft: false
 faq:
   - q: Can I get a mortgage in Japan without permanent residency?
     a: In some cases, yes. Some lenders offer home loans for foreign nationals who do not have permanent residency. There are few of them, and they set conditions such as income, years in your job, age, Japanese ability and down payment. Each lender's screening decides whether you can borrow.
